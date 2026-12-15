@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Star } from "lucide-react";
 import { allProducts, formatPrice, getProduct, priceLabel } from "@/lib/products";
+import { getArticle, plainText } from "@/lib/articles";
 import { site } from "@/lib/site";
+import ProductArticle from "@/components/ProductArticle";
 import { ProviderTile } from "@/components/Icons";
 import BuyBox from "@/components/BuyBox";
 import ProductCard from "@/components/ProductCard";
@@ -24,9 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
+  // SEO title/description from the product guide's "Meta data", when it has one
+  const meta = getArticle(p.id)?.meta;
   return {
-    title: p.category === "vcc" ? p.name : `Buy ${p.name}`,
-    description: p.description,
+    title: meta?.title ? { absolute: meta.title } : p.category === "vcc" ? p.name : `Buy ${p.name}`,
+    description: meta?.description ?? p.description,
     alternates: { canonical: `/${p.slug}/` },
     openGraph: p.logo ? { images: [{ url: p.logo, width: 364, height: 364, alt: `${p.provider} logo` }] } : undefined,
   };
@@ -40,6 +44,23 @@ export default async function ProductPage({ params }: Props) {
   const isVcc = p.category === "vcc";
   const related = allProducts.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
   const variants = p.variants ?? [];
+  const article = getArticle(p.id);
+  const faq = article?.blocks.find((b) => b.t === "faq");
+  const faqLd =
+    faq && faq.t === "faq" && faq.items.length
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faq.items.map((it) => ({
+            "@type": "Question",
+            name: it.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: it.a.map((b) => (b.t === "p" ? plainText(b.text) : b.items.map(plainText).join("; "))).join(" "),
+            },
+          })),
+        }
+      : null;
 
   const specs: Array<[string, string]> = isVcc
     ? [
@@ -83,6 +104,7 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />}
       {/* overflow-clip (not overflow-hidden) so the sticky product image keeps working */}
       <section className="relative overflow-x-clip pb-14 pt-36 lg:pt-40">
         <div data-parallax="0.3" className="pointer-events-none absolute" style={{ top: "-20%", left: "-5%", width: 760, height: 600, background: `radial-gradient(circle, ${p.color}26 0%, transparent 65%)`, filter: "blur(80px)" }} />
@@ -211,6 +233,9 @@ export default async function ProductPage({ params }: Props) {
           </Reveal>
         </div>
       </section>
+
+      {/* Long-form buyer's guide (src/content/articles) */}
+      {article && <ProductArticle article={article} />}
 
       <section className="pb-20">
         <div className="container-xl">

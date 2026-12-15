@@ -1,9 +1,10 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 
-export default function FaqAccordion({ items }: { items: Array<{ q: string; a: string }> }) {
+/** `a` can be plain text or formatted content (paragraphs, lists, links). */
+export default function FaqAccordion({ items }: { items: Array<{ q: string; a: ReactNode }> }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <div>
@@ -38,7 +39,11 @@ export default function FaqAccordion({ items }: { items: Array<{ q: string; a: s
               style={{ gridTemplateRows: isOpen ? "1fr" : "0fr", opacity: isOpen ? 1 : 0 }}
             >
               <div className="overflow-hidden">
-                <p className="pb-6 pr-12 text-[14px] leading-relaxed text-white/50">{f.a}</p>
+                {typeof f.a === "string" ? (
+                  <p className="pb-6 pr-12 text-[14px] leading-relaxed text-white/50">{f.a}</p>
+                ) : (
+                  <div className="pb-6 pr-4 text-[14px] leading-relaxed text-white/50 md:pr-12">{f.a}</div>
+                )}
               </div>
             </div>
           </div>
