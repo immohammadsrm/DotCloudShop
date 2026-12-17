@@ -1,6 +1,7 @@
 // Long-form product guides (from the content Google Doc), one JSON file per product in src/content/articles.
 // Text supports **bold** and [link text](url). To add a guide for another product, add a JSON file
 // with the same shape and register it below under the product's key (the part after "cloud-" in its id).
+import akamaiConnected from "@/content/articles/akamai-connected.json";
 import alibaba from "@/content/articles/alibaba-cloud.json";
 import amazonSeller from "@/content/articles/amazon-seller.json";
 import amazonSes from "@/content/articles/amazon-ses.json";
@@ -33,6 +34,7 @@ export interface Article {
 }
 
 const articles: Record<string, Article> = {
+  "akamai-connected": akamaiConnected as Article,
   "alibaba-cloud": alibaba as Article,
   "amazon-seller": amazonSeller as Article,
   "amazon-ses": amazonSes as Article,
