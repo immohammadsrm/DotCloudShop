@@ -18,12 +18,13 @@ export const ticker: TickerItem[] = [
   { label: "< 5 Min Delivery", icon: "fast" },
   { label: "Alibaba Cloud", logo: "/logos/alibaba-cloud.png" },
   { label: "Amazon SES", logo: "/logos/amazon-ses.png" },
+  { label: "Vultr", logo: "/logos/vultr.png" },
   { label: "BTC · USDT", icon: "crypto" },
   { label: "24/7 Support", icon: "support" },
 ];
 
 export const steps = [
-  { n: "01", title: "Choose Your Product", text: "Pick a virtual card balance from $10 to $2,000, or a ready-to-use account from 15 cloud providers." },
+  { n: "01", title: "Choose Your Product", text: "Pick a virtual card balance from $10 to $2,000, or a ready-to-use account from 16 cloud providers." },
   { n: "02", title: "Pay With Crypto", text: "Check out with Bitcoin, USDT or other crypto. No bank, no KYC, no paperwork." },
   { n: "03", title: "Delivered in Minutes", text: "Get your card number, expiry and CVV, or your cloud login details, usually within minutes." },
 ];
@@ -55,7 +56,7 @@ export const faqs = [
   { q: "What makes your service the best place to buy a VCC?", a: "Verified cards, responsive support, secure payments and reliable performance." },
   { q: "Are reloadable VCCs available?", a: "Yes. Our reloadable cards are ideal for recurring payments and long-term use." },
   { q: "Can international customers buy a VCC?", a: "Yes. Customers from anywhere in the world can buy a VCC from us." },
-  { q: "Which cloud accounts do you sell?", a: "Ready-to-use accounts for AWS, Google Cloud, Azure, DigitalOcean, Akamai Connected, Linode, Hetzner, Oracle Cloud, Alibaba Cloud, IBM Cloud, Kamatera, OVHcloud, UpCloud, Amazon SES and Amazon Seller." },
+  { q: "Which cloud accounts do you sell?", a: "Ready-to-use accounts for AWS, Google Cloud, Azure, DigitalOcean, Akamai Connected, Linode, Hetzner, Oracle Cloud, Alibaba Cloud, IBM Cloud, Kamatera, OVHcloud, UpCloud, Vultr, Amazon SES and Amazon Seller." },
   { q: "What warranty do cloud accounts have?", a: "Cloud accounts come with a login warranty. Log in within 30 minutes of delivery and report any login issue within the warranty period. If we miss the delivery time, you get a full refund within 24 hours." },
 ];
 

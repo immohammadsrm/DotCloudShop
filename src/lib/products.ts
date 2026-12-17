@@ -105,7 +105,7 @@ const v = (name: string, price: number, regular: number, group?: string, inStock
   group,
 });
 
-// The 15 cloud accounts, with their real variations and prices.
+// The 16 cloud accounts, with their real variations and prices.
 const cloudSeeds: CloudSeed[] = [
   {
     key: "aws", name: "AWS Account", provider: "Amazon Web Services", color: "#FF9900", mono: "AWS", badge: "Best Seller",
@@ -210,6 +210,12 @@ const cloudSeeds: CloudSeed[] = [
     short: "Ready-to-use UpCloud accounts with $250 credits.",
     bullets: ["$250 credits", "Verified account", "Login support"],
     price: 30, oldPrice: 55,
+  },
+  {
+    key: "vultr", name: "Vultr Account", provider: "Vultr", color: "#007BFC", mono: "Vu",
+    short: "Ready-to-use Vultr cloud accounts for VPS hosting, cloud GPU, storage and more.",
+    bullets: ["VPS, GPU & storage access", "Login warranty", "Telegram & WhatsApp support"],
+    price: 40,
   },
   {
     key: "amazon-ses", name: "Amazon SES Account", provider: "Amazon SES", color: "#DD344C", mono: "SES", badge: "Premium",

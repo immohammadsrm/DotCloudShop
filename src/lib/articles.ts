@@ -12,6 +12,7 @@ import hetzner from "@/content/articles/hetzner.json";
 import kamatera from "@/content/articles/kamatera.json";
 import oracle from "@/content/articles/oracle-cloud.json";
 import upcloud from "@/content/articles/upcloud.json";
+import vultr from "@/content/articles/vultr.json";
 
 export type ArticleBlock =
   | { t: "h2" | "h3" | "p"; text: string }
@@ -41,6 +42,7 @@ const articles: Record<string, Article> = {
   kamatera: kamatera as Article,
   "oracle-cloud": oracle as Article,
   upcloud: upcloud as Article,
+  vultr: vultr as Article,
 };
 
 /** The guide for a product id such as "cloud-google-cloud", if there is one. */
