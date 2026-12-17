@@ -9,6 +9,7 @@ import azure from "@/content/articles/azure.json";
 import digitalocean from "@/content/articles/digitalocean.json";
 import googleCloud from "@/content/articles/google-cloud.json";
 import hetzner from "@/content/articles/hetzner.json";
+import ibmCloud from "@/content/articles/ibm-cloud.json";
 import kamatera from "@/content/articles/kamatera.json";
 import oracle from "@/content/articles/oracle-cloud.json";
 import ovhcloud from "@/content/articles/ovhcloud.json";
@@ -40,6 +41,7 @@ const articles: Record<string, Article> = {
   digitalocean: digitalocean as Article,
   "google-cloud": googleCloud as Article,
   hetzner: hetzner as Article,
+  "ibm-cloud": ibmCloud as Article,
   kamatera: kamatera as Article,
   "oracle-cloud": oracle as Article,
   ovhcloud: ovhcloud as Article,
