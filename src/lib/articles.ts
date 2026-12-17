@@ -11,6 +11,7 @@ import googleCloud from "@/content/articles/google-cloud.json";
 import hetzner from "@/content/articles/hetzner.json";
 import kamatera from "@/content/articles/kamatera.json";
 import oracle from "@/content/articles/oracle-cloud.json";
+import ovhcloud from "@/content/articles/ovhcloud.json";
 import upcloud from "@/content/articles/upcloud.json";
 import vultr from "@/content/articles/vultr.json";
 
@@ -41,6 +42,7 @@ const articles: Record<string, Article> = {
   hetzner: hetzner as Article,
   kamatera: kamatera as Article,
   "oracle-cloud": oracle as Article,
+  ovhcloud: ovhcloud as Article,
   upcloud: upcloud as Article,
   vultr: vultr as Article,
 };
