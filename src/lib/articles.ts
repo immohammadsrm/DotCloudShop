@@ -3,6 +3,7 @@
 // with the same shape and register it below under the product's key (the part after "cloud-" in its id).
 import alibaba from "@/content/articles/alibaba-cloud.json";
 import amazonSeller from "@/content/articles/amazon-seller.json";
+import amazonSes from "@/content/articles/amazon-ses.json";
 import aws from "@/content/articles/aws.json";
 import azure from "@/content/articles/azure.json";
 import digitalocean from "@/content/articles/digitalocean.json";
@@ -31,6 +32,7 @@ export interface Article {
 const articles: Record<string, Article> = {
   "alibaba-cloud": alibaba as Article,
   "amazon-seller": amazonSeller as Article,
+  "amazon-ses": amazonSes as Article,
   aws: aws as Article,
   azure: azure as Article,
   digitalocean: digitalocean as Article,
