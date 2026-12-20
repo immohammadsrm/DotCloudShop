@@ -1,5 +1,16 @@
 export type Category = "vcc" | "cloud";
 
+/** Extra details for variants shown as pricing-plan cards */
+export interface Plan {
+  tier: string;
+  /** Short amount shown in the card's tile, e.g. "$10K" */
+  tile: string;
+  text: string;
+  features: string[];
+  ribbon?: string;
+  featured?: boolean;
+}
+
 export interface Variant {
   name: string;
   price: number;
@@ -8,6 +19,7 @@ export interface Variant {
   inStock: boolean;
   /** Optional heading the variant is listed under on the product page */
   group?: string;
+  plan?: Plan;
 }
 
 export interface Product {
@@ -95,6 +107,12 @@ interface CloudSeed {
   price?: number;
   oldPrice?: number;
   variants?: Variant[];
+  /** Overrides for products that are not "buy-<key>-account" pages */
+  slug?: string;
+  headline?: string;
+  logo?: string;
+  description?: string;
+  meta?: string[];
 }
 
 const v = (name: string, price: number, regular: number, group?: string, inStock = true): Variant => ({
@@ -105,7 +123,28 @@ const v = (name: string, price: number, regular: number, group?: string, inStock
   group,
 });
 
-// The 16 cloud accounts, with their real variations and prices.
+const creditPlan = (amount: number, price: number, years: number, tier: string, extra: Partial<Plan> = {}): Variant => ({
+  name: `${amount / 1000}K Credits`,
+  price,
+  inStock: true,
+  plan: {
+    tier,
+    tile: `$${amount / 1000}K`,
+    text: `${usd(amount)} in AWS credits loaded in the account.`,
+    features: [
+      `${usd(amount)} Credits`,
+      `${years} ${years === 1 ? "Year" : "Years"} Validity`,
+      "7 Days Replacement",
+      "World Wide Working",
+      "RDP / Non RDP",
+      "Instant Delivery",
+      "24/7 Support",
+    ],
+    ...extra,
+  },
+});
+
+// Accounts from 16 cloud providers (AWS has two products), with their real variations and prices.
 const cloudSeeds: CloudSeed[] = [
   {
     key: "aws", name: "AWS Account", provider: "Amazon Web Services", color: "#FF9900", mono: "AWS", badge: "Best Seller",
@@ -132,6 +171,23 @@ const cloudSeeds: CloudSeed[] = [
       v("10K Credits Account", 2900, 3200, "Credit Accounts"),
       v("25K Credits Account", 6850, 9500, "Credit Accounts"),
       v("100K Credit Account", 22450, 26000, "Credit Accounts"),
+    ],
+  },
+  {
+    key: "aws-credits", name: "AWS Credits", provider: "Amazon Web Services", color: "#FF9900", mono: "AWS",
+    slug: "buy-aws-credits", headline: "AWS Credits", logo: "/logos/aws.png",
+    short: "AWS accounts with $1,000 to $200,000 in credits already loaded.",
+    description:
+      "AWS accounts with $1,000 to $200,000 in credits already loaded. Up to 2 years validity, 7 days replacement, instant delivery and 24/7 support.",
+    bullets: ["$1K – $200K credits loaded", "Up to 2 years validity", "7 days replacement"],
+    meta: ["Instant Delivery", "7 Days Replacement", "Worldwide"],
+    variants: [
+      creditPlan(1000, 230, 1, "Starter"),
+      creditPlan(5000, 700, 2, "Growth"),
+      creditPlan(10000, 1200, 2, "Popular", { ribbon: "Best Seller", featured: true }),
+      creditPlan(25000, 2500, 2, "Scale"),
+      creditPlan(100000, 10000, 2, "Business"),
+      creditPlan(200000, 19000, 2, "Enterprise", { ribbon: "Best Value" }),
     ],
   },
   {
@@ -239,26 +295,29 @@ export const cloudProducts: Product[] = cloudSeeds.map((c) => {
   const single = c.variants?.length === 1 ? c.variants[0] : undefined;
   return {
     id: `cloud-${c.key}`,
-    slug: `buy-${c.key}-account`,
+    slug: c.slug ?? `buy-${c.key}-account`,
     name: c.name,
     category: "cloud" as const,
     provider: c.provider,
     color: c.color,
     mono: c.mono,
-    logo: `/logos/${c.key}.png`,
+    logo: c.logo ?? `/logos/${c.key}.png`,
     badge: c.badge,
     price: min,
     priceTo: max !== undefined && max > min ? max : undefined,
     oldPrice: single?.regular ?? c.oldPrice,
     variants: c.variants,
-    headline: c.provider,
+    headline: c.headline ?? c.provider,
     subline: c.variants && c.variants.length > 1 ? `${c.variants.length} options available` : "Ready-to-use account",
     short: c.short,
-    description: `${c.short} Ready-to-use, with login support and warranty.`,
+    description: c.description ?? `${c.short} Ready-to-use, with login support and warranty.`,
     bullets: c.bullets,
-    meta: ["Fast Delivery", "Login Warranty", "Worldwide"],
+    meta: c.meta ?? ["Fast Delivery", "Login Warranty", "Worldwide"],
   };
 });
+
+/** Number of different providers (AWS has more than one product) */
+export const cloudProviderCount = new Set(cloudProducts.map((p) => p.provider)).size;
 
 export const allProducts: Product[] = [...vccProducts, ...cloudProducts];
 

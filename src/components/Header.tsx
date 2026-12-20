@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, CreditCard, Headphones, Menu, ShieldCheck, ShoppingCart, Wallet, X, Zap } from "lucide-react";
-import { cloudProducts, formatPrice, vccProducts } from "@/lib/products";
+import { cloudProducts, cloudProviderCount, formatPrice, vccProducts } from "@/lib/products";
 import { site } from "@/lib/site";
 import { useCart } from "./CartProvider";
 import { ProviderTile, TelegramIcon, WhatsAppIcon } from "./Icons";
@@ -80,7 +80,7 @@ export default function Header() {
                 <div className="absolute left-1/2 top-full w-[720px] -translate-x-[30%] pt-3">
                   <div className="glass dropdown-in p-3">
                     <div className="mb-2 flex items-center justify-between px-2">
-                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">{cloudProducts.length} cloud platforms</span>
+                      <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">{cloudProviderCount} cloud platforms</span>
                       <Link href="/shop/#cloud" className="flex items-center gap-1 text-[11px] font-semibold text-accent-bright hover:text-accent-soft">
                         View all <ArrowRight className="h-3 w-3" />
                       </Link>
@@ -90,7 +90,7 @@ export default function Header() {
                         <Link key={p.id} href={`/${p.slug}/`} className="sub-item">
                           <span className="sub-icon"><ProviderTile mono={p.mono} color={p.color} size="sm" logo={p.logo} /></span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[12.5px] font-semibold">{p.provider}</span>
+                            <span className="block truncate text-[12.5px] font-semibold">{p.headline}</span>
                             <span className="block text-[10.5px] text-white/35">{p.priceTo ? "from " : ""}<span className="sub-price">{formatPrice(p.price)}</span></span>
                           </span>
                           <ArrowRight className="sub-arrow h-3.5 w-3.5" />

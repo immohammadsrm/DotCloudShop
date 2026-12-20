@@ -9,6 +9,7 @@ import ProductArticle from "@/components/ProductArticle";
 import { ProviderTile } from "@/components/Icons";
 import BuyBox from "@/components/BuyBox";
 import ProductCard from "@/components/ProductCard";
+import PlanCards from "@/components/PlanCards";
 import ProductShowcase from "@/components/ProductShowcase";
 import Reveal from "@/components/Reveal";
 import VariantBuyButton from "@/components/VariantBuyButton";
@@ -44,6 +45,7 @@ export default async function ProductPage({ params }: Props) {
   const isVcc = p.category === "vcc";
   const related = allProducts.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
   const variants = p.variants ?? [];
+  const hasPlans = variants.some((x) => x.plan);
   const article = getArticle(p.id);
   const faq = article?.blocks.find((b) => b.t === "faq");
   const faqLd =
@@ -77,7 +79,7 @@ export default async function ProductPage({ params }: Props) {
         ["Price", priceLabel(p)],
         ["Options", variants.length > 1 ? `${variants.length} options` : variants[0]?.name ?? "Single account"],
         ["Includes", p.bullets.join(" · ")],
-        ["Warranty", "Login warranty"],
+        ["Warranty", hasPlans ? "7 days replacement" : "Login warranty"],
         ["Payment", "BTC, USDT + more crypto"],
       ];
 
@@ -154,8 +156,20 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
+      {/* Pricing-plan cards */}
+      {hasPlans && (
+        <section className="pb-14">
+          <div className="container-xl">
+            <Reveal>
+              <h2 className="heading mb-5 text-2xl md:text-3xl">Choose your <span className="text-gradient">plan</span></h2>
+              <PlanCards product={p} />
+            </Reveal>
+          </div>
+        </section>
+      )}
+
       {/* All options & prices */}
-      {variants.length > 1 && (
+      {!hasPlans && variants.length > 1 && (
         <section className="pb-14">
           <div className="container-xl">
             <Reveal>

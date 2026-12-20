@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, BookOpen, Check, Cloud, CreditCard, Layers, MessageSquareQuote, Plus, ShieldCheck, Sparkles, Star } from "lucide-react";
-import { cloudProducts, formatPrice, vccProducts } from "@/lib/products";
+import { cloudProducts, cloudProviderCount, formatPrice, vccProducts } from "@/lib/products";
 import { article, faqs, features, keywords, steps, testimonials, ticker } from "@/lib/content";
 import { site } from "@/lib/site";
 import Reveal from "@/components/Reveal";
@@ -56,7 +56,7 @@ export default function HomePage() {
               <span className="text-white/90">paid with crypto.</span>
             </h1>
             <p className="mb-6 max-w-md text-[15px] leading-relaxed text-white/45">
-              Reloadable VCCs from $10 to $2,000 and ready-to-use accounts from {cloudProducts.length} cloud providers.
+              Reloadable VCCs from $10 to $2,000 and ready-to-use accounts from {cloudProviderCount} cloud providers.
               No KYC, delivered in minutes, backed by 24/7 support.
             </p>
 
@@ -199,11 +199,11 @@ export default function HomePage() {
                   </div>
                   <h3 className="heading mb-3 text-3xl md:text-4xl">Cloud Accounts</h3>
                   <p className="mb-6 max-w-md text-[14px] leading-relaxed text-white/50">
-                    Ready-to-use accounts from {cloudProducts.length} providers — free-trial credits, vCPU tiers, Port 25
+                    Ready-to-use accounts from {cloudProviderCount} providers — free-trial credits, vCPU tiers, Port 25
                     open and high-credit accounts, with login warranty.
                   </p>
                   <div className="mb-8 grid grid-cols-5 gap-1.5 sm:grid-cols-8">
-                    {cloudProducts.map((p, idx) => (
+                    {cloudProducts.filter((p, i, all) => all.findIndex((x) => x.logo === p.logo) === i).map((p, idx) => (
                       <div
                         key={p.id}
                         title={p.provider}
@@ -283,7 +283,7 @@ export default function HomePage() {
         <div data-parallax="0.25" className="pointer-events-none absolute left-1/2 top-0 h-[240px] w-[600px] -translate-x-1/2" style={{ background: "radial-gradient(ellipse, rgba(249,115,22,0.07) 0%, transparent 70%)", filter: "blur(40px)" }} />
         <div className="container-xl relative">
           <SectionHeading
-            badge={`${cloudProducts.length} cloud platforms available`}
+            badge={`${cloudProviderCount} cloud platforms available`}
             icon={<Layers className="h-3 w-3" />}
             title="Premium"
             highlight="Cloud Accounts"
@@ -305,7 +305,7 @@ export default function HomePage() {
                         </span>
                       ) : null}
                     </div>
-                    <h3 className="font-display mb-1.5 text-[15px] font-bold text-white">{p.provider}</h3>
+                    <h3 className="font-display mb-1.5 text-[15px] font-bold text-white">{p.headline}</h3>
                     <p className="mb-5 flex-1 text-[12px] leading-relaxed text-white/40">{p.short}</p>
                     <div className="flex items-end justify-between gap-2">
                       <div className="price-chip">
