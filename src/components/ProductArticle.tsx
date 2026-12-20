@@ -1,4 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
+import atlantic0 from "@/content/articles/atlantic-0.png";
+import atlantic1 from "@/content/articles/atlantic-1.png";
 import type { ReactNode } from "react";
 import { BookOpen, CheckCircle2 } from "lucide-react";
 import { type Article, type ArticleBlock, type FaqItem, slugify } from "@/lib/articles";
@@ -8,13 +11,15 @@ import Reveal from "./Reveal";
 /** Renders **bold** and [text](url) inside a line of text. */
 function Rich({ text }: { text: string }) {
   const parts: ReactNode[] = [];
-  const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
+  const re = /\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)]+)\)|\[\[atlantic-([01])\]\]/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(text))) {
     if (m.index > last) parts.push(text.slice(last, m.index));
-    if (m[1] !== undefined) {
+    if (m[4] !== undefined) {
+      parts.push(<Image key={i++} src={m[4] === "0" ? atlantic0 : atlantic1} alt="" unoptimized className="inline-block align-middle" />);
+    } else if (m[1] !== undefined) {
       parts.push(
         <strong key={i++} className="font-semibold text-white/90">
           {m[1]}
@@ -114,7 +119,7 @@ function Block({ b }: { b: ArticleBlock }) {
       return (
         <div id="faq" className="mt-14 scroll-mt-28">
           <h2 className="heading mb-2 text-[clamp(22px,2.4vw,30px)]">
-            {b.title.replace(/\s*\(FAQs\)$/i, "")}
+            {b.title}
           </h2>
           {b.intro?.map((t, n) => (
             <p key={n} className="mb-3 text-[15px] leading-relaxed text-white/70">

@@ -1,7 +1,7 @@
 {
   "key": "aws-credits",
-  "title": "Understand the balance and the price",
-  "tagline": "AWS Credits buying guide",
+  "title": "What to Know Before You Search for a Shortcut",
+  "tagline": "Buy AWS Credits Account?",
   "meta": {
     "title": "Buy AWS Credits? Compare Plan Prices and AWS Rules",
     "description": "Compare six AWS listings from $1,000 to $200,000 in stated balances. Understand AWS resale restrictions, credit expiry and eligibility before paying."
@@ -14,87 +14,232 @@
     "cloud-oracle-cloud"
   ],
   "intro": [
-    "The Starter listing costs $230 and displays a $1,000 balance. These figures describe different things. Neither the price nor the displayed balance proves that a grant applies to your account. Ask AWS which program issued it and whether you may use it."
+    "AWS Promotional Credit cannot be bought from a third party. Amazon Web Services states plainly that it does not sell Promotional Credit, and reselling or transferring credit violates the AWS Promotional Credit Terms. The only reliable path to AWS credits is through AWS's own programs — AWS Activate for startups, nonprofit and research credit programs, or promotional offers tied to your own AWS account. DotCloudShop does not sell AWS credits or pre-created account credentials. This guide explains the official process and where DotCloudShop's guidance fits.",
+    "Searches for \"AWS credits buy,\" \"buy AWS credits,\" \"AWS buy credits,\" \"buy Amazon AWS credits,\" and \"buy AWS credits credits account\" point to one underlying goal: reducing cloud spend without going through AWS's standard application process. The intent is understandable. AWS bills can scale fast, and a $200,000 credit grant sounds like a shortcut worth taking.",
+    "The problem is structural, not cosmetic. AWS Promotional Credit is tied to a specific AWS account, a specific program, and a specific set of eligibility terms. It has no cash value, cannot be purchased, and cannot be transferred between accounts outside narrow exceptions. Any offer claiming otherwise sits outside AWS's published terms.",
+    "This article breaks down what AWS credits actually are, why third-party \"credit account\" offers carry risk, and what DotCloudShop provides instead: guidance on the official application process, not credit sales."
   ],
   "blocks": [
     {
       "t": "h2",
-      "text": "Estimate eligible usage"
+      "text": "What are AWS credits?"
     },
     {
       "t": "p",
-      "text": "If a valid grant covers $500 of eligible usage each month for six remaining months, you can use at most $3,000 during that period. Storage, support or marketplace charges outside the grant remain payable. Check each service against your award."
+      "text": "AWS credits — formally called AWS Promotional Credit — are a billing offset applied to an AWS account. They reduce the amount owed on an invoice for Eligible Services, up to the credit balance available."
+    },
+    {
+      "t": "p",
+      "text": "Key characteristics, per the AWS Promotional Credit Terms and Conditions (aws.amazon.com/awscredits/):"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Redemption: Credit applies only after a code is redeemed through the AWS Site or disbursed directly to an account.",
+        "Scope: Credit offsets only AWS-designated Eligible Services. Ineligible Services include AWS Marketplace, AWS Professional Services, AWS Training, domain registration, and several others.",
+        "Ownership: Credit may only be applied to the account it was issued for, aside from authorized sharing within an AWS Organization.",
+        "Value: Credit has no intrinsic value, is not redeemable for cash, and is nonrefundable.",
+        "Expiration: Credit expires on a fixed date. Unused credit is forfeited.",
+        "Resale: AWS and its affiliates do not sell Promotional Credit. Selling, licensing, renting, or transferring credit outside an AWS Organization violates the Terms."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "A separate concept — an AWS account balance or billing arrangement — refers to how an existing account's invoices are settled (credit card, invoice billing, consolidated billing under an AWS Organization). This is distinct from Promotional Credit and is not something that can be bought as a standalone product either. Both concepts are also distinct from the AWS account itself, which is the credential and billing identity a customer creates directly with AWS."
     },
     {
       "t": "h2",
-      "text": "Check the competing AWS listings"
+      "text": "Why do people want to Buy AWS credits accounts?"
     },
     {
       "t": "p",
-      "text": "A 5K label appears on both AWS pages at different prices. Do not treat the labels as interchangeable. Ask for the program name, grant date, expiry and covered services. Under the [AWS Promotional Credit Terms](https://aws.amazon.com/awscredits/), a sale voids promotional credit even if an account screen still shows a positive balance."
+      "text": "Three motivations drive most searches for AWS credit offers:"
     },
     {
-      "t": "h3",
-      "text": "Before you order"
+      "t": "ul",
+      "items": [
+        "Reducing early-stage infrastructure costs. Startups and small teams want to extend runway before committing to paid infrastructure.",
+        "Funding AI workload experimentation. Training or running inference on models, including through Amazon Bedrock, consumes compute fast, and credit lowers the barrier to testing.",
+        "Avoiding a lengthy application process. Some assume a purchased \"credit account\" is faster than applying through AWS Activate or another official program."
+      ]
     },
     {
       "t": "p",
-      "text": "For compute requirements, compare the [AWS vCPU and Bedrock guide](/buy-aws-account/#guide-title)."
+      "text": "Each of these motivations is legitimate. None of them changes the terms AWS has published. The AWS Promotional Credit Terms state directly: \"we and our affiliates do not sell Promotional Credit.\" Any offer to buy AWS credits outside an official AWS program sits outside the Agreement that governs those credits."
+    },
+    {
+      "t": "h2",
+      "text": "What are the key benefits of Buy verified AWS credit account?"
     },
     {
       "t": "p",
-      "text": "[Contact DotCloudShop](/contact-us/) to confirm delivery timing, regional eligibility and any provider consent needed for your order. Keep your order reference for support."
+      "text": "Credit obtained through an official AWS program carries protections a third-party \"credit account\" cannot replicate:"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Account-level compliance. Credit applied through AWS Activate, the Cloud Credits for Nonprofits Program, or the AWS Cloud Credits for Research Program is tied to your own AWS account and your own billing identity.",
+        "Documented eligibility. Programs like AWS Activate specify funding stage, account age, and billing tier requirements (aws.amazon.com/startups/credits/), so the credit grant is traceable and auditable.",
+        "No fraud exposure. Section 4 of the AWS Promotional Credit Terms states that AWS will void credit obtained through fraud or misuse, and may require reimbursement. Verified eligibility avoids this outcome entirely.",
+        "Support access. Legitimately issued credit keeps your account in good standing for AWS support channels and partner programs.",
+        "Continuity. Credit tied to your own account does not disappear if a third-party seller's access is revoked."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "A verified application is slower than a purchase claim. It is also the only path that keeps the credit valid."
+    },
+    {
+      "t": "h2",
+      "text": "Can you use AI models with buy AWS credit accounts?"
+    },
+    {
+      "t": "p",
+      "text": "Yes — when the credit is applied to Eligible Services on your own account. AWS Activate explicitly supports AI workloads, including building with Amazon Bedrock, and the AI for Startups track offers $200,000 or more in credit for startups scaling AI-native products (aws.amazon.com/startups/credits/)."
+    },
+    {
+      "t": "p",
+      "text": "Two conditions apply regardless of workload type:"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Service eligibility. Promotional Credit excludes several services by default, including Amazon Mechanical Turk and AWS Marketplace purchases. Confirm Bedrock and related AI services are covered under your specific credit grant before relying on it for budget planning.",
+        "Account ownership. Credit only offsets charges on the account it was issued to. A purchased or shared account breaks this link, since the credit's eligibility and compliance obligations stay tied to whoever originally applied."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AI workloads do not create an exception to AWS's no-resale policy on Promotional Credit. The same terms apply whether the workload is a static website or a Bedrock-based inference pipeline."
+    },
+    {
+      "t": "h2",
+      "text": "Can you AWS Buy Credits from DotCloudShop?"
+    },
+    {
+      "t": "p",
+      "text": "DotCloudShop does not sell AWS Promotional Credit, pre-loaded AWS accounts, or AWS account credentials. AWS's own terms make this position unavoidable for any legitimate service provider: AWS and its affiliates do not sell Promotional Credit, and third parties cannot legally resell it either."
+    },
+    {
+      "t": "p",
+      "text": "What DotCloudShop does provide is guidance — explaining how the official credit programs work, what documentation they require, and how to avoid offers that misrepresent AWS's terms. Questions about this guidance can be directed to DotCloudShop through Telegram or WhatsApp."
+    },
+    {
+      "t": "h2",
+      "text": "Why Buy Amazon AWS credits through official programs instead of creating additional accounts?"
+    },
+    {
+      "t": "h2",
+      "text": "AWS states directly that an account created solely to obtain Promotional Credit will have any applied credit voided. Creating \"additional accounts\" to chase credit offers does not reduce risk. It increases it."
+    },
+    {
+      "t": "h2",
+      "text": "Why choose DotCloudShop for AWS Credits Buy?"
+    },
+    {
+      "t": "p",
+      "text": "DotCloudShop operates as an information and guidance resource, not a credit marketplace. That distinction matters for anyone researching \"buy AWS credits\" or similar terms. Guidance covers:"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Plain-language explanations of AWS Activate tiers and eligibility requirements",
+        "Identification of red flags in third-party \"AWS credit account\" listings",
+        "Clarification of the difference between Promotional Credit, account balance, billing arrangements, and AWS accounts",
+        "Direct references to AWS's own documentation for verification"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "DotCloudShop does not process credit transfers, does not hold AWS account credentials, and does not act as an intermediary between buyers and sellers of AWS accounts or credit."
+    },
+    {
+      "t": "h2",
+      "text": "What makes to Buy AWS credits offer trustworthy and compliant?"
+    },
+    {
+      "t": "p",
+      "text": "Unsafe offers tend to share the same warning signs:"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Guaranteed instant approval. Official AWS Activate review takes time — Activate Portfolio applications typically return a decision within five to ten business days (aws.amazon.com/startups/credits/). Instant guarantees bypass this review entirely.",
+        "Payment for the credit itself. AWS Promotional Credit has no cash value and cannot legally be sold. Any request for payment specifically for \"credit\" is outside AWS's terms.",
+        "Pre-created account sales. Offers to sell an AWS account \"with credits already loaded\" require transferring login credentials, which conflicts with Section 2.1 of the AWS Customer Agreement on account responsibility (aws.amazon.com/agreement/).",
+        "No Organization ID or Activate Provider link. Legitimate Activate Portfolio credit requires an Org ID from a recognized Activate Provider — an accelerator, angel investor, or venture capital firm.",
+        "Refusal to reference AWS's own terms. A trustworthy source will point directly to aws.amazon.com/awscredits/ or aws.amazon.com/startups/credits/ rather than avoiding the comparison."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "What do you get when you use DotCloudShop for AWS credits Buy?"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Step-by-step walkthroughs of the AWS Activate application process",
+        "Explanations of credit eligibility by funding stage and Activate Provider requirement",
+        "Checklists for identifying non-compliant or fraudulent credit offers",
+        "Clarification of how Promotional Credit, account balance, and billing arrangements differ",
+        "Direct contact through Telegram or WhatsApp for questions about the application process"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "DotCloudShop's role stops at guidance. Any AWS credit application, account creation, or billing setup should go through AWS directly."
+    },
+    {
+      "t": "h2",
+      "text": "Apply through AWS, not around it"
+    },
+    {
+      "t": "p",
+      "text": "AWS Promotional Credit exists to offset invoiced charges on a specific, compliant AWS account. It has no resale value, no transferability outside narrow exceptions, and no mechanism for third-party purchase. AWS's own terms confirm this directly: the company does not sell Promotional Credit, and accounts created solely to obtain it will have that credit voided."
+    },
+    {
+      "t": "p",
+      "text": "The official path — AWS Activate for startups, or the nonprofit and research credit programs for other eligible organizations — takes a documented application, not a purchase. It is also the only path that keeps your credit, your account, and your AI workloads compliant with AWS's Agreement."
+    },
+    {
+      "t": "p",
+      "text": "If you have questions about which AWS credit program fits your startup, or need help verifying whether a third-party offer holds up against AWS's published terms, reach DotCloudShop through Telegram or WhatsApp."
     },
     {
       "t": "faq",
-      "title": "Frequently asked questions",
+      "title": "Frequently Asked Questions",
       "items": [
         {
-          "q": "Can I transfer a promotional balance to my AWS account?",
+          "q": "Does DotCloudShop accept crypto payments for AWS credits?",
           "a": [
             {
               "t": "p",
-              "text": "AWS restricts transfers. Its rules distinguish authorized sharing inside an AWS Organization from a sale."
+              "text": "DotCloudShop does not sell AWS Promotional Credit, AWS accounts, or account balance, so no payment method applies to a credit purchase. Questions about available guidance services can be directed to DotCloudShop via Telegram or WhatsApp."
             }
           ]
         },
         {
-          "q": "How do I apply for startup credits directly?",
+          "q": "How do I contact DotCloudShop?",
           "a": [
             {
               "t": "p",
-              "text": "Review [AWS Activate eligibility](https://aws.amazon.com/startups/credits/) and apply for the account you plan to use. Approval and the amount depend on AWS."
-            }
-          ]
-        },
-        {
-          "q": "Does the seven-day replacement label protect credit validity?",
-          "a": [
-            {
-              "t": "p",
-              "text": "It cannot change AWS rules. Ask support for written coverage before paying because the general cloud policy only covers login."
-            }
-          ]
-        },
-        {
-          "q": "How many AWS credit listings can I compare?",
-          "a": [
-            {
-              "t": "p",
-              "text": "6 of 6 options are listed in stock. Prices range from $230 to $19,000. Check the selected option before paying."
-            }
-          ]
-        },
-        {
-          "q": "What should I do if I cannot log in?",
-          "a": [
-            {
-              "t": "p",
-              "text": "Report the problem to [order support](/contact-us/) immediately. The general policy requires login within 30 minutes of delivery."
+              "text": "DotCloudShop can be reached through Telegram or WhatsApp for questions about AWS Activate eligibility, the application process, and identifying non-compliant credit offers."
             }
           ]
         }
       ]
+    },
+    {
+      "t": "h2",
+      "text": "Meta data"
+    },
+    {
+      "t": "p",
+      "text": "Meta title\nBuy AWS Credits? Why to Apply Through AWS Instead"
+    },
+    {
+      "t": "p",
+      "text": "Meta description\nThinking about buying AWS credits? See why third-party offers violate AWS's terms, and how to apply for Activate Credits the official way."
     }
   ]
 }
