@@ -144,7 +144,7 @@ const creditPlan = (amount: number, price: number, years: number, tier: string, 
   },
 });
 
-// Accounts from 16 cloud providers (AWS has two products), with their real variations and prices.
+// AWS has two products under the same provider.
 const cloudSeeds: CloudSeed[] = [
   {
     key: "aws", name: "AWS Account", provider: "Amazon Web Services", color: "#FF9900", mono: "AWS", badge: "Best Seller",
@@ -272,6 +272,25 @@ const cloudSeeds: CloudSeed[] = [
     short: "Ready-to-use Vultr cloud accounts for VPS hosting, cloud GPU, storage and more.",
     bullets: ["VPS, GPU & storage access", "Login warranty", "Telegram & WhatsApp support"],
     price: 40,
+  },
+  {
+    key: "civo", name: "Civo Account", provider: "Civo", color: "#00D875", mono: "Ci",
+    short: "Civo account for Kubernetes clusters, virtual machines and object storage.",
+    bullets: ["Ready-to-use account", "Login support", "Cloud usage billed separately"],
+    price: 30,
+  },
+  {
+    key: "scaleway", name: "Scaleway Account", provider: "Scaleway", color: "#A875F6", mono: "Sc",
+    short: "Scaleway account for European cloud servers, databases and application hosting.",
+    bullets: ["Ready-to-use account", "Login support", "Cloud usage billed separately"],
+    price: 30,
+  },
+  {
+    key: "atlantic-cloud", name: "Atlantic Cloud Account", provider: "Atlantic.Net", color: "#375CF7", mono: "At",
+    headline: "Atlantic Cloud",
+    short: "Atlantic.Net account for cloud servers, storage and hosting.",
+    bullets: ["Ready-to-use account", "Login support", "Cloud usage billed separately"],
+    price: 30,
   },
   {
     key: "amazon-ses", name: "Amazon SES Account", provider: "Amazon SES", color: "#DD344C", mono: "SES", badge: "Premium",

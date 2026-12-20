@@ -1,3 +1,5 @@
+import { cloudProviderCount } from "./products";
+
 // Page copy for DotCloudShop.
 // Body text was reworded from the live site; paste your original wording here if you prefer.
 
@@ -24,7 +26,7 @@ export const ticker: TickerItem[] = [
 ];
 
 export const steps = [
-  { n: "01", title: "Choose Your Product", text: "Pick a virtual card balance from $10 to $2,000, or a ready-to-use account from 16 cloud providers." },
+  { n: "01", title: "Choose Your Product", text: `Pick a virtual card balance from $10 to $2,000, or a ready-to-use account from ${cloudProviderCount} cloud providers.` },
   { n: "02", title: "Pay With Crypto", text: "Check out with Bitcoin, USDT or other crypto. No bank, no KYC, no paperwork." },
   { n: "03", title: "Delivered in Minutes", text: "Get your card number, expiry and CVV, or your cloud login details, usually within minutes." },
 ];

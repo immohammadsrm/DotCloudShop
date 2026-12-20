@@ -5,9 +5,11 @@ import akamaiConnected from "@/content/articles/akamai-connected.json";
 import alibaba from "@/content/articles/alibaba-cloud.json";
 import amazonSeller from "@/content/articles/amazon-seller.json";
 import amazonSes from "@/content/articles/amazon-ses.json";
+import atlanticCloud from "@/content/articles/atlantic-cloud.json";
 import aws from "@/content/articles/aws.json";
 import awsCredits from "@/content/articles/aws-credits.json";
 import azure from "@/content/articles/azure.json";
+import civo from "@/content/articles/civo.json";
 import digitalocean from "@/content/articles/digitalocean.json";
 import googleCloud from "@/content/articles/google-cloud.json";
 import hetzner from "@/content/articles/hetzner.json";
@@ -15,6 +17,7 @@ import ibmCloud from "@/content/articles/ibm-cloud.json";
 import kamatera from "@/content/articles/kamatera.json";
 import oracle from "@/content/articles/oracle-cloud.json";
 import ovhcloud from "@/content/articles/ovhcloud.json";
+import scaleway from "@/content/articles/scaleway.json";
 import upcloud from "@/content/articles/upcloud.json";
 import vultr from "@/content/articles/vultr.json";
 
@@ -39,9 +42,11 @@ const articles: Record<string, Article> = {
   "alibaba-cloud": alibaba as Article,
   "amazon-seller": amazonSeller as Article,
   "amazon-ses": amazonSes as Article,
+  "atlantic-cloud": atlanticCloud as Article,
   aws: aws as Article,
   "aws-credits": awsCredits as Article,
   azure: azure as Article,
+  civo: civo as Article,
   digitalocean: digitalocean as Article,
   "google-cloud": googleCloud as Article,
   hetzner: hetzner as Article,
@@ -49,6 +54,7 @@ const articles: Record<string, Article> = {
   kamatera: kamatera as Article,
   "oracle-cloud": oracle as Article,
   ovhcloud: ovhcloud as Article,
+  scaleway: scaleway as Article,
   upcloud: upcloud as Article,
   vultr: vultr as Article,
 };
