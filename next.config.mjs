@@ -9,7 +9,12 @@ const nextConfig = {
   async headers() {
     const headers = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     const sources = ALLOW_INDEXING ? ["/cart/:path*", "/checkout/:path*", "/api/:path*"] : ["/:path*"];
-    return sources.map(source => ({ source, headers }));
+    const rules = sources.map(source => ({ source, headers }));
+    const revision = process.env.VERCEL_GIT_COMMIT_SHA;
+    if (revision && /^[a-f0-9]{40}$/.test(revision)) {
+      rules.push({ source: "/sitemap.xml", headers: [{ key: "X-Site-Revision", value: revision }] });
+    }
+    return rules;
   },
   async redirects() {
     return [

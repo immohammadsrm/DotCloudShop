@@ -23,12 +23,12 @@ module.exports = function start({ file, git, ready }) {
         failures = 0;
         log("Waiting for Vercel " + head);
       }
-      const endpoint = "https://api.github.com/repos/immohammadsrm/DotCloudShop/commits/" + head + "/status";
-      const result = await fetch(endpoint, { signal: AbortSignal.timeout(12000), cache: "no-store" });
-      if (!result.ok) throw Error("GitHub HTTP " + result.status);
-      const state = (await result.json()).statuses.find(s => s.context === "Vercel")?.state;
-      if (state !== "success") {
-        if (state === "error" || state === "failure") throw Error("Deployment " + state);
+      // Match the live sitemap against the pushed commit, even after a restart.
+      const result = await fetch("https://www.dotcloudshop.com/sitemap.xml", {
+        method: "HEAD", signal: AbortSignal.timeout(12000), cache: "no-store",
+      });
+      if (!result.ok) throw Error("Sitemap HTTP " + result.status);
+      if (result.headers.get("x-site-revision") !== head) {
         if (++failures > 10) delay = 300000;
         return;
       }
