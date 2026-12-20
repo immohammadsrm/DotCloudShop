@@ -1,12 +1,12 @@
 {
   "key": "aws",
-  "title": "A Practical Guide to Getting Cloud Access Fast",
+  "title": "AWS account buying guide",
   "tagline": "Buy AWS Account",
   "meta": {
-    "title": "Buy AWS Account | Compare vCPU, Bedrock & Kiro Options",
-    "description": "Compare AWS account prices from $25, vCPU tiers and Bedrock request limits. Check regional quotas, model access and AWS assignment terms before you order."
+    "title": "Buy AWS Account | vCPUs, Credits, Bedrock & Kiro Options",
+    "description": "Compare AWS accounts from $25 by vCPU quota, Bedrock request rate or Kiro access. Check credit eligibility and login warranty terms before you order."
   },
-  "short": "Compare AWS accounts by compute quota or AI access. Prices start at $25 for the 5 vCPU option. Check the AWS account assignment requirements before payment.",
+  "short": "Compare AWS accounts from $25 for 5 vCPUs. Choose a compute tier, a Bedrock request rate or a Kiro-enabled account. AWS usage charges are separate.",
   "related": [
     "cloud-aws-credits",
     "cloud-google-cloud",
@@ -14,10 +14,49 @@
     "cloud-amazon-ses"
   ],
   "intro": [
-    "Setting up a reliable Amazon Web Services environment usually means passing strict verification checks, linking a valid payment method, and waiting through delays that can stall a project before it even starts. For developers, agencies, and businesses that need cloud resources right away, this process can feel like an unnecessary barrier. That's why many people choose to buy AWS account access through a trusted seller instead of building one from scratch.",
-    "This guide explains what AWS is, why an AWS account matters, and how buying one from DotCloudShop can save you time, reduce friction, and get your projects running sooner. You'll also learn how AI tools fit into the picture, what happens when you buy amazon aws account credentials, and how our process works from start to finish."
+    "When comparing an AWS account for sale, start with the workload you plan to run. For a web server, check the EC2 quota in your region. For a chatbot, check how many requests your chosen model can handle per minute. For coding with Kiro, look for the option labeled Kiro Enabled Account."
   ],
   "blocks": [
+    {
+      "t": "h2",
+      "text": "Which vCPU tier fits your project?"
+    },
+    {
+      "t": "p",
+      "text": "The 5 vCPU account costs $25. If you plan to run two 4 vCPU instances at the same time, you need at least 8 available vCPUs in the same quota group and region. The 8 vCPU option costs $30."
+    },
+    {
+      "t": "p",
+      "text": "A quota sets a limit on what you can run. The account price does not cover the cost of running your instances. Check [EC2 On-Demand Instance quotas](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-on-demand-instances.html) and [EC2 pricing](https://aws.amazon.com/ec2/pricing/) for your instance type."
+    },
+    {
+      "t": "h2",
+      "text": "What to check before you buy AWS Bedrock accounts"
+    },
+    {
+      "t": "p",
+      "text": "The $80 and $160 Bedrock options both list 5 vCPUs. The difference is the request rate. The $80 option lists 10 requests per minute (RPM), while the $160 option lists 50 RPM."
+    },
+    {
+      "t": "p",
+      "text": "For example, a chatbot sending 20 requests in a minute would exceed 10 RPM. Before choosing 50 RPM, confirm that the quota applies to your model and region. Review [Amazon Bedrock quotas](https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html) for other limits, including tokens per minute."
+    },
+    {
+      "t": "p",
+      "text": "The $160 Kiro option is a separate listing. If you need both Kiro and Bedrock, [ask support about access](/contact-us/) before ordering."
+    },
+    {
+      "t": "h2",
+      "text": "Do AWS accounts include credits?"
+    },
+    {
+      "t": "p",
+      "text": "A vCPU or Bedrock listing does not imply a credit balance. The credit account options list balances from 5K to 100K. Compare the [AWS credit listings](/buy-aws-credits/) and confirm the credit type, eligible services and expiration date with AWS."
+    },
+    {
+      "t": "p",
+      "text": "AWS prohibits selling promotional credits. An advertised balance alone does not establish that you can use it. Read the [AWS Promotional Credit Terms](https://aws.amazon.com/awscredits/) before paying."
+    },
     {
       "t": "h2",
       "text": "What is AWS?"
@@ -31,34 +70,6 @@
       "text": "AWS operates data centers across multiple regions worldwide, giving businesses the flexibility to deploy applications closer to their users. Its core services include Amazon EC2 for virtual computing, Amazon S3 for object storage, Amazon RDS for managed databases, and a growing suite of machine learning and AI tools. Because AWS scales up or down based on demand, it has become a standard choice for startups, enterprises, and independent developers alike."
     },
     {
-      "t": "p",
-      "text": "Understanding what AWS offers helps explain why so many people look to buy aws account access rather than go through the standard sign-up process, especially when they need to skip repetitive setup steps and start working immediately."
-    },
-    {
-      "t": "h2",
-      "text": "Why Will You Choose to Buy AWS Account?"
-    },
-    {
-      "t": "p",
-      "text": "An AWS account gives you direct access to one of the most widely used cloud ecosystems available today. Choosing to buy aws account credentials instead of registering your own comes down to convenience, speed, and avoiding common sign-up obstacles."
-    },
-    {
-      "t": "p",
-      "text": "New AWS sign-ups often require a valid credit card, phone verification, and sometimes additional identity checks that can take days to clear. If you're testing a product, running a short-term project, or scaling a client's infrastructure, this delay can be costly. When you buy amazon aws account access through a seller, much of that setup work has already been completed."
-    },
-    {
-      "t": "p",
-      "text": "This option also appeals to people who want to separate personal and business cloud usage, or who need a dedicated account for a specific aws account buy use case, such as hosting, testing environments, or running AI workloads."
-    },
-    {
-      "t": "h2",
-      "text": "What Are the Key Benefits of AWS Account Buy?"
-    },
-    {
-      "t": "p",
-      "text": "AWS accounts offer practical advantages that extend across compute power, storage, networking, and specialized AI services. These benefits make it one of the more flexible cloud platforms on the market:"
-    },
-    {
       "t": "ul",
       "items": [
         "Pay-as-you-go pricing that lets you scale costs based on actual usage rather than fixed infrastructure spending.",
@@ -69,144 +80,25 @@
       ]
     },
     {
-      "t": "p",
-      "text": "For businesses browsing an aws account for sale, these benefits are the main reason the investment makes sense. Instead of configuring infrastructure manually, you get immediate access to a platform already capable of supporting production workloads, development testing, or experimentation at scale."
-    },
-    {
       "t": "h2",
-      "text": "Can You Use AI Models in Our Buy AWS Account?"
+      "text": "How to order an AWS account"
     },
     {
       "t": "p",
-      "text": "Yes, AWS supports a range of AI and machine learning tools that you can access once you buy Amazon AWS account credentials from us. Services such as Amazon SageMaker allow you to build, train, and deploy machine learning models, while Amazon Bedrock gives developers access to foundation models for generative AI applications."
-    },
-    {
-      "t": "p",
-      "text": "These tools are useful for businesses building chatbots, recommendation engines, data analysis pipelines, or automated content systems. Because AWS handles the underlying infrastructure, you can focus on model development rather than server maintenance."
-    },
-    {
-      "t": "p",
-      "text": "If your goal is to experiment with AI workloads without committing to expensive dedicated hardware, an AWS account purchased through DotCloudShop gives you a practical starting point. Many customers specifically buy aws credits account packages to offset the compute costs associated with training and running these AI models, making experimentation more affordable from the outset."
-    },
-    {
-      "t": "h2",
-      "text": "Can You Also Buy AWS Credit Accounts From Us?"
-    },
-    {
-      "t": "p",
-      "text": "Yes, DotCloudShop also offers the option to buy aws credits account packages alongside standard account purchases. AWS credits can help reduce your out-of-pocket costs when running compute-heavy workloads, testing new services, or scaling infrastructure for a short-term project."
-    },
-    {
-      "t": "p",
-      "text": "Credits function similarly to a prepaid balance applied toward your AWS usage. Rather than paying directly for every service as you go, the credit balance absorbs those charges until it's used up. This is particularly useful for developers who want to buy aws credits account bundles for testing environments without worrying about unexpected billing."
-    },
-    {
-      "t": "p",
-      "text": "If you're looking at an AWS account for sale and want to pair it with available credits, reach out to our team through Telegram or WhatsApp to confirm current availability and details, since credit amounts and terms can vary."
-    },
-    {
-      "t": "h2",
-      "text": "Why Buy AWS Account Instead of Creating One?"
-    },
-    {
-      "t": "p",
-      "text": "Creating an AWS account from scratch requires valid identification, a working payment method, and patience while Amazon reviews new sign-ups. For many users, this process introduces delays that don't align with project deadlines or client expectations."
-    },
-    {
-      "t": "p",
-      "text": "Choosing to buy AWS account access instead solves several common problems:"
+      "text": "DotCloudShop is an independent seller and is not affiliated with Amazon or AWS. If you plan to buy Amazon AWS accounts for several projects, check the [AWS account assignment requirements](https://aws.amazon.com/legal/aws-account-assignment-requirements/) for each account. Login access alone does not establish that an account can be transferred."
     },
     {
       "t": "ol",
       "items": [
-        "Faster access – you skip the waiting period associated with new account verification.",
-        "Reduced setup friction – the groundwork has already been handled before the account reaches you.",
-        "Flexibility for specific use cases – whether you need a dedicated account for testing, hosting, or an AWS account buy scenario tied to a client project, buying one keeps your main business account separate.",
-        "Avoiding repeated verification issues – some users face recurring identity checks when registering multiple accounts themselves."
+        "Select the account option that matches your workload and check its current price and availability.",
+        "Confirm the region, quotas, billing arrangements and transfer eligibility before payment.",
+        "Add your selection to the cart and follow the payment instructions at checkout.",
+        "After delivery, log in within 30 minutes and report any login issue during that window."
       ]
     },
     {
-      "t": "p",
-      "text": "For agencies managing several clients, or developers who need to buy Amazon AWS account access on a recurring basis, purchasing accounts directly is often more practical than repeating Amazon's standard registration process every time."
-    },
-    {
       "t": "h2",
-      "text": "Why Will You Buy AWS Account From Us?"
-    },
-    {
-      "t": "p",
-      "text": "DotCloudShop focuses on providing straightforward access to AWS accounts without unnecessary complications. When you buy AWS account credentials from us, you're working with a seller that understands the practical needs of developers, agencies, and small businesses."
-    },
-    {
-      "t": "p",
-      "text": "We aim to keep the process transparent. You know what you're receiving, how to access it, and who to contact if you run into questions. For customers who specifically want to buy Amazon AWS account access for testing, hosting, or AI experimentation, we structure our offerings to match those common use cases rather than treating every sale the same way."
-    },
-    {
-      "t": "p",
-      "text": "It's worth noting that DotCloudShop operates as an independent seller and is not affiliated with Amazon or AWS directly. Because of this, we recommend reviewing AWS's terms of use and using any purchased account responsibly, just as you would with any cloud service account."
-    },
-    {
-      "t": "p",
-      "text": "If you've been comparing options for an aws account for sale, our goal is to make the buying process as clear and low-friction as the accounts themselves."
-    },
-    {
-      "t": "h2",
-      "text": "Why We Are the Best When It Comes to AWS Account Buy"
-    },
-    {
-      "t": "p",
-      "text": "Not every provider offering an AWS account buy service puts the same effort into communication and follow-up. DotCloudShop prioritizes clear, direct contact with customers before and after a purchase, which matters when you're relying on cloud infrastructure for real projects."
-    },
-    {
-      "t": "p",
-      "text": "A few things set our approach apart:"
-    },
-    {
-      "t": "ul",
-      "items": [
-        "Direct communication through Telegram and WhatsApp, so you're never left waiting for a response.",
-        "Straightforward purchasing process, without unnecessary steps or confusing instructions.",
-        "Honest limitations, including clear information about what support covers and what doesn't.",
-        "Options for both standard accounts and credit-based purchases, depending on what your project needs."
-      ]
-    },
-    {
-      "t": "p",
-      "text": "When you buy Amazon AWS account access from DotCloudShop, our focus stays on making sure you understand exactly what you're getting. We don't promise features or guarantees that aren't part of the actual service, because trust matters more than an inflated sales pitch."
-    },
-    {
-      "t": "h2",
-      "text": "How to Buy AWS Account From Our Website?"
-    },
-    {
-      "t": "p",
-      "text": "Buying an AWS account through DotCloudShop is designed to be simple. Here's a general outline of what the process looks like:"
-    },
-    {
-      "t": "ol",
-      "items": [
-        "Browse available options on our website to see current account types and any AWS account for sale listings.",
-        "Reach out through Telegram or WhatsApp to confirm availability, ask questions, and discuss which account type fits your needs, whether that's a standard account or one paired with AWS credits.",
-        "Complete your purchase following the instructions provided by our team.",
-        "Receive your account details along with login instructions.",
-        "Log in and confirm access as soon as possible after receiving your credentials."
-      ]
-    },
-    {
-      "t": "p",
-      "text": "Because specific steps, pricing, and payment methods may be updated over time, confirming details directly with our team before you buy AWS account access ensures you have the most accurate information for your specific AWS account buy request."
-    },
-    {
-      "t": "h2",
-      "text": "What Do You Get When You Buy AWS Account From Us?"
-    },
-    {
-      "t": "p",
-      "text": "When you buy AWS account credentials from DotCloudShop, you receive working login details for an AWS account, along with basic guidance on accessing and using it. Depending on what you've arranged with our team, this may also include a buy aws credits account package to help offset early usage costs."
-    },
-    {
-      "t": "p",
-      "text": "Here's what's generally included:"
+      "text": "What comes with your order?"
     },
     {
       "t": "ul",
@@ -219,61 +111,54 @@
     },
     {
       "t": "p",
-      "text": "What you won't find bundled in automatically are specific guarantees beyond successful login, extended account management services, or ongoing AWS billing support. If an aws account for sale includes additional extras, our team will confirm those details directly with you before purchase."
-    },
-    {
-      "t": "h2",
-      "text": "Summary"
-    },
-    {
-      "t": "p",
-      "text": "Buying an AWS account through DotCloudShop offers a faster alternative to Amazon's standard registration process, particularly for developers, agencies, and businesses that need cloud access without delays. Across this guide, we've covered what AWS is, the practical benefits of having an account, how AI tools like SageMaker and Bedrock fit into AWS's ecosystem, and why some customers choose to buy aws credits account bundles alongside their purchase."
-    },
-    {
-      "t": "p",
-      "text": "If you've been weighing whether to buy amazon aws account access or build one yourself, the decision often comes down to how much time you're willing to spend on setup and verification. For many, the aws account buy route simply makes more sense when deadlines and client needs are involved."
-    },
-    {
-      "t": "p",
-      "text": "If you're ready to move forward, reach out to DotCloudShop through Telegram or WhatsApp to discuss current account availability, confirm details, and get started with your AWS access today."
+      "text": "The login warranty ends after a successful login. It does not cover later suspensions, account management or ongoing billing support. Read the [cloud account refund policy](/refund_returns/#cloud-accounts) for the full terms."
     },
     {
       "t": "faq",
-      "title": "FAQs",
+      "title": "AWS account FAQs",
       "items": [
         {
-          "q": "1. Can you buy AWS account with crypto?",
+          "q": "How much does an AWS account cost here?",
           "a": [
             {
               "t": "p",
-              "text": "Payment options can vary, so the best way to confirm whether crypto is accepted for your purchase is to message our team directly through Telegram or WhatsApp before you buy amazon aws account access. We'll confirm current accepted payment methods at the time of your order."
+              "text": "The 5 vCPU option starts at $25. Bedrock options start at $80, and the Kiro option costs $160. Budget separately for AWS usage."
             }
           ]
         },
         {
-          "q": "2. Will you have after-sales support?",
+          "q": "Does every account include Bedrock or Kiro?",
           "a": [
             {
               "t": "p",
-              "text": "Yes, our team remains available through Telegram and WhatsApp after your purchase for questions related to account access. While we can't guarantee ongoing account management, we're available to help with login issues and general inquiries about your aws account for sale purchase."
+              "text": "No. Select the listing for the feature you need. A higher vCPU quota alone does not indicate Bedrock or Kiro access."
             }
           ]
         },
         {
-          "q": "3. Will you get any replacement or refund if the account is broken or not good?",
+          "q": "Can I pay with cryptocurrency?",
           "a": [
             {
               "t": "p",
-              "text": "We provide a login warranty only. This means that once you've successfully logged into the account using the credentials we provide, responsibility for the account shifts to you. If an issue arises after a successful login, we're unable to offer a refund or replacement, so we recommend logging in and confirming access as soon as you receive your credentials."
+              "text": "Yes. Checkout supports BTC and USDT. Check the payment screen for other available currencies."
             }
           ]
         },
         {
-          "q": "4. How can you contact us?",
+          "q": "How do I get help with a login problem?",
           "a": [
             {
               "t": "p",
-              "text": "You can reach our team directly through Telegram or WhatsApp. Both channels are available for pre-purchase questions, order confirmation, and post-purchase support related to your AWS account."
+              "text": "Use [Telegram or WhatsApp support](/contact-us/) within 30 minutes of delivery. Have your order reference ready and describe the login error."
+            }
+          ]
+        },
+        {
+          "q": "What happens if delivery is late?",
+          "a": [
+            {
+              "t": "p",
+              "text": "If DotCloudShop misses the delivery time, the [refund policy](/refund_returns/) provides for a full refund within 24 hours."
             }
           ]
         }
