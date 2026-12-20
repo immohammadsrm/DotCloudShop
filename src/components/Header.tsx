@@ -66,26 +66,26 @@ export default function Header() {
       </div>
 
       <div className="container-xl">
-        <div className="flex h-[68px] items-center justify-between">
+        <div className="relative flex h-[68px] items-center justify-between">
           <Logo />
 
           <nav className="hidden items-center gap-0.5 lg:flex" onMouseLeave={() => setMenu(null)}>
             <Link href="/" className={nav("/")} onMouseEnter={() => setMenu(null)}>Home</Link>
 
-            <div className="relative" onMouseEnter={() => setMenu("cloud")}>
+            <div onMouseEnter={() => setMenu("cloud")}>
               <Link href="/shop/" className={`${nav("/__", onCloud)}${menu === "cloud" ? " is-open" : ""}`} aria-haspopup="true" aria-expanded={menu === "cloud"}>
                 Cloud Services <ChevronDown className={`h-3.5 w-3.5 transition-transform ${menu === "cloud" ? "rotate-180" : ""}`} />
               </Link>
               {menu === "cloud" && (
-                <div className="absolute left-1/2 top-full w-[720px] -translate-x-[30%] pt-3">
-                  <div className="glass dropdown-in p-3">
+                <div className="absolute left-1/2 top-1/2 mt-4 w-full max-w-[1080px] -translate-x-1/2 pt-4">
+                  <div className="glass dropdown-in max-h-[calc(100dvh-116px)] overflow-y-auto p-4">
                     <div className="mb-2 flex items-center justify-between px-2">
                       <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">{cloudProviderCount} cloud platforms</span>
                       <Link href="/shop/#cloud" className="flex items-center gap-1 text-[11px] font-semibold text-accent-bright hover:text-accent-soft">
                         View all <ArrowRight className="h-3 w-3" />
                       </Link>
                     </div>
-                    <div className="grid grid-cols-3 gap-1">
+                    <div className="grid grid-cols-3 gap-x-3 gap-y-1 min-[1152px]:grid-cols-4">
                       {cloudProducts.map((p) => (
                         <Link key={p.id} href={`/${p.slug}/`} className="sub-item">
                           <span className="sub-icon"><ProviderTile mono={p.mono} color={p.color} size="sm" logo={p.logo} /></span>
@@ -102,20 +102,20 @@ export default function Header() {
               )}
             </div>
 
-            <div className="relative" onMouseEnter={() => setMenu("vcc")}>
+            <div onMouseEnter={() => setMenu("vcc")}>
               <Link href="/#pricing" className={`${nav("/__", onVcc)}${menu === "vcc" ? " is-open" : ""}`} aria-haspopup="true" aria-expanded={menu === "vcc"}>
                 Virtual Cards <ChevronDown className={`h-3.5 w-3.5 transition-transform ${menu === "vcc" ? "rotate-180" : ""}`} />
               </Link>
               {menu === "vcc" && (
-                <div className="absolute left-0 top-full w-[460px] pt-3">
-                  <div className="glass dropdown-in p-3">
+                <div className="absolute left-1/2 top-1/2 mt-4 w-full max-w-[600px] -translate-x-1/2 pt-4">
+                  <div className="glass dropdown-in max-h-[calc(100dvh-116px)] overflow-y-auto p-4">
                     <div className="mb-2 flex items-center justify-between px-2">
                       <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/35">Prepaid virtual cards</span>
                       <Link href="/#pricing" className="flex items-center gap-1 text-[11px] font-semibold text-accent-bright hover:text-accent-soft">
                         All VCC prices <ArrowRight className="h-3 w-3" />
                       </Link>
                     </div>
-                    <div className="grid grid-cols-2 gap-1">
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1">
                       {vccProducts.map((p) => (
                         <Link key={p.id} href={`/${p.slug}/`} className="sub-item">
                           <span className="sub-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg" style={{ background: "rgba(249,115,22,0.12)", border: "1px solid rgba(249,115,22,0.3)" }}>
