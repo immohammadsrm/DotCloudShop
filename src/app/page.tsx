@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, BookOpen, Check, Cloud, CreditCard, Layers, MessageSquareQuote, Plus, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, Cloud, CreditCard, Layers, Plus, ShieldCheck, Sparkles } from "lucide-react";
 import { cloudProducts, cloudProviderCount, formatPrice, vccProducts } from "@/lib/products";
-import { article, faqs, features, keywords, steps, testimonials, ticker } from "@/lib/content";
+import { faqs, features, steps, ticker } from "@/lib/content";
 import { site } from "@/lib/site";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
@@ -17,16 +17,17 @@ const gradientText = {
   backgroundClip: "text",
 } as const;
 
-export default function HomePage() {
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
+export const metadata = { alternates: { canonical: "/" } };
 
+export default function HomePage() {
+  const organization = {
+    "@context": "https://schema.org", "@type": "Organization",
+    "@id": site.url + "/#organization", name: site.name, url: site.url + "/",
+    contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: site.url + "/contact-us/" },
+  };
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
 
       {/* ───────── HERO ───────── */}
       <section className="relative overflow-hidden">
@@ -57,7 +58,7 @@ export default function HomePage() {
             </h1>
             <p className="mb-6 max-w-md text-[15px] leading-relaxed text-white/45">
               Reloadable VCCs from $10 to $2,000 and ready-to-use accounts from {cloudProviderCount} cloud providers.
-              No KYC, delivered in minutes, backed by 24/7 support.
+              Compare fees, billing requirements and login support before ordering.
             </p>
 
             {/* Two product pills */}
@@ -89,15 +90,15 @@ export default function HomePage() {
               </Link>
               <Link href="/contact-us/" className="btn-outline !px-5 !py-2.5">Contact Us</Link>
               <div className="flex items-center gap-1.5 text-[11px] text-white/40">
-                <Check className="h-3.5 w-3.5 text-accent" /> Instant delivery
+                <Check className="h-3.5 w-3.5 text-accent" /> Digital delivery
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-6">
               {[
-                [site.stats.rating, "Rating"],
-                [site.stats.customers, "Customers"],
-                [site.stats.delivery, "Delivery Time"],
-                [site.stats.kyc, "KYC Required"],
+                [vccProducts.length, "Card balances"],
+                [cloudProducts.length, "Cloud listings"],
+                ["USD", "Pricing"],
+                ["Crypto", "Payment"],
               ].map(([v, l]) => (
                 <div key={l} className="flex flex-col">
                   <span className="font-display text-[19px] font-black leading-none text-white">{v}</span>
@@ -139,7 +140,7 @@ export default function HomePage() {
             icon={<Sparkles className="h-3 w-3" />}
             title="Everything you need to"
             highlight="pay & deploy"
-            text="Pay for anything online with a reloadable virtual card, or launch on a ready-to-use cloud account. Same crypto checkout, same fast delivery."
+            text="Compare loaded card balances and cloud account options. Both categories use the same crypto checkout."
           />
           <div className="grid gap-5 lg:grid-cols-2">
             {/* Virtual cards path */}
@@ -199,8 +200,7 @@ export default function HomePage() {
                   </div>
                   <h3 className="heading mb-3 text-3xl md:text-4xl">Cloud Accounts</h3>
                   <p className="mb-6 max-w-md text-[14px] leading-relaxed text-white/50">
-                    Ready-to-use accounts from {cloudProviderCount} providers — free-trial credits, vCPU tiers, Port 25
-                    open and high-credit accounts, with login warranty.
+                    Compare {cloudProviderCount} providers by price, compute quota and billing requirements. Check provider terms before ordering.
                   </p>
                   <div className="mb-8 grid grid-cols-5 gap-1.5 sm:grid-cols-8">
                     {cloudProducts.filter((p, i, all) => all.findIndex((x) => x.logo === p.logo) === i).map((p, idx) => (
@@ -362,19 +362,19 @@ export default function HomePage() {
           }}
         />
         <Reveal className="container-xl relative z-10 text-center">
-          <div className="badge mx-auto mb-8 w-fit">Instant Money Back Guarantee*</div>
+          <div className="badge mx-auto mb-8 w-fit">Before you order</div>
           <h2 className="heading mb-8 text-5xl md:text-6xl lg:text-7xl">
-            Just 5 minutes! <br />
-            Your Card or Cloud Account <span className="text-gradient">in Your Hand!!</span>
+            Questions about <br />
+            your <span className="text-gradient">order?</span>
           </h2>
           <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-white/45 md:text-xl">
-            No bank application, no KYC. Pay with crypto and start paying or deploying in minutes.
+            Ask our team about merchant acceptance, account access and delivery timing before you pay.
           </p>
           <div className="mx-auto mb-10 grid max-w-3xl gap-3 text-left sm:grid-cols-3">
             {[
-              ["Buy VCC at a cheap price", "Low fees on every card balance."],
-              ["Any amount loaded", "Custom cards available on request."],
-              ["Cloud login warranty", "Full refund if delivery is late."],
+              ["Card fees", "Check creation and service fees."],
+              ["Loaded amount", "Choose from eight card balances."],
+              ["Cloud login warranty", "Check access within 30 minutes."],
             ].map(([t, d]) => (
               <div key={t} className="flex items-start gap-3 rounded-2xl border border-white/[0.06] bg-ink-card/80 p-4">
                 <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent-bright" />
@@ -395,7 +395,7 @@ export default function HomePage() {
             </a>
           </div>
           <p className="mt-6 text-[11px] text-white/30">
-            *See our <Link href="/refund_returns/" className="text-accent-bright hover:underline">refund policy</Link> for details.
+            See our <Link href="/refund_returns/" className="text-accent-bright hover:underline">refund policy</Link> for details.
           </p>
         </Reveal>
       </section>
@@ -409,7 +409,7 @@ export default function HomePage() {
             icon={<ShieldCheck className="h-3 w-3" />}
             title="Why Choose Us for Your"
             highlight="VCC & Cloud Needs?"
-            text="Fast, private payments and ready-to-use infrastructure, with support around the clock."
+            text="Fast, private payments and ready-to-use infrastructure, with support on Telegram and WhatsApp."
           />
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => {
@@ -435,118 +435,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ───────── NUMBERS ───────── */}
-      <section className="section-pad relative overflow-hidden">
-        <div data-parallax="0.3" className="pointer-events-none absolute left-1/2 top-1/2 h-[300px] w-[600px] -translate-x-1/2 -translate-y-1/2" style={{ background: "radial-gradient(ellipse, rgba(249,115,22,0.12) 0%, transparent 65%)", filter: "blur(50px)" }} />
-        <div className="container-xl relative">
-          <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
-            {[
-              [site.stats.rating, "Rating", "From our customers"],
-              [site.stats.customers, "Customers", "Worldwide"],
-              [site.stats.delivery, "Delivery Time", "Automated delivery"],
-              [site.stats.kyc, "KYC Required", "Crypto checkout"],
-            ].map(([v, l, s], i) => (
-              <Reveal key={l} delay={i * 80}>
-                <div className="feature-card relative items-center !p-6 text-center hover:-translate-y-2 md:!p-8">
-                  <div className="font-display mb-3 text-4xl font-black leading-none md:text-5xl" style={{ background: "linear-gradient(135deg, #fed7aa, #f97316, #fb923c)", ...gradientText, filter: "drop-shadow(0 0 20px rgba(251,146,60,0.35))" }}>
-                    {v}
-                  </div>
-                  <div className="mb-1 text-[15px] font-semibold text-white">{l}</div>
-                  <div className="text-[12px] text-white/30">{s}</div>
-                  <div className="absolute bottom-0 left-1/2 h-0.5 w-10 -translate-x-1/2 rounded-full" style={{ background: "linear-gradient(90deg, transparent, #fb923c, transparent)" }} />
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ───────── TESTIMONIALS ───────── */}
-      <section className="section-pad relative overflow-hidden">
-        <div className="container-xl">
-          <SectionHeading
-            badge="Reviews for DotCloudShop"
-            icon={<Star className="h-3 w-3 fill-current" />}
-            title="Our Customers Say"
-            highlight="About Us"
-            text="Many of our customers come back again and again."
-          />
-        </div>
-        <div className="relative">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-28" style={{ background: "linear-gradient(to right, #0a0a0c, transparent)" }} />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-28" style={{ background: "linear-gradient(to left, #0a0a0c, transparent)" }} />
-          <div className="flex overflow-hidden">
-            <div className="animate-marquee-slow flex gap-4 pb-4" style={{ width: "max-content" }}>
-              {[...testimonials, ...testimonials, ...testimonials, ...testimonials].map((t, i) => (
-                <div key={i} className="flex w-[360px] shrink-0 flex-col rounded-3xl border border-white/[0.06] bg-ink-card p-6">
-                  <div className="mb-4 flex items-start justify-between">
-                    <MessageSquareQuote className="h-6 w-6 text-accent/60" />
-                    <div className="flex gap-0.5">
-                      {Array.from({ length: 5 }).map((_, s) => (
-                        <Star key={s} className="h-3.5 w-3.5 fill-accent-bright text-accent-bright" />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="mb-6 flex-1 text-[13px] leading-relaxed text-white/60">&ldquo;{t.text}&rdquo;</p>
-                  <div className="flex items-center gap-3 border-t border-white/[0.05] pt-4">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full text-[11px] font-bold text-white" style={{ background: "linear-gradient(135deg,#fb923c,#9a3412)" }}>
-                      {t.initials}
-                    </div>
-                    <div>
-                      <p className="text-[13px] font-semibold text-white">{t.name}</p>
-                      <p className="text-[11px] text-white/35">{t.role}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────── LONG-FORM ARTICLE ───────── */}
-      <section className="section-pad relative">
-        <div className="container-xl">
-          <SectionHeading badge="Before you buy VCC, read this" icon={<BookOpen className="h-3 w-3" />} title="All Details About" highlight="Buy VCC" />
-          <Reveal>
-            <details className="group mx-auto max-w-4xl rounded-3xl border border-white/[0.06] bg-ink-card p-6 md:p-10">
-              <summary className="flex cursor-pointer list-none flex-col gap-4 sm:flex-row sm:items-center sm:justify-between [&::-webkit-details-marker]:hidden">
-                <div>
-                  <h3 className="font-display text-lg font-bold text-white">{article[0].h}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-white/50">{article[0].p}</p>
-                </div>
-                <span className="btn-outline shrink-0 !text-[12px]">
-                  <span className="group-open:hidden">Read more</span>
-                  <span className="hidden group-open:inline">Show less</span>
-                </span>
-              </summary>
-              <div className="prose-dark mt-4 border-t border-white/[0.05] pt-2">
-                {article.slice(1).map((s) => (
-                  <div key={s.h}>
-                    <h3>{s.h}</h3>
-                    {s.p && <p>{s.p}</p>}
-                    {s.list && (
-                      <ul>
-                        {s.list.map((li) => (
-                          <li key={li}>
-                            <BadgeCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
-                            {li}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                ))}
-                <h3>Conclusion</h3>
-                <p>
-                  <strong className="text-white/80">Get started today</strong> — pick a card, pay with crypto and have it in your hand in about five minutes.
-                </p>
-              </div>
-            </details>
-          </Reveal>
-        </div>
-      </section>
-
       {/* ───────── FAQ ───────── */}
       <section className="section-pad relative">
         <div className="pointer-events-none absolute left-1/2 top-0 h-[260px] w-[600px] -translate-x-1/2" style={{ background: "radial-gradient(ellipse, rgba(249,115,22,0.06) 0%, transparent 70%)", filter: "blur(60px)" }} />
@@ -563,23 +451,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ───────── KEYWORDS ───────── */}
-      <section className="pb-20">
-        <div className="container-xl">
-          <Reveal>
-            <h2 className="font-display mb-4 text-center text-[13px] font-semibold uppercase tracking-[0.18em] text-white/30">
-              Most Searched Keywords for Buy VCC
-            </h2>
-            <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-2">
-              {keywords.map((k) => (
-                <Link key={k} href="/#pricing" className="rounded-full border border-white/[0.06] bg-white/[0.02] px-3 py-1 text-[11px] text-white/40 transition hover:border-accent/40 hover:text-accent-soft">
-                  {k}
-                </Link>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
     </>
   );
 }

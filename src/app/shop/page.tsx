@@ -4,8 +4,8 @@ import PageHero from "@/components/PageHero";
 import ProductGrid from "@/components/ProductGrid";
 
 export const metadata: Metadata = {
-  title: "Shop — Virtual Cards & Cloud Accounts",
-  description: "Loaded virtual cards and ready-to-use cloud accounts. Pay with crypto, delivered in minutes.",
+  title: "Shop Virtual Cards and Cloud Accounts",
+  description: "Compare cloud account prices and virtual card balances. Check service fees, account options and provider requirements, then choose a product to review.",
   alternates: { canonical: "/shop/" },
 };
 
@@ -15,9 +15,9 @@ export default function ShopPage() {
       <PageHero
         crumbs={[{ label: "Shop" }]}
         badge={`All ${allProducts.length} · Virtual Cards ${vccProducts.length} · Cloud Accounts ${cloudProducts.length}`}
-        title="Our Cloud"
-        highlight="Services"
-        text="Loaded virtual cards and ready-to-use cloud accounts. Pay with crypto, delivered in minutes."
+        title="Virtual Cards &"
+        highlight="Cloud Accounts"
+        text="Compare cloud account prices and virtual card balances. Check service fees, account options and provider requirements, then choose a product to review."
       />
       <section className="pb-20">
         <div className="container-xl">

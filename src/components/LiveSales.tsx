@@ -54,7 +54,7 @@ function buildDeals(): Item[] {
       price: p.price,
       from: Boolean(p.priceTo),
       oldPrice: p.oldPrice,
-      note: isVcc ? "Card details within 5 minutes" : "Login warranty included",
+      note: isVcc ? "Digital card delivery" : "Login warranty included",
       slug: p.slug,
       logo: p.logo,
       color: p.color,

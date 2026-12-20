@@ -1,0 +1,97 @@
+{
+  "key": "vcc-2000",
+  "title": "One payment or several?",
+  "tagline": "$2,000 virtual card guide",
+  "meta": {
+    "title": "Buy a $2,000 Prepaid Virtual Card | High Balance Fees",
+    "description": "Buy a $2,000 virtual card for $2,208 total. Compare two $1,000 cards, check merchant and transaction limits and see the $208 fee breakdown before paying."
+  },
+  "short": "Pay $2,208 for a reloadable virtual card with $2,000 available to spend. The price includes a $10 creation fee and a $198 service fee.",
+  "related": [
+    "vcc-1000",
+    "vcc-500",
+    "vcc-200",
+    "vcc-100"
+  ],
+  "intro": [
+    "This is the largest listed balance. A $1,750 purchase leaves $250 before additional charges. Confirm the allowed transaction size before buying for one large debit."
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How to budget for $2,000 in card spending"
+    },
+    {
+      "t": "p",
+      "text": "For two invoices, check whether they settle together and whether one merchant places a hold. Ask about any per-payment or daily limit. The amount loaded on the card does not determine those limits."
+    },
+    {
+      "t": "h3",
+      "text": "Compare loaded amounts"
+    },
+    {
+      "t": "p",
+      "text": "The [$1,000 virtual card](/1000-loaded-card/#guide-title) costs $1,158. Compare [all card balances](/shop/#vcc) by the amount available after fees. Check the final charge in USD before choosing."
+    },
+    {
+      "t": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "What do I save compared with two $1,000 cards?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Two $1,000 orders total $2,316. The single $2,000 option costs $108 less at the listed prices."
+            }
+          ]
+        },
+        {
+          "q": "Can I load more than $2,000 at checkout?",
+          "a": [
+            {
+              "t": "p",
+              "text": "This page lists a $2,000 starting balance. Ask support about reload terms and maximum balances before planning a larger payment."
+            }
+          ]
+        },
+        {
+          "q": "How much of my $2,208 payment can I spend?",
+          "a": [
+            {
+              "t": "p",
+              "text": "The card starts with $2,000. The $10 creation fee and $198 service fee cover the rest of the price."
+            }
+          ]
+        },
+        {
+          "q": "How do I receive the $2,000 card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "You receive a card number, expiry date and CVV digitally. Check your delivery email at checkout. Contact support with your order reference if the details are missing."
+            }
+          ]
+        },
+        {
+          "q": "Can I reload this $2,000 virtual card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Yes, the listing describes a reloadable card. Confirm the minimum, fees, timing and maximum balance with [card support](/contact-us/) before relying on a reload."
+            }
+          ]
+        },
+        {
+          "q": "What happens if a merchant refuses the card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Merchant restrictions are excluded under the [virtual card refund policy](/refund_returns/). Other eligible claims require verification and may involve deductions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

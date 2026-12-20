@@ -57,10 +57,10 @@ export default function Header() {
         <div className="container-xl flex h-8 items-center justify-between text-[11px] text-white/45">
           <span className="font-medium text-accent-soft/80">{site.tagline}</span>
           <div className="hidden items-center gap-5 md:flex">
-            <span className="flex items-center gap-1.5"><Zap className="h-3 w-3 text-accent" /> Instant Delivery</span>
+            <span className="flex items-center gap-1.5"><Zap className="h-3 w-3 text-accent" /> Digital Delivery</span>
             <span className="flex items-center gap-1.5"><Wallet className="h-3 w-3 text-accent" /> Crypto Payment</span>
             <span className="flex items-center gap-1.5"><ShieldCheck className="h-3 w-3 text-accent" /> No KYC</span>
-            <span className="flex items-center gap-1.5"><Headphones className="h-3 w-3 text-accent" /> 24/7 Support</span>
+            <span className="flex items-center gap-1.5"><Headphones className="h-3 w-3 text-accent" /> Order Support</span>
           </div>
         </div>
       </div>

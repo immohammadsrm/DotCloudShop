@@ -103,7 +103,7 @@ function Block({ b }: { b: ArticleBlock }) {
       );
     case "p":
       return (
-        <p className="mb-4 text-[15px] leading-[1.8] text-white/55">
+        <p className="mb-4 text-[15px] leading-[1.8] text-white/70">
           <Rich text={b.text} />
         </p>
       );
@@ -117,7 +117,7 @@ function Block({ b }: { b: ArticleBlock }) {
             {b.title.replace(/\s*\(FAQs\)$/i, "")}
           </h2>
           {b.intro?.map((t, n) => (
-            <p key={n} className="mb-3 text-[15px] leading-relaxed text-white/55">
+            <p key={n} className="mb-3 text-[15px] leading-relaxed text-white/70">
               <Rich text={t} />
             </p>
           ))}
@@ -148,7 +148,7 @@ export default function ProductArticle({ article }: { article: Article }) {
               <ol className="grid gap-0.5">
                 {toc.map((t) => (
                   <li key={t.id}>
-                    <a href={`#${t.id}`} className="foot-laser block py-1.5 text-[12.5px] leading-snug text-white/45">
+                    <a href={`#${t.id}`} className="foot-laser block py-1.5 text-[12.5px] leading-snug text-white/65">
                       {t.text}
                     </a>
                   </li>
@@ -164,11 +164,11 @@ export default function ProductArticle({ article }: { article: Article }) {
                 <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-bright">
                   {article.tagline || "Buyer's guide"}
                 </p>
-                <h2 id="guide-title" className="heading mb-4 text-[clamp(26px,3vw,38px)]">
-                  {article.title}: <span className="text-gradient">Complete Guide</span>
+                <h2 id="guide-title" className="scroll-mt-28 heading mb-4 text-[clamp(26px,3vw,38px)]">
+                  {article.title}
                 </h2>
                 {article.intro.map((t, n) => (
-                  <p key={n} className="mb-3 text-[15px] leading-[1.8] text-white/55 last:mb-0">
+                  <p key={n} className="mb-3 text-[15px] leading-[1.8] text-white/70 last:mb-0">
                     <Rich text={t} />
                   </p>
                 ))}

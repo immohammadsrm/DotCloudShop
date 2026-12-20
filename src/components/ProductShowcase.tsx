@@ -73,7 +73,7 @@ export default function ProductShowcase({ product: p }: { product: Product }) {
             <div className="animate-bob">
               {isVcc ? (
                 <div
-                  className="shine relative h-[150px] w-[240px] overflow-hidden rounded-2xl p-5 md:h-[180px] md:w-[290px]"
+                  role="img" aria-label={p.headline + " reloadable virtual card illustration"} className="shine relative h-[150px] w-[240px] overflow-hidden rounded-2xl p-5 md:h-[180px] md:w-[290px]"
                   style={{
                     background: "linear-gradient(135deg,#fb923c 0%,#ea580c 45%,#7c2d12 100%)",
                     boxShadow: "0 40px 90px -25px rgba(234,88,12,0.8), inset 0 1px 0 rgba(255,255,255,0.3)",
@@ -102,7 +102,7 @@ export default function ProductShowcase({ product: p }: { product: Product }) {
                   >
                     {p.logo && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={p.logo} alt={`${p.provider} official logo`} className="h-full w-full scale-[1.18] object-cover" />
+                      <img width={168} height={168} fetchPriority="high" src={p.logo} alt={`${p.provider} logo`} className="h-full w-full scale-[1.18] object-cover" />
                     )}
                   </div>
                   {/* Reflection */}
@@ -134,7 +134,7 @@ export default function ProductShowcase({ product: p }: { product: Product }) {
           {/* Top labels */}
           <div className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full border border-white/10 bg-black/40 px-3 py-1 text-[10px] font-semibold text-white/80 backdrop-blur md:left-5 md:top-5">
             <BadgeCheck className="h-3.5 w-3.5" style={{ color }} />
-            {isVcc ? "Virtual Credit Card" : `Official ${p.provider}`}
+            {isVcc ? "Virtual Credit Card" : p.provider}
           </div>
           <div className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-green-400/25 bg-green-400/10 px-2.5 py-1 text-[10px] font-semibold text-green-400 md:right-5 md:top-5">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-400" /> In stock
@@ -142,11 +142,11 @@ export default function ProductShowcase({ product: p }: { product: Product }) {
 
           {/* Bottom strip */}
           <div className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-4 border-t border-white/[0.06] bg-black/30 px-4 py-2.5 text-[10px] uppercase tracking-[0.14em] text-white/40 backdrop-blur">
-            <span>Verified</span>
+            <span>USD</span>
             <span className="h-1 w-1 rounded-full" style={{ background: color }} />
             <span>{isVcc ? "No KYC" : "Login warranty"}</span>
             <span className="h-1 w-1 rounded-full" style={{ background: color }} />
-            <span>Fast delivery</span>
+            <span>Email delivery</span>
           </div>
 
           {/* Mouse glare */}

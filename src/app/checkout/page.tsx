@@ -364,7 +364,6 @@ export default function CheckoutPage() {
                 <ul className="space-y-3 text-[12px] text-white/60">
                   <li className="flex items-start gap-2.5"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-green-400" /> Price is locked when you continue — you see the exact amount before paying.</li>
                   <li className="flex items-start gap-2.5"><BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Payments are verified on the blockchain automatically.</li>
-                  <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> {site.stats.customers} customers · {site.stats.rating}/5 rating</li>
                   <li className="flex items-start gap-2.5"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" /> Support: {site.contact.telegramHandle} on Telegram</li>
                 </ul>
               </div>

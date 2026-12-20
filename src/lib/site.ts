@@ -1,15 +1,12 @@
-// Central site configuration — edit contact details, wallets and stats here.
+// Site identity and customer support contacts.
 
 export const site = {
   name: "DotCloudShop",
-  url: "https://dotcloudshop.com",
-  tagline: "No KYC · Global VCC · Instant Delivery",
-  title: "Buy VCC With Crypto | No KYC | Global VCC | Instant Delivery",
-  // false = ask Google & other search engines NOT to index any page (site still under construction).
-  // When you're ready to launch, set this to true AND set ALLOW_INDEXING = true in next.config.mjs.
-  indexing: false,
-  description:
-    "No KYC virtual cards and premium cloud accounts — paid with crypto, delivered in minutes.",
+  url: "https://www.dotcloudshop.com",
+  tagline: "Virtual cards · Cloud accounts · Crypto checkout",
+  title: "Virtual Cards and Cloud Accounts | DotCloudShop",
+  indexing: process.env.NEXT_PUBLIC_INDEXING === "true",
+  description: "Compare virtual card balances, fees and cloud account options at DotCloudShop. Check provider requirements, review prices in USD and pay with crypto.",
   contact: {
     phone: "+44 7916694950",
     phoneHref: "tel:+447916694950",
@@ -19,12 +16,5 @@ export const site = {
     whatsapp: "https://wa.link/3lahap",
     address: "339 Forton Rd, Gosport, Hampshire",
     hours: "Sat - Thurs : 8am - 12pm",
-  },
-  // Crypto wallet addresses live in src/lib/payments.ts
-  stats: {
-    rating: "4.9",
-    customers: "5,000+",
-    delivery: "< 5 Min",
-    kyc: "0%",
   },
 };

@@ -9,7 +9,7 @@ const metaIcons = [Clock, RefreshCw, Globe];
 /** Product card — same anatomy as the reference site's product grid cards. */
 export default function ProductCard({ product: p }: { product: Product }) {
   const isVcc = p.category === "vcc";
-  const highlight = p.badge === "Best Seller" || p.badge === "Popular";
+  const highlight = p.badge === "Compare plans" || p.badge === "Reloadable";
 
   return (
     <Link href={`/${p.slug}/`} className="group block h-full">

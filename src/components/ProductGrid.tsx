@@ -18,7 +18,7 @@ export default function ProductGrid({ products }: { products: Product[] }) {
   useEffect(() => {
     const apply = () => {
       const h = window.location.hash.replace("#", "");
-      if (tabs.some((t) => t.key === h)) setActive(h);
+      setActive(tabs.some((t) => t.key === h) ? h : "all");
     };
     apply();
     window.addEventListener("hashchange", apply);
@@ -40,9 +40,11 @@ export default function ProductGrid({ products }: { products: Product[] }) {
           return (
             <button
               key={t.key}
+              id={t.key}
+              aria-pressed={on}
               type="button"
-              onClick={() => setActive(t.key)}
-              className="rounded-full px-3.5 py-1.5 text-[11px] font-medium transition-all duration-200"
+              onClick={() => { window.location.hash = t.key; setActive(t.key); }}
+              className="scroll-mt-28 rounded-full px-3.5 py-1.5 text-[11px] font-medium transition-all duration-200"
               style={
                 on
                   ? { background: "linear-gradient(135deg,#f97316,#ea580c)", color: "#fff", boxShadow: "0 0 20px rgba(249,115,22,0.3)" }

@@ -1,0 +1,97 @@
+{
+  "key": "vcc-100",
+  "title": "Annual software licenses",
+  "tagline": "$100 virtual card guide",
+  "meta": {
+    "title": "Buy a $100 Virtual Card | Software Budget and Fees",
+    "description": "Buy a $100 virtual card for $138 total. Compare software costs, the $10 creation fee and $28 service fee, then check merchant limits and renewal terms."
+  },
+  "short": "Pay $138 for a reloadable virtual card with $100 available to spend. The price includes a $10 creation fee and a $28 service fee.",
+  "related": [
+    "vcc-50",
+    "vcc-200",
+    "vcc-25",
+    "vcc-500"
+  ],
+  "intro": [
+    "Set aside $100 for a software purchase. A $90 license leaves $10 for additional charges, while the $38 paid in card fees stays outside the spendable balance."
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How to budget for $100 in card spending"
+    },
+    {
+      "t": "p",
+      "text": "Check whether the vendor bills monthly or collects the whole annual amount at checkout. A price advertised as $9 per month becomes $108 when the vendor collects twelve months together."
+    },
+    {
+      "t": "h3",
+      "text": "Compare loaded amounts"
+    },
+    {
+      "t": "p",
+      "text": "The [$50 virtual card](/50-loaded-card/#guide-title) costs $78. Compare [all card balances](/shop/#vcc) by the amount available after fees. Check the final charge in USD before choosing."
+    },
+    {
+      "t": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Does $100 cover a $99 annual license?",
+          "a": [
+            {
+              "t": "p",
+              "text": "It fits before extras. Check the final invoice because more than $1 in tax or fees would exceed the balance."
+            }
+          ]
+        },
+        {
+          "q": "Will I get a physical card for business expenses?",
+          "a": [
+            {
+              "t": "p",
+              "text": "This listing delivers virtual card details. No physical card is listed."
+            }
+          ]
+        },
+        {
+          "q": "How much of my $138 payment can I spend?",
+          "a": [
+            {
+              "t": "p",
+              "text": "The card starts with $100. The $10 creation fee and $28 service fee cover the rest of the price."
+            }
+          ]
+        },
+        {
+          "q": "How do I receive the $100 card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "You receive a card number, expiry date and CVV digitally. Check your delivery email at checkout. Contact support with your order reference if the details are missing."
+            }
+          ]
+        },
+        {
+          "q": "Can I reload this $100 virtual card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Yes, the listing describes a reloadable card. Confirm the minimum, fees, timing and maximum balance with [card support](/contact-us/) before relying on a reload."
+            }
+          ]
+        },
+        {
+          "q": "What happens if a merchant refuses the card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Merchant restrictions are excluded under the [virtual card refund policy](/refund_returns/). Other eligible claims require verification and may involve deductions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

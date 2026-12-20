@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BadgeCheck, Check, Clock, CreditCard, Headphones, Minus, Plus, ShieldCheck, ShoppingCart, Zap } from "lucide-react";
 import { formatPrice, type Product, type Variant } from "@/lib/products";
 import { site } from "@/lib/site";
@@ -22,6 +22,11 @@ export default function BuyBox({ product: p }: { product: Product }) {
     return inStock.length ? inStock.reduce((a, b) => (b.price < a.price ? b : a)).name : undefined;
   }, [variants]);
   const [selected, setSelected] = useState<string | undefined>(initial);
+  useEffect(() => {
+    const option = new URLSearchParams(window.location.search).get("option");
+    setSelected(p.variants?.find(v => v.name === option)?.name ?? initial);
+  }, [p, initial]);
+
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -152,7 +157,7 @@ export default function BuyBox({ product: p }: { product: Product }) {
       )}
 
       {/* Quantity + actions */}
-      <div className="mt-5 flex items-center gap-2">
+      <div className="mt-5 flex flex-wrap items-center gap-2">
         <div className="flex items-center rounded-xl border border-white/[0.08] bg-white/[0.03]">
           <button type="button" aria-label="Decrease quantity" onClick={() => setQty((n) => Math.max(1, n - 1))} className="flex h-11 w-10 items-center justify-center text-white/60 hover:text-white">
             <Minus className="h-3.5 w-3.5" />
@@ -162,7 +167,7 @@ export default function BuyBox({ product: p }: { product: Product }) {
             <Plus className="h-3.5 w-3.5" />
           </button>
         </div>
-        <button type="button" onClick={addToCart} disabled={!canBuy} className="btn-primary h-11 flex-1">
+        <button type="button" onClick={addToCart} disabled={!canBuy} className="btn-primary min-h-11 flex-1 !px-3">
           {added ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
           <span>{added ? "Added to cart" : `Add to Cart · ${formatPrice(price * qty)}`}</span>
         </button>
@@ -180,10 +185,10 @@ export default function BuyBox({ product: p }: { product: Product }) {
       </button>
 
       <div className="my-5 grid grid-cols-2 gap-2.5 border-y border-white/[0.06] py-5 text-[12px] text-white/55">
-        <p className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 text-accent" /> {isVcc ? "< 5 min delivery" : "Fast delivery"}</p>
+        <p className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 text-accent" /> {isVcc ? "Digital delivery" : "Email delivery"}</p>
         <p className="flex items-center gap-2"><CreditCard className="h-3.5 w-3.5 text-accent" /> BTC · USDT</p>
         <p className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-accent" /> {isVcc ? "No KYC" : "Login warranty"}</p>
-        <p className="flex items-center gap-2"><Headphones className="h-3.5 w-3.5 text-accent" /> 24/7 support</p>
+        <p className="flex items-center gap-2"><Headphones className="h-3.5 w-3.5 text-accent" /> Order support</p>
       </div>
 
       <a href={site.contact.telegram} target="_blank" rel="noopener noreferrer" className="btn-outline w-full !py-3">

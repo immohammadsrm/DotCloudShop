@@ -1,606 +1,96 @@
 {
   "key": "hetzner",
-  "title": "Buy Hetzner Account",
-  "meta": {},
+  "title": "Plan a Hetzner Cloud deployment",
+  "tagline": "Hetzner Account buying guide",
+  "meta": {
+    "title": "Buy Hetzner Account | Compare Trial and Limit Tiers",
+    "description": "Compare Hetzner Cloud listings at $45, $120 and $280. Review trial terms, what the two limit labels mean and which hosting costs to budget separately."
+  },
+  "short": "Hetzner Cloud listings start at $45. The higher tiers show limits of 10 and 50. Ask support to specify the unit and scope of each limit.",
+  "related": [
+    "cloud-ovhcloud",
+    "cloud-linode",
+    "cloud-scaleway",
+    "cloud-upcloud"
+  ],
   "intro": [
-    "Looking for reliable cloud hosting for your website, business, or development project? Hetzner is a popular cloud infrastructure provider offering cloud servers, dedicated servers, storage solutions, and networking services at competitive prices. It is a suitable option for developers, startups, and businesses that need flexible computing resources.",
-    "If you are searching for **buy hetzner account**, understanding the registration process, account verification requirements, and available services is important before getting started.",
-    "At DotCloudShop, we aim to make cloud infrastructure more accessible by providing account setup guidance, technical assistance, and infrastructure recommendations. Our goal is to help customers understand how Hetzner works and choose the right cloud environment for their projects.",
-    "Many customers also search for **buy verified hetzner account** because they want to understand the verification process and get started without unnecessary complications. However, account verification is controlled by Hetzner and requires genuine customer information.",
-    "In this guide, we will explain Hetzner's services, account benefits, AI capabilities, promotional credits, and how you can get started with assistance from DotCloudShop."
+    "A test environment may need only one server and a volume. A production environment might also require a load balancer, backups and a second location. Write down that inventory before comparing the trial with a paid tier."
   ],
   "blocks": [
     {
       "t": "h2",
-      "text": "What Is Hetzner, and Why Buy a Verified Hetzner Account?"
+      "text": "Clarify what changes between tiers"
     },
     {
       "t": "p",
-      "text": "Hetzner is a German hosting and cloud infrastructure company that provides different hosting solutions for individuals, developers, and businesses."
-    },
-    {
-      "t": "p",
-      "text": "Its services include virtual cloud servers, dedicated servers, storage, networking, and AI-related infrastructure. Customers can use these services to host websites, deploy applications, manage databases, and build development environments."
-    },
-    {
-      "t": "p",
-      "text": "Some popular Hetzner services include:"
-    },
-    {
-      "t": "p",
-      "text": "**1. Hetzner Cloud:** Virtual servers with different CPU, RAM, and storage configurations for websites and applications."
-    },
-    {
-      "t": "p",
-      "text": "**2. Dedicated Servers:** Physical server resources for demanding applications and business workloads."
-    },
-    {
-      "t": "p",
-      "text": "**3. Storage Solutions:** Storage options for backups, documents, images, videos, and application data."
-    },
-    {
-      "t": "p",
-      "text": "**4. Networking:** Networking resources to connect servers and organize infrastructure."
-    },
-    {
-      "t": "p",
-      "text": "**5. Load Balancers:** Tools for distributing incoming application traffic across multiple servers."
-    },
-    {
-      "t": "p",
-      "text": "**6. AI Inference API:** An API that allows developers to integrate supported AI models into their applications."
-    },
-    {
-      "t": "p",
-      "text": "Hetzner is particularly popular among developers looking for flexible infrastructure and competitive pricing."
-    },
-    {
-      "t": "p",
-      "text": "Before making a **hetzner account buy** decision, you should understand which services your project actually requires."
+      "text": "The labels do not specify CPU, memory, server count or included traffic. Ask for the exact resource unit, region and limits that apply to your project. Check the provider’s acceptable use rules separately."
     },
     {
       "t": "h2",
-      "text": "Why will you choose to buy Hetzner account?"
+      "text": "Get the limit in writing"
     },
     {
       "t": "p",
-      "text": "Choosing the right cloud infrastructure provider can significantly affect your project's performance, security, and operating expenses."
+      "text": "For example, a project with six application instances and two database instances needs eight server slots. That tells you nothing about whether a listing labeled 10 fits until the seller confirms the unit. Keep the response with your order details."
     },
     {
-      "t": "p",
-      "text": "Hetzner offers several features that make it attractive to developers and businesses."
-    },
-    {
-      "t": "p",
-      "text": "**Competitive Pricing**"
-    },
-    {
-      "t": "p",
-      "text": "Hetzner provides different server configurations at competitive prices. Customers can select resources according to their budgets and technical requirements."
-    },
-    {
-      "t": "p",
-      "text": "**Flexible Infrastructure**"
-    },
-    {
-      "t": "p",
-      "text": "You can choose between cloud servers, dedicated servers, storage solutions, and other services."
-    },
-    {
-      "t": "p",
-      "text": "**Developer-Friendly Platform**"
-    },
-    {
-      "t": "p",
-      "text": "Hetzner provides management tools and APIs that help developers manage their infrastructure and automate repetitive tasks."
-    },
-    {
-      "t": "p",
-      "text": "**Scalable Resources**"
-    },
-    {
-      "t": "p",
-      "text": "As your project grows, you can select additional resources or different server configurations according to your requirements."
-    },
-    {
-      "t": "p",
-      "text": "**Multiple Hosting Options**"
-    },
-    {
-      "t": "p",
-      "text": "From small websites to demanding applications, Hetzner offers different infrastructure options for different workloads."
-    },
-    {
-      "t": "p",
-      "text": "**Useful Documentation**"
-    },
-    {
-      "t": "p",
-      "text": "Its official documentation explains registration, server management, billing, networking, and other important processes."
-    },
-    {
-      "t": "p",
-      "text": "If you want to **buy hetzner account** assistance, DotCloudShop can help you understand the registration and configuration process."
-    },
-    {
-      "t": "p",
-      "text": "Customers researching **buy verified hetzner account** should remember that verification approval depends on Hetzner's own identity and fraud-prevention requirements."
-    },
-    {
-      "t": "h2",
-      "text": "What are the key Benefits of Buying Verified Hetzner accounts?"
-    },
-    {
-      "t": "p",
-      "text": "A properly registered and verified account can provide access to Hetzner's cloud infrastructure, subject to the provider's eligibility requirements."
-    },
-    {
-      "t": "p",
-      "text": "Here are some important benefits."
-    },
-    {
-      "t": "p",
-      "text": "**1. Access to Cloud Services**"
-    },
-    {
-      "t": "p",
-      "text": "Manage cloud servers, configure projects, and deploy your websites or applications."
-    },
-    {
-      "t": "p",
-      "text": "**2. Account Security**"
-    },
-    {
-      "t": "p",
-      "text": "Using your own registration information allows you to maintain control over your email address, recovery options, and security settings."
-    },
-    {
-      "t": "p",
-      "text": "**3. Transparent Billing**"
-    },
-    {
-      "t": "p",
-      "text": "You can review invoices, transactions, service charges, and eligible promotional offers."
-    },
-    {
-      "t": "p",
-      "text": "**4. Server Management**"
-    },
-    {
-      "t": "p",
-      "text": "Manage server configurations, operating systems, networking, and storage through the available control panel."
-    },
-    {
-      "t": "p",
-      "text": "**5. API Integration**"
-    },
-    {
-      "t": "p",
-      "text": "Use supported APIs to automate infrastructure management and connect cloud resources with development workflows."
-    },
-    {
-      "t": "p",
-      "text": "**6. AI Development**"
-    },
-    {
-      "t": "p",
-      "text": "Integrate supported AI services into your applications through the Hetzner Inference API."
-    },
-    {
-      "t": "p",
-      "text": "**7. Long-Term Account Control**"
-    },
-    {
-      "t": "p",
-      "text": "Maintaining your own account helps you manage infrastructure and billing without depending on another person's credentials."
-    },
-    {
-      "t": "p",
-      "text": "A **buy verified hetzner account** search should not be treated as a guarantee of approval or permanent access. Hetzner may request identity documents or additional verification before processing an order."
-    },
-    {
-      "t": "h2",
-      "text": "Can you use AI Models When You Buy verified Hetzner accounts?"
-    },
-    {
-      "t": "p",
-      "text": "Yes. Hetzner supports AI development through its infrastructure and dedicated AI Inference API."
-    },
-    {
-      "t": "p",
-      "text": "Developers can use AI services to build intelligent applications, automate business processes, and improve software functionality."
-    },
-    {
-      "t": "p",
-      "text": "Some possible applications include:"
-    },
-    {
-      "t": "p",
-      "text": "**AI Chatbots:** Build customer support assistants and automated response systems."
-    },
-    {
-      "t": "p",
-      "text": "**Content Generation:** Integrate AI models into applications that generate or summarize text."
-    },
-    {
-      "t": "p",
-      "text": "**Machine Learning:** Use suitable server configurations for supported machine learning workloads."
-    },
-    {
-      "t": "p",
-      "text": "**API Integration:** Connect applications with AI models using API requests."
-    },
-    {
-      "t": "p",
-      "text": "**Semantic Search:** Use embedding models to build search and information retrieval applications."
-    },
-    {
-      "t": "p",
-      "text": "**Business Automation:** Integrate AI into workflows to process information and reduce repetitive tasks."
-    },
-    {
-      "t": "p",
-      "text": "Hetzner's Inference API supports OpenAI-compatible and Anthropic-compatible interfaces. This allows developers to use supported SDKs with the appropriate API endpoint and authentication token."
-    },
-    {
-      "t": "p",
-      "text": "If you need a **buy verified hetzner account** service for AI development, first consider the models, API usage, and infrastructure resources required for your project."
-    },
-    {
-      "t": "h2",
-      "text": "Can you also buy Hetzner credit accounts from us?"
-    },
-    {
-      "t": "p",
-      "text": "Cloud credits and promotional offers can help customers manage their infrastructure expenses."
-    },
-    {
-      "t": "p",
-      "text": "Hetzner provides promotional codes for eligible accounts and services. However, these codes have specific conditions, including expiration dates, eligible products, and redemption restrictions."
-    },
-    {
-      "t": "p",
-      "text": "An important point is that Hetzner promotional codes are linked to individual accounts and are non-transferable."
-    },
-    {
-      "t": "p",
-      "text": "Therefore, DotCloudShop does not advertise promotional credits as transferable account balances."
-    },
-    {
-      "t": "p",
-      "text": "Customers searching for **buy hetzner credits account** should verify the source and eligibility of promotional offers before making a payment."
-    },
-    {
-      "t": "p",
-      "text": "Here are some ways to manage cloud expenses:"
-    },
-    {
-      "t": "ul",
-      "items": [
-        "Choose server resources according to your actual requirements.",
-        "Monitor resource usage regularly.",
-        "Review monthly invoices.",
-        "Check officially available promotional programs.",
-        "Remove unnecessary resources to avoid unwanted charges."
-      ]
-    },
-    {
-      "t": "p",
-      "text": "We can help customers understand Hetzner's billing options and available infrastructure configurations."
-    },
-    {
-      "t": "h2",
-      "text": "Why Buy Hetzner Account Instead of Creating One?"
-    },
-    {
-      "t": "p",
-      "text": "Some customers look for existing accounts because they want to save time during registration."
-    },
-    {
-      "t": "p",
-      "text": "However, using another person's account can introduce problems involving ownership, verification, billing, security, and recovery."
-    },
-    {
-      "t": "p",
-      "text": "Creating your own account provides several advantages."
-    },
-    {
-      "t": "p",
-      "text": "**Account Ownership:** You maintain control over your registration information and account credentials."
-    },
-    {
-      "t": "p",
-      "text": "**Verification:** You can complete the provider's verification process using your genuine information."
-    },
-    {
-      "t": "p",
-      "text": "**Billing Control:** You can manage your own payment methods, invoices, and infrastructure expenses."
-    },
-    {
-      "t": "p",
-      "text": "**Better Security:** You can configure passwords, two-factor authentication, and recovery information."
-    },
-    {
-      "t": "p",
-      "text": "**Long-Term Management:** You can manage your cloud resources without depending on another person's account access."
-    },
-    {
-      "t": "p",
-      "text": "Before choosing a **hetzner account for sale**, check whether the proposed transfer has received Hetzner's required consent."
-    },
-    {
-      "t": "p",
-      "text": "A **hetzner account buy** transaction does not automatically transfer contractual ownership. Hetzner's Terms and Conditions explain the requirements for transferring contractual rights and obligations."
-    },
-    {
-      "t": "h2",
-      "text": "Why will you buy Hetzner account from us?"
-    },
-    {
-      "t": "p",
-      "text": "At DotCloudShop, our goal is to make cloud infrastructure easier for customers who need help getting started."
-    },
-    {
-      "t": "p",
-      "text": "We understand that registration, account verification, server configuration, and billing can be confusing for beginners."
-    },
-    {
-      "t": "p",
-      "text": "Here is what makes our assistance useful:"
-    },
-    {
-      "t": "p",
-      "text": "**Customer-Focused Guidance:** We help customers understand the setup process according to their requirements."
-    },
-    {
-      "t": "p",
-      "text": "**Technical Assistance:** Get guidance about cloud servers, dedicated servers, storage, and networking."
-    },
-    {
-      "t": "p",
-      "text": "**Infrastructure Recommendations:** Understand which configurations are suitable for your website or application."
-    },
-    {
-      "t": "p",
-      "text": "**Transparent Information:** We aim to explain service details and responsibilities clearly."
-    },
-    {
-      "t": "p",
-      "text": "**Easy Communication:** Contact our team through Telegram or WhatsApp."
-    },
-    {
-      "t": "p",
-      "text": "**Security Awareness:** We encourage customers to maintain ownership and control of their own accounts."
-    },
-    {
-      "t": "p",
-      "text": "When considering **buy verified hetzner account** services, always prioritize genuine registration and authorized account access."
-    },
-    {
-      "t": "p",
-      "text": "DotCloudShop is an independent service provider and is not affiliated with or endorsed by Hetzner."
-    },
-    {
-      "t": "h2",
-      "text": "Why We Are the Best When It Comes to Hetzner account buy"
-    },
-    {
-      "t": "p",
-      "text": "Choosing a cloud assistance provider requires more than comparing prices."
-    },
-    {
-      "t": "p",
-      "text": "You should consider transparency, technical guidance, communication, and long-term account security."
-    },
-    {
-      "t": "p",
-      "text": "At DotCloudShop, we focus on providing practical assistance for customers exploring Hetzner services."
-    },
-    {
-      "t": "p",
-      "text": "**Clear Service Information:** Understand what assistance is included before making a purchase."
-    },
-    {
-      "t": "p",
-      "text": "**Practical Recommendations:** Get guidance based on your actual infrastructure requirements."
-    },
-    {
-      "t": "p",
-      "text": "**Customer Communication:** Contact us through available Telegram and WhatsApp channels."
-    },
-    {
-      "t": "p",
-      "text": "**Cloud Setup Guidance:** Understand registration, configuration, and basic server management."
-    },
-    {
-      "t": "p",
-      "text": "**Transparent Billing Information:** Learn how service charges and promotional offers work."
-    },
-    {
-      "t": "p",
-      "text": "If you find a **hetzner account for sale** online, verify whether the provider permits the proposed account transfer."
-    },
-    {
-      "t": "p",
-      "text": "Our focus is helping customers establish a suitable cloud environment with clear information and responsible account management."
-    },
-    {
-      "t": "h2",
-      "text": "How to Buy Hetzner Account from our website?"
-    },
-    {
-      "t": "p",
-      "text": "Getting started with DotCloudShop is straightforward."
-    },
-    {
-      "t": "p",
-      "text": "**Step 1: Visit Our Website**"
-    },
-    {
-      "t": "p",
-      "text": "Go to [https://dotcloudshop.com](/) and explore our available services."
-    },
-    {
-      "t": "p",
-      "text": "**Step 2: Contact Our Team**"
-    },
-    {
-      "t": "p",
-      "text": "Reach us through **Telegram or WhatsApp** and explain your requirements."
-    },
-    {
-      "t": "p",
-      "text": "**Step 3: Start Your Project**"
-    },
-    {
-      "t": "p",
-      "text": "Once your infrastructure is ready, begin deploying your website, application, or other cloud project."
-    },
-    {
-      "t": "p",
-      "text": "Customers searching for **hetzner account buy** assistance can contact our team to discuss the setup guidance available."
-    },
-    {
-      "t": "h2",
-      "text": "What You Get When You Buy Hetzner Account From Us?"
-    },
-    {
-      "t": "p",
-      "text": "Depending on the service agreed upon, DotCloudShop can provide the following assistance:"
-    },
-    {
-      "t": "p",
-      "text": "**1. Registration Guidance:** Information about creating your own Hetzner account."
-    },
-    {
-      "t": "p",
-      "text": "**2. Verification Guidance:** Help understanding common verification requirements."
-    },
-    {
-      "t": "p",
-      "text": "**3. Infrastructure Recommendations:** Guidance on choosing suitable cloud or dedicated servers."
-    },
-    {
-      "t": "p",
-      "text": "**4. Configuration Assistance:** Help understanding the initial cloud setup process."
-    },
-    {
-      "t": "p",
-      "text": "**5. Security Guidance:** Recommendations for passwords, authentication, and account recovery."
-    },
-    {
-      "t": "p",
-      "text": "**6. Billing Guidance:** Information about invoices, promotional conditions, and cloud expenses."
-    },
-    {
-      "t": "p",
-      "text": "**7. AI Integration Guidance:** Assistance understanding AI API integration and supported infrastructure options."
-    },
-    {
-      "t": "p",
-      "text": "**8. Customer Support:** Communication through our available Telegram and WhatsApp channels."
-    },
-    {
-      "t": "p",
-      "text": "The exact deliverables depend on the purchased service. We do not guarantee account approval, verification, or transferable promotional credits."
-    },
-    {
-      "t": "p",
-      "text": "For any account access covered by an authorized transfer or service arrangement, login warranty applies only to initial access at handover. After successful handover, customers are responsible for their credentials, account security, billing, and compliance with Hetzner's policies."
-    },
-    {
-      "t": "h2",
-      "text": "Summary"
-    },
-    {
-      "t": "p",
-      "text": "Hetzner provides flexible cloud infrastructure for developers, startups, businesses, and technology professionals. Its services include cloud servers, dedicated servers, storage, networking, and AI integration capabilities."
-    },
-    {
-      "t": "p",
-      "text": "If you are researching **buy hetzner account**, understanding the provider's account registration, verification, ownership, and billing requirements is essential."
-    },
-    {
-      "t": "p",
-      "text": "At DotCloudShop, we aim to simplify the process through cloud setup guidance, infrastructure recommendations, and technical assistance."
+      "t": "h3",
+      "text": "Before you order"
     },
     {
       "t": "p",
-      "text": "Whether you are planning to host a website, deploy an application, or develop an AI-powered service, our team can help you understand the available options."
+      "text": "Compare the [OVHcloud Account guide](/buy-ovhcloud-account/#guide-title) and [all cloud listings](/shop/#cloud)."
     },
     {
       "t": "p",
-      "text": "Visit [https://dotcloudshop.com](/) and contact us through Telegram or WhatsApp to discuss your requirements."
+      "text": "[Contact DotCloudShop](/contact-us/) to confirm delivery timing, regional eligibility and any provider consent needed for your order. Keep your order reference for support."
     },
     {
       "t": "faq",
-      "title": "Frequently Asked Questions",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "Can you buy Hetzner account with Crypto?",
+          "q": "Does the $45 trial include a fixed credit amount?",
           "a": [
             {
               "t": "p",
-              "text": "Payment methods depend on the service provider and currently supported payment options."
-            },
-            {
-              "t": "p",
-              "text": "Hetzner's official billing methods are separate from DotCloudShop's payment options. Contact our team to confirm whether cryptocurrency payments are currently accepted for our services."
+              "text": "The listing gives no amount. Request the current offer details before relying on credit."
             }
           ]
         },
         {
-          "q": "Will you have after sales support?",
+          "q": "What is the price difference between the two limit tiers?",
           "a": [
             {
               "t": "p",
-              "text": "Yes. DotCloudShop provides communication channels for customers who need assistance with services purchased from us."
-            },
-            {
-              "t": "p",
-              "text": "You can contact our team through Telegram or WhatsApp to discuss your order and agreed service."
+              "text": "The 10 tier costs $120 and the 50 tier costs $280, a difference of $160."
             }
           ]
         },
         {
-          "q": "Will you get any replacement or refund if the account is broken or not good?",
+          "q": "Does either tier include a dedicated server?",
           "a": [
             {
               "t": "p",
-              "text": "Our login warranty covers initial login access at the time of handover for any eligible, authorized access arrangement."
-            },
-            {
-              "t": "p",
-              "text": "After successful login and handover, the customer becomes responsible for maintaining credentials, account security, recovery details, billing, and account usage."
-            },
-            {
-              "t": "p",
-              "text": "We do not guarantee replacement or refunds for subsequent account restrictions or problems caused by customer actions or provider decisions. Any refund eligibility for our setup services is subject to the agreed service terms."
+              "text": "No dedicated hardware is specified. Confirm server type, location and ongoing rental costs directly with Hetzner."
             }
           ]
         },
         {
-          "q": "How you can contact with us?",
+          "q": "Which Hetzner Account options are currently listed?",
           "a": [
             {
               "t": "p",
-              "text": "You can contact DotCloudShop through the following channels:"
-            },
+              "text": "3 of 3 options are listed in stock. Prices range from $45 to $280. Check the selected option before paying."
+            }
+          ]
+        },
+        {
+          "q": "When should I check my Hetzner Account login?",
+          "a": [
             {
               "t": "p",
-              "text": "**Website:** [https://dotcloudshop.com](/)"
-            },
-            {
-              "t": "p",
-              "text": "**Telegram:** Contact our team using the Telegram link available on our website."
-            },
-            {
-              "t": "p",
-              "text": "**WhatsApp:** Use the WhatsApp contact option published on our website."
-            },
-            {
-              "t": "p",
-              "text": "Our team can answer questions about available services, pricing, cloud setup assistance, and infrastructure requirements."
+              "text": "Log in within 30 minutes of delivery and report access issues immediately. The [cloud login policy](/refund_returns/) excludes later suspensions after successful login."
             }
           ]
         }

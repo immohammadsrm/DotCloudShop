@@ -1,0 +1,97 @@
+{
+  "key": "vcc-1000",
+  "title": "Confirm the invoice currency",
+  "tagline": "$1,000 virtual card guide",
+  "meta": {
+    "title": "Buy a $1,000 Prepaid Virtual Card | Large Invoice Costs",
+    "description": "Buy a $1,000 virtual card for $1,158 total. Check the $158 in fees, confirm invoice currency and review single-payment limits before a larger purchase."
+  },
+  "short": "Pay $1,158 for a reloadable virtual card with $1,000 available to spend. The price includes a $10 creation fee and a $148 service fee.",
+  "related": [
+    "vcc-500",
+    "vcc-2000",
+    "vcc-200",
+    "vcc-100"
+  ],
+  "intro": [
+    "A $1,000 loaded balance can cover a $950 USD invoice with $50 remaining before extra charges. Check the merchant’s transaction limit first."
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How to budget for $1,000 in card spending"
+    },
+    {
+      "t": "p",
+      "text": "For an invoice in another currency, ask how the merchant calculates the final USD amount. Leave room for rate changes and fees. Check whether a pending authorization could temporarily reduce available funds."
+    },
+    {
+      "t": "h3",
+      "text": "Compare loaded amounts"
+    },
+    {
+      "t": "p",
+      "text": "The [$500 virtual card](/500-loaded-card/#guide-title) costs $598. Compare [all card balances](/shop/#vcc) by the amount available after fees. Check the final charge in USD before choosing."
+    },
+    {
+      "t": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Are two $500 cards cheaper?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Two cost $1,196 at the listed prices, $38 more than one $1,000 card. Confirm whether the merchant permits split payments."
+            }
+          ]
+        },
+        {
+          "q": "Can I use it for a non-USD invoice?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Check currency support and the expected converted total with the merchant and support before ordering."
+            }
+          ]
+        },
+        {
+          "q": "How much of my $1,158 payment can I spend?",
+          "a": [
+            {
+              "t": "p",
+              "text": "The card starts with $1,000. The $10 creation fee and $148 service fee cover the rest of the price."
+            }
+          ]
+        },
+        {
+          "q": "How do I receive the $1,000 card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "You receive a card number, expiry date and CVV digitally. Check your delivery email at checkout. Contact support with your order reference if the details are missing."
+            }
+          ]
+        },
+        {
+          "q": "Can I reload this $1,000 virtual card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Yes, the listing describes a reloadable card. Confirm the minimum, fees, timing and maximum balance with [card support](/contact-us/) before relying on a reload."
+            }
+          ]
+        },
+        {
+          "q": "What happens if a merchant refuses the card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Merchant restrictions are excluded under the [virtual card refund policy](/refund_returns/). Other eligible claims require verification and may involve deductions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "key": "vcc-25",
+  "title": "Check the billing channel",
+  "tagline": "$25 virtual card guide",
+  "meta": {
+    "title": "Buy a $25 Prepaid Virtual Card | App Purchases and Fees",
+    "description": "Buy a $25 virtual card for $43 total. Compare the loaded amount with creation and service fees, and see how much room remains after an app purchase."
+  },
+  "short": "Pay $43 for a reloadable virtual card with $25 available to spend. The price includes a $10 creation fee and a $8 service fee.",
+  "related": [
+    "vcc-50",
+    "vcc-10",
+    "vcc-100",
+    "vcc-200"
+  ],
+  "intro": [
+    "A $25 balance can cover a $19 app purchase with $6 left for tax or a second charge, provided the merchant accepts the card."
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How to budget for $25 in card spending"
+    },
+    {
+      "t": "p",
+      "text": "An app store and the developer’s own website may have different rules for prepaid cards. Check where the charge will appear and whether that checkout requires a particular billing country."
+    },
+    {
+      "t": "h3",
+      "text": "Compare loaded amounts"
+    },
+    {
+      "t": "p",
+      "text": "The [$50 virtual card](/50-loaded-card/#guide-title) costs $78. Compare [all card balances](/shop/#vcc) by the amount available after fees. Check the final charge in USD before choosing."
+    },
+    {
+      "t": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Will a $24.99 payment fit?",
+          "a": [
+            {
+              "t": "p",
+              "text": "It leaves one cent. Any additional tax, exchange cost or authorization hold could put the charge over $25."
+            }
+          ]
+        },
+        {
+          "q": "What if the app renews automatically?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Check the renewal date and recurring payment rules. Arrange sufficient balance before the next charge."
+            }
+          ]
+        },
+        {
+          "q": "How much of my $43 payment can I spend?",
+          "a": [
+            {
+              "t": "p",
+              "text": "The card starts with $25. The $10 creation fee and $8 service fee cover the rest of the price."
+            }
+          ]
+        },
+        {
+          "q": "How do I receive the $25 card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "You receive a card number, expiry date and CVV digitally. Check your delivery email at checkout. Contact support with your order reference if the details are missing."
+            }
+          ]
+        },
+        {
+          "q": "Can I reload this $25 virtual card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Yes, the listing describes a reloadable card. Confirm the minimum, fees, timing and maximum balance with [card support](/contact-us/) before relying on a reload."
+            }
+          ]
+        },
+        {
+          "q": "What happens if a merchant refuses the card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Merchant restrictions are excluded under the [virtual card refund policy](/refund_returns/). Other eligible claims require verification and may involve deductions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

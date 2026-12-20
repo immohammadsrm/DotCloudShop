@@ -1,0 +1,100 @@
+{
+  "key": "linode",
+  "title": "Read the Linode option labels",
+  "tagline": "Linode Account buying guide",
+  "meta": {
+    "title": "Buy Linode Account | Trial Pricing and Limit Options",
+    "description": "Compare Linode accounts from $30, including the advertised $100 trial and two limit tiers. Check allocation details and provider policies before you pay."
+  },
+  "short": "Compare the trial with two Linode options labeled Limit 10 and Limit 20. Confirm what the limit measures before choosing a higher tier.",
+  "related": [
+    "cloud-akamai-connected",
+    "cloud-hetzner",
+    "cloud-vultr",
+    "cloud-digitalocean"
+  ],
+  "intro": [
+    "The $30 trial advertises a $100 credit for eligible use. The other two listings describe limits rather than a promotional balance. For a small VPS project, estimate the cost of the instance, backups and storage before comparing these options."
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "Linode and Akamai Cloud"
+    },
+    {
+      "t": "p",
+      "text": "[Akamai explains the Linode relationship](https://www.akamai.com/faqs). The shop has a separate [Akamai Connected listing](/buy-akamai-connected-account/) that specifies IP units. Avoid treating similar numbers across the two pages as equivalent."
+    },
+    {
+      "t": "h2",
+      "text": "Compare the cost of a small test"
+    },
+    {
+      "t": "p",
+      "text": "Estimate a single month of compute, block storage and backups at the intended location. A short trial may be enough to check a deployment. For a production move, also compare the bill after any introductory allowance ends."
+    },
+    {
+      "t": "h3",
+      "text": "Before you order"
+    },
+    {
+      "t": "p",
+      "text": "Compare the [Akamai Connected Account guide](/buy-akamai-connected-account/#guide-title) and [all cloud listings](/shop/#cloud)."
+    },
+    {
+      "t": "p",
+      "text": "[Contact DotCloudShop](/contact-us/) to confirm delivery timing, regional eligibility and any provider consent needed for your order. Keep your order reference for support."
+    },
+    {
+      "t": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "What does Limit 10 mean?",
+          "a": [
+            {
+              "t": "p",
+              "text": "The listing does not specify the unit. Request written confirmation of what it counts and whether the limit applies per account or per region."
+            }
+          ]
+        },
+        {
+          "q": "How much is the Limit 20 option?",
+          "a": [
+            {
+              "t": "p",
+              "text": "It is listed at $180, compared with $100 for Limit 10. Neither price describes a monthly server plan."
+            }
+          ]
+        },
+        {
+          "q": "Can I count on the full $100 trial?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Check eligibility, expiration and remaining credit with the provider. The purchase price does not guarantee a new offer."
+            }
+          ]
+        },
+        {
+          "q": "Which Linode Account options are currently listed?",
+          "a": [
+            {
+              "t": "p",
+              "text": "3 of 3 options are listed in stock. Prices range from $30 to $180. Check the selected option before paying."
+            }
+          ]
+        },
+        {
+          "q": "When should I check my Linode Account login?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Log in within 30 minutes of delivery and report access issues immediately. The [cloud login policy](/refund_returns/) excludes later suspensions after successful login."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

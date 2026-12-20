@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { allProducts, formatPrice, getProduct, priceLabel } from "@/lib/products";
-import { getArticle, plainText } from "@/lib/articles";
+import { getArticle } from "@/lib/articles";
 import { site } from "@/lib/site";
 import ProductArticle from "@/components/ProductArticle";
 import { ProviderTile } from "@/components/Icons";
@@ -27,13 +27,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
-  // SEO title/description from the product guide's "Meta data", when it has one
-  const meta = getArticle(p.id)?.meta;
+  const guide = getArticle(p.id);
+  const title = guide?.meta.title ?? p.name;
+  const description = guide?.meta.description ?? p.description;
+  const url = site.url + "/" + p.slug + "/";
+  const image = site.url + "/products/" + p.slug + ".png";
   return {
-    title: meta?.title ? { absolute: meta.title } : p.category === "vcc" ? p.name : `Buy ${p.name}`,
-    description: meta?.description ?? p.description,
-    alternates: { canonical: `/${p.slug}/` },
-    openGraph: p.logo ? { images: [{ url: p.logo, width: 364, height: 364, alt: `${p.provider} logo` }] } : undefined,
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, type: "website", siteName: site.name,
+      images: [{ url: image, width: 1200, height: 630, alt: p.name + " at DotCloudShop" }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
@@ -43,27 +48,13 @@ export default async function ProductPage({ params }: Props) {
   if (!p) notFound();
 
   const isVcc = p.category === "vcc";
-  const related = allProducts.filter((x) => x.category === p.category && x.id !== p.id).slice(0, 4);
   const variants = p.variants ?? [];
   const hasPlans = variants.some((x) => x.plan);
   const article = getArticle(p.id);
-  const faq = article?.blocks.find((b) => b.t === "faq");
-  const faqLd =
-    faq && faq.t === "faq" && faq.items.length
-      ? {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faq.items.map((it) => ({
-            "@type": "Question",
-            name: it.q,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: it.a.map((b) => (b.t === "p" ? plainText(b.text) : b.items.map(plainText).join("; "))).join(" "),
-            },
-          })),
-        }
-      : null;
-
+  const related = (article?.related ?? []).flatMap(id => allProducts.filter(product => product.id === id));
+  const summary = article?.short ?? p.description;
+  const url = site.url + "/" + p.slug + "/";
+  const name = isVcc ? p.headline + " Virtual Card" : p.name;
   const specs: Array<[string, string]> = isVcc
     ? [
         ["Loaded balance", formatPrice(p.balance ?? 0)],
@@ -71,7 +62,7 @@ export default async function ProductPage({ params }: Props) {
         ["Service fee", formatPrice(p.serviceFee ?? 0)],
         ["Total price", formatPrice(p.price)],
         ["You receive", "Card number, expiry date & CVV"],
-        ["Delivery", "Within 5 minutes"],
+        ["Delivery", "Digital delivery after payment"],
         ["Payment", "BTC, USDT + more crypto"],
       ]
     : [
@@ -83,30 +74,37 @@ export default async function ProductPage({ params }: Props) {
         ["Payment", "BTC, USDT + more crypto"],
       ];
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: p.name,
-    description: p.description,
-    image: p.logo ? `${site.url}${p.logo}` : undefined,
-    brand: { "@type": "Brand", name: site.name },
-    offers:
-      variants.length > 1
-        ? {
-            "@type": "AggregateOffer",
-            priceCurrency: "USD",
-            lowPrice: p.price,
-            highPrice: p.priceTo ?? p.price,
-            offerCount: variants.length,
-            url: `${site.url}/${p.slug}/`,
-          }
-        : { "@type": "Offer", priceCurrency: "USD", price: p.price, availability: "https://schema.org/InStock", url: `${site.url}/${p.slug}/` },
-  };
+  const offer = (label: string, price: number, inStock: boolean, hasOption = false) => ({
+    "@type": "Offer",
+    name: label,
+    priceCurrency: "USD",
+    price,
+    availability: "https://schema.org/" + (inStock ? "InStock" : "OutOfStock"),
+    url: !hasOption ? url : url + "?option=" + encodeURIComponent(label),
+    seller: { "@type": "Organization", "@id": site.url + "/#organization", name: site.name },
+  });
+  const jsonLd = [
+    {
+      "@context": "https://schema.org", "@type": "Product",
+      "@id": url + "#product", url, name, sku: p.id, description: summary,
+      image: site.url + "/products/" + p.slug + ".png",
+      offers: variants.length > 1
+        ? variants.map(v => offer(v.name, v.price, v.inStock, true))
+        : offer(variants[0]?.name ?? name, p.price, variants[0]?.inStock ?? true),
+    },
+    {
+      "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: site.url + "/" },
+        { "@type": "ListItem", position: 2, name: "Shop", item: site.url + "/shop/" },
+        { "@type": "ListItem", position: 3, name, item: url },
+      ],
+    },
+  ];
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd).replace(/</g, "\\u003c") }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       {/* overflow-clip (not overflow-hidden) so the sticky product image keeps working */}
       <section className="relative overflow-x-clip pb-14 pt-36 lg:pt-40">
         <div data-parallax="0.3" className="pointer-events-none absolute" style={{ top: "-20%", left: "-5%", width: 760, height: 600, background: `radial-gradient(circle, ${p.color}26 0%, transparent 65%)`, filter: "blur(80px)" }} />
@@ -114,43 +112,36 @@ export default async function ProductPage({ params }: Props) {
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-[12px] text-white/35">
             <Link href="/" className="hover:text-white">Home</Link> /
             <Link href="/shop/" className="hover:text-white">Shop</Link> /
-            <span className="text-white/60">{p.name}</span>
+            <span className="text-white/60">{name}</span>
           </nav>
 
-          <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+          <div className="grid min-w-0 grid-cols-1 items-start gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
             {/* Visual */}
             <div className="lg:sticky lg:top-24 lg:self-start">
-              <Reveal>
-                <ProductShowcase product={p} />
-              </Reveal>
+              <ProductShowcase product={p} />
             </div>
 
             {/* Info + buy box */}
             <div>
-              <Reveal>
-                <div className="mb-4 flex items-center gap-3">
-                  <ProviderTile mono={p.mono} color={p.color} size="lg" logo={p.logo} alt={`${p.provider} logo`} />
-                  <div>
-                    <p className="text-[13px] text-white/50">{p.provider}</p>
-                    <div className="flex items-center gap-1.5 text-[12px] text-white/45">
-                      <span className="flex">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star key={i} className="h-3 w-3 fill-accent-bright text-accent-bright" />
-                        ))}
-                      </span>
-                      {site.stats.rating} rating
-                    </div>
-                  </div>
-                </div>
-                <h1 className="heading mb-3 text-[clamp(30px,3.6vw,46px)] font-black">
-                  {isVcc ? "" : "Buy "}
-                  <span className="text-gradient">{p.name}</span>
-                </h1>
-                <p className="mb-6 text-[15px] leading-relaxed text-white/50">{p.description}</p>
-              </Reveal>
-              <Reveal delay={80}>
-                <BuyBox product={p} />
-              </Reveal>
+              <div className="mb-4 flex items-center gap-3">
+                <ProviderTile mono={p.mono} color={p.color} size="lg" logo={p.logo} alt="" />
+                <p className="text-[13px] text-white/65">{p.provider}</p>
+              </div>
+              <h1 className="heading mb-3 text-[clamp(30px,3.6vw,46px)] font-black">
+                {isVcc ? "Buy a " : "Buy "}
+                <span className="text-gradient">{name}</span>
+              </h1>
+              <p className="mb-6 text-[15px] leading-relaxed text-white/75">{summary}</p>
+              <div className="mb-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-accent-bright">
+                {article && <a href="#guide-title">Buying guide</a>}
+                {article && <a href="#faq">FAQs</a>}
+                <Link href="/contact-us/">Contact support</Link>
+              </div>
+              {!isVcc && <p className="mb-5 text-sm leading-relaxed text-white/65">
+                Confirm provider permission, regional access and billing responsibility before purchase.
+                Login support does not guarantee an ownership transfer or continued access.
+              </p>}
+              <BuyBox product={p} />
             </div>
           </div>
         </div>
@@ -174,7 +165,7 @@ export default async function ProductPage({ params }: Props) {
           <div className="container-xl">
             <Reveal>
               <h2 className="heading mb-5 text-2xl md:text-3xl">All options <span className="text-gradient">&amp; prices</span></h2>
-              <div className="overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-card">
+              <div className="overflow-x-auto rounded-2xl border border-white/[0.06] bg-ink-card">
                 <table className="w-full text-left text-[13px]">
                   <thead>
                     <tr className="border-b border-white/[0.06] text-[10px] uppercase tracking-[0.14em] text-white/30">
@@ -231,9 +222,9 @@ export default async function ProductPage({ params }: Props) {
             <h2 className="font-display mb-4 text-xl font-bold text-white">How to order</h2>
             <ol className="grid gap-3">
               {[
-                ["01", isVcc ? "Add to cart" : "Choose your option", isVcc ? "Add this card balance to your cart." : "Pick the tier you need and add it to your cart."],
-                ["02", "Pay with crypto", "Pay with Bitcoin, USDT or other crypto — no KYC."],
-                ["03", "Receive details", isVcc ? "Card number, expiry and CVV within 5 minutes." : "Your login details, with login support."],
+                ["01", variants.length > 1 ? "Choose an option" : "Review the price", isVcc ? "Check the loaded amount and fees before adding the card." : "Check what is included and confirm eligibility before ordering."],
+                ["02", "Pay with crypto", "Review the payment currency, network and total at checkout."],
+                ["03", "Receive details", isVcc ? "Check your delivery email for the card number, expiry and CVV." : "Check your email and test login within 30 minutes of delivery. Report issues immediately."],
               ].map(([n, t, d]) => (
                 <li key={n} className="flex items-start gap-4 rounded-2xl border border-white/[0.06] bg-ink-card p-4">
                   <span className="font-display text-[22px] font-black leading-none text-accent-bright">{n}</span>
@@ -255,8 +246,8 @@ export default async function ProductPage({ params }: Props) {
         <div className="container-xl">
           <div className="mb-6 flex items-end justify-between gap-4">
             <h2 className="heading text-2xl md:text-3xl">You may also <span className="text-gradient">like</span></h2>
-            <Link href="/shop/" className="flex items-center gap-1 text-[13px] font-semibold text-accent-bright">
-              View all products <ArrowRight className="h-3.5 w-3.5" />
+            <Link href={isVcc ? "/shop/#vcc" : "/shop/#cloud"} className="flex items-center gap-1 text-[13px] font-semibold text-accent-bright">
+              {isVcc ? "Compare virtual cards" : "Compare cloud accounts"} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

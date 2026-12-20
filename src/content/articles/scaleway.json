@@ -1,567 +1,96 @@
 {
   "key": "scaleway",
-  "title": "Buy Scaleway Account",
-  "tagline": "Cloud infrastructure, billing and verification",
+  "title": "Choose a Scaleway region for your application",
+  "tagline": "Scaleway Account buying guide",
   "meta": {
-    "title": "Buy Scaleway Account for $30 | DotCloudShop",
-    "description": "Explore the $30 Scaleway ready-to-use account and learn how verification, billing, cloud credits and GPU availability work."
+    "title": "Buy Scaleway Account for $30 | European Cloud Hosting",
+    "description": "Review the $30 Scaleway account for European cloud projects. Check Organization access, billing roles, region choices and GPU availability before ordering."
   },
+  "short": "The $30 Scaleway account is for teams evaluating European cloud hosting. Confirm Organization ownership and any required written consent before purchase.",
+  "related": [
+    "cloud-civo",
+    "cloud-ovhcloud",
+    "cloud-hetzner",
+    "cloud-vultr"
+  ],
   "intro": [
-    "Are you searching for a reliable cloud computing platform for your website, application, development environment, or artificial intelligence project? Scaleway is a European cloud provider offering a wide range of infrastructure services, including virtual instances, dedicated servers, Kubernetes, object storage, databases, networking, and AI-powered solutions. It is particularly interesting for developers, startups, agencies, and businesses looking for flexible cloud infrastructure.",
-    "Many developers search for buy Scaleway account services because they want a convenient way to get started with cloud computing. However, opening a cloud account involves several important steps, including registration, identity verification, payment configuration, and security setup. Understanding these requirements before starting can help you avoid unnecessary complications.",
-    "DotCloudShop offers one ready-to-use Scaleway account for $30 with login support at handover. Cloud usage is billed separately. Promotional credits and GPU quotas depend on Scaleway’s eligibility checks.",
-    "A Scaleway account for sale search may lead you to different third-party offers. Before choosing any service, it is important to understand account ownership and Scaleway's conditions. Its service terms restrict transferring the service contract without Scaleway's prior express written agreement. Our approach is therefore focused on legitimate account setup assistance and helping customers maintain control of their own cloud environments."
+    "Map the application, database and backups to the regions where each service is available. A European hosting requirement may also cover logs and backups. Check those locations individually before moving customer data."
   ],
   "blocks": [
     {
       "t": "h2",
-      "text": "What is Scaleway?"
+      "text": "Review Organization permissions"
     },
     {
       "t": "p",
-      "text": "Scaleway is a European cloud computing provider that offers infrastructure and cloud-native services for developers and businesses. Its platform allows users to create, deploy, manage, and scale applications without having to purchase and maintain their own physical server infrastructure."
-    },
-    {
-      "t": "p",
-      "text": "The company provides a broad selection of cloud products. These services are designed for different technical requirements, from small development environments to enterprise applications and demanding AI workloads."
+      "text": "Scaleway manages billing and access at the Organization level. Confirm who can change payment details, administer projects and recover access. Ask Scaleway whether your proposed handover is allowed before paying for it."
     },
     {
       "t": "h2",
-      "text": "Why choose Scaleway?"
+      "text": "Map the roles your team needs"
     },
     {
       "t": "p",
-      "text": "When selecting a cloud provider, you should consider the services offered, pricing structure, infrastructure availability, and the technical requirements of your project."
-    },
-    {
-      "t": "p",
-      "text": "People searching for buy Scaleway account assistance are generally interested in getting started without unnecessary confusion. They may be unfamiliar with account registration, organizational settings, billing information, or identity verification."
-    },
-    {
-      "t": "p",
-      "text": "There are several reasons why developers consider Scaleway for their cloud projects."
+      "text": "A developer may only need permission to deploy an application. Finance may need invoices without access to production data. Check those roles with the Organization owner and agree on a recovery contact before placing customer workloads in the project."
     },
     {
       "t": "h3",
-      "text": "Developer-friendly infrastructure"
+      "text": "Before you order"
     },
     {
       "t": "p",
-      "text": "Scaleway offers a dashboard, APIs, and command-line tools that help developers manage cloud resources. These tools can be integrated into different development workflows, making it easier to automate infrastructure operations."
+      "text": "Compare the [Civo Account guide](/buy-civo-account/#guide-title) and [all cloud listings](/shop/#cloud)."
     },
     {
-      "t": "h3",
-      "text": "European cloud infrastructure"
-    },
-    {
-      "t": "p",
-      "text": "Scaleway operates data centers in Europe. This can be important for businesses that want to host applications closer to European customers or have specific data-location requirements."
-    },
-    {
-      "t": "p",
-      "text": "Customers should still review the location and data-processing conditions of each service before deploying sensitive workloads."
-    },
-    {
-      "t": "h3",
-      "text": "Flexible cloud services"
-    },
-    {
-      "t": "p",
-      "text": "Different projects require different infrastructure configurations. A small website may only need a basic virtual machine, while a production application could require several instances, databases, object storage, and load balancing."
-    },
-    {
-      "t": "p",
-      "text": "Scaleway offers multiple infrastructure options for these different requirements."
-    },
-    {
-      "t": "h3",
-      "text": "Kubernetes support"
-    },
-    {
-      "t": "p",
-      "text": "Managed Kubernetes makes the platform useful for developers working with containers and microservices. It provides infrastructure for building and deploying applications that need more flexibility than traditional hosting."
-    },
-    {
-      "t": "h3",
-      "text": "AI and GPU computing"
-    },
-    {
-      "t": "p",
-      "text": "Scaleway's GPU services and Generative APIs create opportunities for developers who want to work with modern AI applications."
-    },
-    {
-      "t": "p",
-      "text": "Usage-based billing"
-    },
-    {
-      "t": "p",
-      "text": "Scaleway Public Cloud generally uses a pay-as-you-go pricing model. This allows customers to pay according to resource consumption rather than committing to every resource in advance. Individual services can have different pricing and billing conditions, so customers should review the official pricing page."
-    },
-    {
-      "t": "p",
-      "text": "When reviewing Scaleway account Buy options, do not focus only on quick access. Consider whether you will have legitimate ownership, access to recovery methods, accurate registration information, and control over billing."
-    },
-    {
-      "t": "p",
-      "text": "A cloud account is an important business asset. It should be managed with appropriate security and ownership arrangements from the beginning."
-    },
-    {
-      "t": "h2",
-      "text": "What are the benefits of a verified Scaleway account?"
-    },
-    {
-      "t": "p",
-      "text": "Account verification is an important part of accessing cloud infrastructure. Scaleway may request identity verification to help validate customers and unlock resource quotas or additional platform capabilities."
-    },
-    {
-      "t": "p",
-      "text": "Customers comparing Scaleway account for sale offers should understand that verification is not simply a feature that can be separated from the account holder. Identity information must belong to the legitimate person or organization responsible for the account."
-    },
-    {
-      "t": "p",
-      "text": "Scaleway's official documentation explains that identity verification requires a valid payment method and an appropriate government-issued photo identification document. Depending on the verification process, customers may also need to complete facial verification."
-    },
-    {
-      "t": "p",
-      "text": "One important point is that a verified account does not automatically guarantee access to every product, GPU configuration, quota, or promotional offer. Scaleway makes those decisions according to its own requirements."
-    },
-    {
-      "t": "p",
-      "text": "When researching Scaleway account Buy services, always confirm what the provider actually offers. A third-party claim of verification cannot replace the official identity verification process."
-    },
-    {
-      "t": "h2",
-      "text": "Can you run AI models on Scaleway?"
-    },
-    {
-      "t": "p",
-      "text": "Yes. Scaleway provides several AI-related services that developers can use for building and deploying artificial intelligence applications."
-    },
-    {
-      "t": "p",
-      "text": "Its AI infrastructure is particularly interesting because it offers both GPU computing and managed Generative APIs. This gives developers flexibility depending on whether they want to manage their own models or use preconfigured model endpoints."
-    },
-    {
-      "t": "p",
-      "text": "It is important to remember that account registration does not automatically provide unlimited API requests, dedicated GPUs, or free AI usage. Service access, quotas, usage restrictions, and billing depend on the relevant product."
-    },
-    {
-      "t": "h2",
-      "text": "Does the $30 account include Scaleway credits?"
-    },
-    {
-      "t": "p",
-      "text": "Cloud credits can help eligible developers and startups reduce their initial infrastructure costs. They are particularly useful for experimenting with cloud products, developing applications, and testing new infrastructure configurations."
-    },
-    {
-      "t": "p",
-      "text": "Customers searching for buy Scaleway credits account services should first understand how Scaleway's official credit programs work."
-    },
-    {
-      "t": "p",
-      "text": "Scaleway offers a Startup Program with different support levels. Its published Founders Program provides eligible startups with up to €1,000 in cloud credits for 12 months. Other program levels can offer substantially higher support, depending on eligibility and acceptance."
-    },
-    {
-      "t": "p",
-      "text": "For example, the published program structure includes:"
-    },
-    {
-      "t": "p",
-      "text": "Founders Program: Up to €1,000 in cloud credits for eligible startups."
-    },
-    {
-      "t": "p",
-      "text": "Early Stage Program: Up to €9,000 in cloud credits over six months."
-    },
-    {
-      "t": "p",
-      "text": "Growth Stage Program: Up to €36,000 in cloud credits over twelve months."
-    },
-    {
-      "t": "p",
-      "text": "These programs are intended for qualifying startups. Eligibility criteria and application approval depend on Scaleway's official requirements."
-    },
-    {
-      "t": "p",
-      "text": "Scaleway also provides voucher codes through promotional campaigns and account-management arrangements. Vouchers are unique and valid for a defined period. Customers need an eligible account and a valid payment method to redeem them."
-    },
-    {
-      "t": "p",
-      "text": "Before considering a buy Scaleway credits account offer, understand the following:"
-    },
-    {
-      "t": "ul",
-      "items": [
-        "Promotional credits are subject to eligibility conditions.",
-        "Some vouchers have a specific redemption period.",
-        "Credits may have restrictions on eligible services.",
-        "The amount and validity period are determined by the applicable program.",
-        "Customers should verify balances inside their own Scaleway account.",
-        "A third party cannot guarantee that Scaleway will approve a promotional credit application."
-      ]
-    },
-    {
-      "t": "p",
-      "text": "At DotCloudShop, we can provide information about official credit opportunities and help customers understand the application and registration process. We do not represent restricted promotional credits as freely transferable products."
-    },
-    {
-      "t": "p",
-      "text": "If you are planning to use cloud credits for a business project, always calculate your expected monthly consumption. This will help you understand what happens when promotional credits expire or are exhausted."
-    },
-    {
-      "t": "h2",
-      "text": "How does buying a Scaleway account compare with direct registration?"
-    },
-    {
-      "t": "p",
-      "text": "Many customers compare independent registration with using third-party assistance. The best choice depends on your experience, technical knowledge, and the type of help you need."
-    },
-    {
-      "t": "p",
-      "text": "Creating an account directly through Scaleway is straightforward for users who understand cloud registration. You can visit the official website, select your organization type, provide the required information, and complete the registration process."
-    },
-    {
-      "t": "p",
-      "text": "However, beginners may face difficulties with organizational details, phone verification, payment configuration, identity checks, or cloud product selection."
-    },
-    {
-      "t": "p",
-      "text": "This is where professional guidance can be useful."
-    },
-    {
-      "t": "p",
-      "text": "When people search Scaleway account for sale, they are often looking for convenience. However, receiving someone else's login credentials does not automatically provide legitimate ownership of the Organization or its associated services."
-    },
-    {
-      "t": "p",
-      "text": "Scaleway's terms require prior express written agreement for transferring the service contract or services. Its documentation also explains the specific ownership-management process for legitimate organizational changes."
-    },
-    {
-      "t": "p",
-      "text": "Therefore, customers should distinguish between a genuine ownership change authorized by Scaleway and an unauthorized third-party credential handover."
-    },
-    {
-      "t": "p",
-      "text": "Before placing your order, confirm who controls the Organization and whether Scaleway has authorized any required change of ownership."
-    },
-    {
-      "t": "p",
-      "text": "The advantages of professional setup assistance can include:"
-    },
-    {
-      "t": "p",
-      "text": "Less confusion during registration: Customers can receive guidance about the information required to create an account."
-    },
-    {
-      "t": "p",
-      "text": "Better understanding of verification: We can explain the official verification steps and documentation requirements."
-    },
-    {
-      "t": "p",
-      "text": "Technical guidance: Beginners can understand the differences between instances, Kubernetes, object storage, and GPU products."
-    },
-    {
-      "t": "p",
-      "text": "Billing awareness: Customers can learn how billing works before deploying resources that generate recurring charges."
-    },
-    {
-      "t": "p",
-      "text": "Security recommendations: We can explain how to configure MFA and protect account access."
-    },
-    {
-      "t": "p",
-      "text": "For customers who are unfamiliar with cloud computing, this guidance can make the initial experience easier and more organized."
-    },
-    {
-      "t": "h2",
-      "text": "Why buy a Scaleway account from DotCloudShop?"
-    },
-    {
-      "t": "p",
-      "text": "Check the account price, support options and ownership requirements before placing your order."
-    },
-    {
-      "t": "p",
-      "text": "At DotCloudShop, we want customers to understand the process before making a purchase. Our focus is on providing clear information and practical assistance to people who need help getting started with cloud platforms."
-    },
-    {
-      "t": "p",
-      "text": "Here are some reasons to consider our services."
-    },
-    {
-      "t": "h3",
-      "text": "Transparent service information"
-    },
-    {
-      "t": "p",
-      "text": "We believe customers should know exactly what they are paying for. Service descriptions should explain the scope of assistance, limitations, and customer responsibilities."
-    },
-    {
-      "t": "h3",
-      "text": "Support for different technical requirements"
-    },
-    {
-      "t": "p",
-      "text": "Whether you are interested in a small virtual machine or a larger AI development environment, our support can help you understand which Scaleway services are relevant."
-    },
-    {
-      "t": "h3",
-      "text": "Simple communication"
-    },
-    {
-      "t": "p",
-      "text": "You can contact our team through Telegram and WhatsApp to discuss your requirements and ask questions about the available services."
-    },
-    {
-      "t": "h3",
-      "text": "Security awareness"
-    },
-    {
-      "t": "p",
-      "text": "We encourage customers to keep their credentials, recovery information, and API keys private. Account security is essential when managing cloud infrastructure."
-    },
-    {
-      "t": "h3",
-      "text": "Honest expectations"
-    },
-    {
-      "t": "p",
-      "text": "We do not guarantee that Scaleway will approve every registration, identity verification request, quota increase, or promotional credit application. These decisions remain with the platform provider."
-    },
-    {
-      "t": "p",
-      "text": "When reviewing Scaleway account Buy options, focus on the actual value of the service rather than unrealistic promises of guaranteed verification or unlimited resources."
-    },
-    {
-      "t": "h2",
-      "text": "What should you check before ordering?"
-    },
-    {
-      "t": "p",
-      "text": "The $30 price covers one account. Infrastructure costs depend on the services you enable."
-    },
-    {
-      "t": "p",
-      "text": "Different providers may advertise similar services, but the actual support, ownership arrangements, and terms can vary considerably."
-    },
-    {
-      "t": "p",
-      "text": "A responsible service provider should explain what is included, how the process works, and what happens after the service has been completed."
-    },
-    {
-      "t": "p",
-      "text": "At DotCloudShop, we want to make that information clear."
-    },
-    {
-      "t": "p",
-      "text": "Customer-focused communication: We provide support through the communication channels listed on our website. Customers can discuss their requirements before placing an order."
-    },
-    {
-      "t": "p",
-      "text": "Clear service scope: We encourage customers to review the service description and understand the deliverables before making payment."
-    },
-    {
-      "t": "p",
-      "text": "Practical technical guidance: We can explain registration, account navigation, cloud products, and basic infrastructure requirements within the agreed service scope."
-    },
-    {
-      "t": "p",
-      "text": "Security-conscious assistance: Customers should retain ownership and control of their credentials and sensitive account information."
-    },
-    {
-      "t": "p",
-      "text": "Defined warranty conditions: Our login warranty is limited to the agreed login handover stage. Customers should understand their responsibilities after receiving access to an authorized service."
-    },
-    {
-      "t": "p",
-      "text": "If you are comparing Scaleway account for sales offers, pay attention to the warranty policy and ownership arrangements. A low price is not useful if the service does not provide clear expectations."
-    },
-    {
-      "t": "p",
-      "text": "Our objective is to help customers make informed decisions and prepare their cloud environments with fewer unnecessary complications."
-    },
-    {
-      "t": "h2",
-      "text": "How to order a Scaleway account"
-    },
-    {
-      "t": "p",
-      "text": "Getting started with DotCloudShop is a straightforward process. Here's how it works:"
-    },
-    {
-      "t": "ol",
-      "items": [
-        "Review the Scaleway Account listing and the $30 price.",
-        "Contact us on [Telegram](https://t.me/hashtagbhw) or [WhatsApp](https://wa.link/3lahap) with any questions about Scaleway requirements.",
-        "Select Add to Cart and complete checkout. Keep your order reference for support.",
-        "Review your Scaleway billing settings before deploying your project. Cloud usage is billed separately."
-      ]
-    },
-    {
-      "t": "p",
-      "text": "Throughout this process, your account, your billing details, and your data remain entirely under your control."
-    },
-    {
-      "t": "h2",
-      "text": "What comes with your Scaleway account?"
-    },
-    {
-      "t": "p",
-      "text": "You receive one ready-to-use Scaleway account for $30 with login support at handover."
-    },
-    {
-      "t": "p",
-      "text": "Check your account settings before you launch any paid resources."
-    },
-    {
-      "t": "p",
-      "text": "Depending on the agreed package, support may include:"
-    },
-    {
-      "t": "p",
-      "text": "Registration guidance: Assistance understanding the official Scaleway registration process and organization options."
-    },
-    {
-      "t": "p",
-      "text": "Verification guidance: Information about email, phone, and identity verification requirements."
-    },
-    {
-      "t": "p",
-      "text": "Billing assistance: Explanations of payment methods, billing addresses, invoices, and resource consumption."
-    },
-    {
-      "t": "p",
-      "text": "Technical guidance: Help understanding the cloud dashboard and finding the required products."
-    },
-    {
-      "t": "p",
-      "text": "AI infrastructure information: Guidance about Generative APIs, GPU Instances, and dedicated AI deployments."
-    },
-    {
-      "t": "p",
-      "text": "Security recommendations: Practical advice about passwords, MFA, API keys, and access permissions."
-    },
-    {
-      "t": "p",
-      "text": "Customer communication: Access to the agreed support channel for questions about the service."
-    },
-    {
-      "t": "p",
-      "text": "Any Scaleway account for sale offer should clearly separate setup assistance from an account transfer. The customer should know who owns the Organization and who is responsible for ongoing billing."
-    },
-    {
-      "t": "p",
-      "text": "Customers researching buy Scaleway credits account services should also verify credit eligibility through the official provider. Promotional credits should never be presented as guaranteed or transferable unless Scaleway's applicable terms expressly permit the arrangement."
-    },
-    {
-      "t": "p",
-      "text": "The main objective is to help customers understand and manage their own cloud environments responsibly."
-    },
-    {
-      "t": "h2",
-      "text": "Summary"
-    },
-    {
-      "t": "p",
-      "text": "Scaleway is a flexible European cloud computing platform that offers virtual machines, dedicated servers, managed Kubernetes, object storage, databases, GPU infrastructure, and AI services."
-    },
-    {
-      "t": "p",
-      "text": "It can be useful for developers, startups, agencies, and businesses that need modern infrastructure for websites, applications, and artificial intelligence projects."
-    },
-    {
-      "t": "p",
-      "text": "If you are researching buy Scaleway account services, remember that registration, account ownership, billing, and verification are important considerations. Scaleway requires customers to follow its account requirements, and transferring a service contract requires its prior express written agreement."
-    },
-    {
-      "t": "p",
-      "text": "DotCloudShop offers ready-to-use accounts with login support. Confirm the permissions your project needs before placing your order."
-    },
-    {
-      "t": "p",
-      "text": "Before selecting any Scaleway account for sale offer, check its ownership arrangements, service conditions, and actual deliverables. Also review official promotional credit requirements before making financial decisions."
-    },
-    {
       "t": "p",
-      "text": "A properly registered and secured account provides a better foundation for developing applications, experimenting with AI, and managing cloud resources."
+      "text": "[Contact DotCloudShop](/contact-us/) to confirm delivery timing, regional eligibility and any provider consent needed for your order. Keep your order reference for support."
     },
     {
       "t": "faq",
-      "title": "Frequently Asked Questions (FAQs)",
+      "title": "Frequently asked questions",
       "items": [
         {
-          "q": "Can you buy a Scaleway account with Crypto?",
+          "q": "Is the Organization owner role included?",
           "a": [
             {
               "t": "p",
-              "text": "Scaleway's documented payment options include credit and debit cards and SEPA direct debit for eligible customers. Cryptocurrency is not listed among its standard cloud billing methods."
-            },
-            {
-              "t": "p",
-              "text": "DotCloudShop accepts cryptocurrency for the $30 order. Check the payment options at checkout. Provider billing is separate."
+              "text": "No specific role is listed. Confirm the owner, project access and required permissions in writing."
             }
           ]
         },
         {
-          "q": "Will you have after-sales support?",
+          "q": "Can I deploy a GPU instance immediately?",
           "a": [
             {
               "t": "p",
-              "text": "Yes. DotCloudShop provides customer communication through Telegram and WhatsApp for the services we offer."
-            },
-            {
-              "t": "p",
-              "text": "You can contact us for clarification about your purchased service and the support included in your order. The exact duration and scope depend on the service agreement."
-            },
-            {
-              "t": "p",
-              "text": "Please remember that provider-side account reviews, identity verification decisions, billing disputes, and service suspensions must be handled through Scaleway's official support channels."
+              "text": "A GPU depends on project quota, model and regional capacity. It is billed separately."
             }
           ]
         },
         {
-          "q": "Will you get any replacement or refund if the account is broken or not good?",
+          "q": "Are startup credits included?",
           "a": [
             {
               "t": "p",
-              "text": "Our warranty policy provides login access warranty only at the time of handover for an applicable authorized service."
-            },
-            {
-              "t": "p",
-              "text": "After login access has been delivered and the handover is completed, responsibility for the account's subsequent use belongs to the customer."
-            },
-            {
-              "t": "p",
-              "text": "We do not provide a continuing guarantee against later account restrictions, verification requests, security problems, billing issues, policy violations, or changes made by the customer. Replacement or refunds are not promised for issues arising after the login warranty period."
-            },
-            {
-              "t": "p",
-              "text": "Customers are responsible for protecting their credentials, maintaining account security, following Scaleway's policies, monitoring resource usage, and paying their cloud charges."
-            },
-            {
-              "t": "p",
-              "text": "Please review the written warranty and refund conditions before placing an order. Any mandatory consumer rights under applicable law remain unaffected."
+              "text": "The $30 listing includes no grant. Apply through Scaleway if your organization qualifies."
             }
           ]
         },
         {
-          "q": "How can you contact us?",
+          "q": "How much does the Scaleway Account cost?",
           "a": [
             {
               "t": "p",
-              "text": "You can contact DotCloudShop through our official Telegram and WhatsApp support channels."
-            },
+              "text": "One account is listed at $30 USD. Provider charges for ongoing use are separate."
+            }
+          ]
+        },
+        {
+          "q": "When should I check my Scaleway Account login?",
+          "a": [
             {
               "t": "p",
-              "text": "Our team can help answer questions about service descriptions, registration assistance, technical requirements, and available support."
-            },
-            {
-              "t": "p",
-              "text": "When contacting us, explain your project requirements so we can understand what type of assistance you need."
-            },
-            {
-              "t": "p",
-              "text": "For security reasons, never share your passwords, one-time verification codes, API secrets, or full payment-card information through chat."
+              "text": "Log in within 30 minutes of delivery and report access issues immediately. The [cloud login policy](/refund_returns/) excludes later suspensions after successful login."
             }
           ]
         }

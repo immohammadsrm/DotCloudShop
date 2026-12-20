@@ -1,0 +1,97 @@
+{
+  "key": "vcc-50",
+  "title": "Plan for recurring charges",
+  "tagline": "$50 virtual card guide",
+  "meta": {
+    "title": "Buy a $50 Prepaid Virtual Card | Subscriptions and Fees",
+    "description": "Buy a $50 virtual card for $78 including fees. Plan subscription renewals, check recurring payment rules and compare the next balance before checkout."
+  },
+  "short": "Pay $78 for a reloadable virtual card with $50 available to spend. The price includes a $10 creation fee and a $18 service fee.",
+  "related": [
+    "vcc-25",
+    "vcc-100",
+    "vcc-200",
+    "vcc-10"
+  ],
+  "intro": [
+    "For monthly tools, add up charges by renewal date. Two $20 renewals use $40, leaving $10 of your loaded funds before tax or holds."
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How to budget for $50 in card spending"
+    },
+    {
+      "t": "p",
+      "text": "List renewal dates and any introductory discounts that will end. A service that costs $20 today might debit a different amount next month. Confirm that it accepts recurring charges on virtual cards."
+    },
+    {
+      "t": "h3",
+      "text": "Compare loaded amounts"
+    },
+    {
+      "t": "p",
+      "text": "The [$25 virtual card](/25-loaded-card/#guide-title) costs $43. Compare [all card balances](/shop/#vcc) by the amount available after fees. Check the final charge in USD before choosing."
+    },
+    {
+      "t": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Can I split the balance across subscriptions?",
+          "a": [
+            {
+              "t": "p",
+              "text": "You can budget for multiple charges if each merchant accepts the card and the remaining funds cover each debit."
+            }
+          ]
+        },
+        {
+          "q": "Can I cover three $18 renewals?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Three renewals total $54 before tax. You would need more funds or a different balance."
+            }
+          ]
+        },
+        {
+          "q": "How much of my $78 payment can I spend?",
+          "a": [
+            {
+              "t": "p",
+              "text": "The card starts with $50. The $10 creation fee and $18 service fee cover the rest of the price."
+            }
+          ]
+        },
+        {
+          "q": "How do I receive the $50 card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "You receive a card number, expiry date and CVV digitally. Check your delivery email at checkout. Contact support with your order reference if the details are missing."
+            }
+          ]
+        },
+        {
+          "q": "Can I reload this $50 virtual card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Yes, the listing describes a reloadable card. Confirm the minimum, fees, timing and maximum balance with [card support](/contact-us/) before relying on a reload."
+            }
+          ]
+        },
+        {
+          "q": "What happens if a merchant refuses the card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Merchant restrictions are excluded under the [virtual card refund policy](/refund_returns/). Other eligible claims require verification and may involve deductions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

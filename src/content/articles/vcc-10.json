@@ -1,0 +1,97 @@
+{
+  "key": "vcc-10",
+  "title": "Small transactions and holds",
+  "tagline": "$10 virtual card guide",
+  "meta": {
+    "title": "Buy a $10 Prepaid Virtual Card | Small Online Payments",
+    "description": "Buy a $10 virtual card for $25 total. See the $10 creation fee and $5 service fee, check merchant acceptance and budget for small online purchases."
+  },
+  "short": "Pay $25 for a reloadable virtual card with $10 available to spend. The price includes a $10 creation fee and a $5 service fee.",
+  "related": [
+    "vcc-25",
+    "vcc-50",
+    "vcc-100",
+    "vcc-200"
+  ],
+  "intro": [
+    "For a small one-off payment, compare the $15 in fees with what you plan to spend. An $8 purchase leaves $2 of the $10 balance before any additional charges."
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How to budget for $10 in card spending"
+    },
+    {
+      "t": "p",
+      "text": "A merchant may check the card with a temporary authorization. If the purchase already uses the entire balance, ask about that hold before ordering."
+    },
+    {
+      "t": "h3",
+      "text": "Compare loaded amounts"
+    },
+    {
+      "t": "p",
+      "text": "The [$25 virtual card](/25-loaded-card/#guide-title) costs $43. Compare [all card balances](/shop/#vcc) by the amount available after fees. Check the final charge in USD before choosing."
+    },
+    {
+      "t": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Can I pay a $10 invoice with tax added?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Only if the final charge stays within $10. Tax added on top of a $10 price pushes it over the balance."
+            }
+          ]
+        },
+        {
+          "q": "Is this the smallest available card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Yes. The next listed balance is $25, with a $43 checkout total."
+            }
+          ]
+        },
+        {
+          "q": "How much of my $25 payment can I spend?",
+          "a": [
+            {
+              "t": "p",
+              "text": "The card starts with $10. The $10 creation fee and $5 service fee cover the rest of the price."
+            }
+          ]
+        },
+        {
+          "q": "How do I receive the $10 card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "You receive a card number, expiry date and CVV digitally. Check your delivery email at checkout. Contact support with your order reference if the details are missing."
+            }
+          ]
+        },
+        {
+          "q": "Can I reload this $10 virtual card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Yes, the listing describes a reloadable card. Confirm the minimum, fees, timing and maximum balance with [card support](/contact-us/) before relying on a reload."
+            }
+          ]
+        },
+        {
+          "q": "What happens if a merchant refuses the card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Merchant restrictions are excluded under the [virtual card refund policy](/refund_returns/). Other eligible claims require verification and may involve deductions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

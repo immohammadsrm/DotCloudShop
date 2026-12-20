@@ -13,7 +13,6 @@ import {
   ShieldCheck,
   ShoppingCart,
   Sparkles,
-  Star,
   Tag,
   Trash2,
   Zap,
@@ -26,7 +25,6 @@ import CheckoutSteps from "@/components/checkout/CheckoutSteps";
 import CoinIcon from "@/components/checkout/CoinIcon";
 import { allProducts, formatPrice, hasOptions } from "@/lib/products";
 import { AVAILABLE_COINS } from "@/lib/payments";
-import { testimonials } from "@/lib/content";
 import { site } from "@/lib/site";
 
 function regularOf(i: CartItem): number | undefined {
@@ -36,18 +34,17 @@ function regularOf(i: CartItem): number | undefined {
 }
 
 const perks = [
-  { icon: Zap, title: "Delivered in minutes", text: "Details arrive automatically once your payment confirms on-chain." },
+  { icon: Zap, title: "Digital delivery", text: "Check the email address you enter at checkout for delivery details." },
   { icon: ShieldCheck, title: "Warranty & refunds", text: "Login warranty on cloud accounts and a clear refund policy on cards." },
   { icon: Lock, title: "No KYC, private checkout", text: "No ID, no bank. Pay straight to our wallet in crypto." },
-  { icon: Headphones, title: "Real humans, 24/7", text: "Telegram & WhatsApp support before and after you buy." },
+  { icon: Headphones, title: "Order support", text: "Telegram & WhatsApp support before and after you buy." },
 ];
 
 export default function CartPage() {
   const { items, ready, setQty, remove, count, subtotal } = useCart();
   const savings = items.reduce((n, i) => n + ((regularOf(i) ?? i.unit) - i.unit) * i.qty, 0);
   const inCart = new Set(items.map((i) => i.product.id));
-  const suggestions = allProducts.filter((p) => !inCart.has(p.id) && (p.badge === "Best Seller" || p.badge === "Popular")).slice(0, 3);
-  const review = testimonials[0];
+  const suggestions = allProducts.filter((p) => !inCart.has(p.id) && (p.badge === "Compare plans" || p.badge === "Reloadable")).slice(0, 3);
 
   return (
     <section className="relative overflow-x-clip pb-24 pt-32 lg:pt-36">
@@ -169,21 +166,6 @@ export default function CartPage() {
               ))}
             </div>
 
-            {/* Review */}
-            <Reveal>
-            <figure className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-card p-6">
-              <div className="mb-3 flex items-center gap-2">
-                <span className="flex">{Array.from({ length: 5 }).map((_, s) => <Star key={s} className="h-4 w-4 fill-accent-bright text-accent-bright" />)}</span>
-                <span className="text-[12px] font-semibold text-white/70">{site.stats.rating}/5 from {site.stats.customers} customers</span>
-              </div>
-              <blockquote className="mb-4 text-[14px] leading-relaxed text-white/65">&ldquo;{review.text}&rdquo;</blockquote>
-              <figcaption className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full text-[11px] font-bold text-white" style={{ background: "linear-gradient(135deg,#fb923c,#9a3412)" }}>{review.initials}</span>
-                <span className="text-[12px]"><span className="font-semibold text-white">{review.name}</span> <span className="text-white/40">· {review.role}</span></span>
-              </figcaption>
-            </figure>
-            </Reveal>
-
             {/* Suggestions */}
             {suggestions.length > 0 && (
               <Reveal>
@@ -256,7 +238,7 @@ export default function CartPage() {
                 </div>
 
                 <ul className="mt-6 space-y-2.5 border-t border-white/[0.06] pt-5 text-[12px] text-white/55">
-                  <li className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-accent" /> Verified cards & accounts only</li>
+                  <li className="flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-accent" /> Check product terms before payment</li>
                   <li className="flex items-center gap-2"><RefreshCw className="h-4 w-4 text-accent" /> <Link href="/refund_returns/" className="hover:text-white hover:underline">Refund & replacement policy</Link></li>
                   <li className="flex items-center gap-2"><Headphones className="h-4 w-4 text-accent" /> Help on Telegram: {site.contact.telegramHandle}</li>
                 </ul>

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
-  openGraph: { title: site.title, description: site.description, url: site.url, siteName: site.name, type: "website" },
+  openGraph: { title: site.title, description: site.description, siteName: site.name, type: "website" },
   // Site-wide noindex while site.indexing is false (see src/lib/site.ts)
   ...(site.indexing ? {} : { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } }),
 };
@@ -29,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${grotesk.variable}`}>
       <body className="bg-ink font-sans text-white">
+        <noscript><style>{".reveal{opacity:1!important;transform:none!important;filter:none!important}"}</style></noscript>
         <FuturisticBackground />
         <CartProvider>
           <Header />

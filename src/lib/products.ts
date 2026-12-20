@@ -61,10 +61,10 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
 // balance, service fee, total, crossed price, badge
 const vccRows: Array<[number, number, number, number, string]> = [
   [10, 5, 25, 30, "Starter"],
-  [25, 8, 43, 60, "Instant Delivery"],
-  [50, 18, 78, 85, "Popular"],
-  [100, 28, 138, 150, "Best Seller"],
-  [200, 43, 253, 270, "Instant Delivery"],
+  [25, 8, 43, 60, "Email delivery"],
+  [50, 18, 78, 85, "Reloadable"],
+  [100, 28, 138, 150, "Reloadable"],
+  [200, 43, 253, 270, "Email delivery"],
   [500, 88, 598, 630, "High Balance"],
   [1000, 148, 1158, 1210, "Business"],
   [2000, 198, 2208, 2320, "Max Balance"],
@@ -88,7 +88,7 @@ export const vccProducts: Product[] = vccRows.map(([balance, fee, total, old, ba
     balance
   )}. You receive the card number, expiry date and CVV — ready for online payments, ads, subscriptions and international transactions.`,
   bullets: [`${usd(balance)} loaded balance`, `$10 creation fee + ${usd(fee)} service fee`, "Card number, expiry & CVV"],
-  meta: ["< 5 Min", "Reloadable", "Global"],
+  meta: ["Digital", "Reloadable", "USD"],
   balance,
   creationFee: 10,
   serviceFee: fee,
@@ -130,15 +130,15 @@ const creditPlan = (amount: number, price: number, years: number, tier: string, 
   plan: {
     tier,
     tile: `$${amount / 1000}K`,
-    text: `${usd(amount)} in AWS credits loaded in the account.`,
+    text: `${usd(amount)} advertised balance. AWS credit rules apply.`,
     features: [
       `${usd(amount)} Credits`,
       `${years} ${years === 1 ? "Year" : "Years"} Validity`,
       "7 Days Replacement",
-      "World Wide Working",
+      "Check regional eligibility",
       "RDP / Non RDP",
-      "Instant Delivery",
-      "24/7 Support",
+      "Email delivery",
+      "Order support",
     ],
     ...extra,
   },
@@ -147,7 +147,7 @@ const creditPlan = (amount: number, price: number, years: number, tier: string, 
 // AWS has two products under the same provider.
 const cloudSeeds: CloudSeed[] = [
   {
-    key: "aws", name: "AWS Account", provider: "Amazon Web Services", color: "#FF9900", mono: "AWS", badge: "Best Seller",
+    key: "aws", name: "AWS Account", provider: "Amazon Web Services", color: "#FF9900", mono: "AWS", badge: "Compare plans",
     short: "Bedrock & Kiro enabled options, vCPU tiers from 5 to 1,946 vCPUs and 5K–100K credit accounts.",
     bullets: ["5 – 1,946 vCPU tiers", "5K–100K credit accounts", "Bedrock & Kiro enabled options"],
     variants: [
@@ -176,18 +176,18 @@ const cloudSeeds: CloudSeed[] = [
   {
     key: "aws-credits", name: "AWS Credits", provider: "Amazon Web Services", color: "#FF9900", mono: "AWS",
     slug: "buy-aws-credits", headline: "AWS Credits", logo: "/logos/aws.png",
-    short: "AWS accounts with $1,000 to $200,000 in credits already loaded.",
+    short: "Advertised balances of $1,000 to $200,000. AWS prohibits promotional credit sales.",
     description:
-      "AWS accounts with $1,000 to $200,000 in credits already loaded. Up to 2 years validity, 7 days replacement, instant delivery and 24/7 support.",
+      "Check eligibility with AWS. Sold promotional credit is void under AWS terms.",
     bullets: ["$1K – $200K credits loaded", "Up to 2 years validity", "7 days replacement"],
-    meta: ["Instant Delivery", "7 Days Replacement", "Worldwide"],
+    meta: ["Email delivery", "7 Days Replacement", "USD pricing"],
     variants: [
       creditPlan(1000, 230, 1, "Starter"),
       creditPlan(5000, 700, 2, "Growth"),
-      creditPlan(10000, 1200, 2, "Popular", { ribbon: "Best Seller", featured: true }),
+      creditPlan(10000, 1200, 2, "Popular", { ribbon: "Featured", featured: true }),
       creditPlan(25000, 2500, 2, "Scale"),
       creditPlan(100000, 10000, 2, "Business"),
-      creditPlan(200000, 19000, 2, "Enterprise", { ribbon: "Best Value" }),
+      creditPlan(200000, 19000, 2, "Enterprise", { ribbon: "Largest balance" }),
     ],
   },
   {
@@ -197,7 +197,7 @@ const cloudSeeds: CloudSeed[] = [
     variants: [v("$200 Free Trial Account", 30, 45), v("Pay As You Go Account", 50, 65)],
   },
   {
-    key: "google-cloud", name: "Google Cloud Account", provider: "Google Cloud", color: "#4285F4", mono: "GCP", badge: "Popular",
+    key: "google-cloud", name: "Google Cloud Account", provider: "Google Cloud", color: "#4285F4", mono: "GCP", badge: "Compare plans",
     short: "$300 free-trial accounts plus $2K–$100K credit accounts for Compute Engine, Vertex AI and more.",
     bullets: ["$300 free-trial credit", "$2K–$100K credit accounts", "Full console access"],
     variants: [
@@ -239,14 +239,14 @@ const cloudSeeds: CloudSeed[] = [
   },
   {
     key: "alibaba-cloud", name: "Alibaba Cloud Account", provider: "Alibaba Cloud", color: "#FF6A00", mono: "Ali",
-    short: "Verified, ready-to-use Alibaba Cloud personal and enterprise accounts.",
-    bullets: ["Verified account", "Personal or enterprise", "Login support"],
+    short: "Alibaba Cloud personal and enterprise accounts.",
+    bullets: ["Check account eligibility", "Personal or enterprise", "Login support"],
     variants: [v("Personal Account", 50, 80), v("Enterprise Account", 80, 130)],
   },
   {
     key: "ibm-cloud", name: "IBM Cloud Account", provider: "IBM Cloud", color: "#0F62FE", mono: "IBM",
     short: "Ready-to-use IBM Cloud accounts with $200 credit.",
-    bullets: ["$200 credit", "Verified account", "Login support"],
+    bullets: ["$200 credit", "Check account eligibility", "Login support"],
     price: 45, oldPrice: 65,
   },
   {
@@ -258,19 +258,19 @@ const cloudSeeds: CloudSeed[] = [
   {
     key: "ovhcloud", name: "OVHcloud Account", provider: "OVHcloud", color: "#2563EB", mono: "OVH",
     short: "Ready-to-use OVHcloud accounts with 34 vCPUs.",
-    bullets: ["34 vCPUs", "Verified account", "Login support"],
+    bullets: ["34 vCPUs", "Check account eligibility", "Login support"],
     price: 30, oldPrice: 55,
   },
   {
     key: "upcloud", name: "UpCloud Account", provider: "UpCloud", color: "#7B2FF7", mono: "Up",
     short: "Ready-to-use UpCloud accounts with $250 credits.",
-    bullets: ["$250 credits", "Verified account", "Login support"],
+    bullets: ["$250 credits", "Check account eligibility", "Login support"],
     price: 30, oldPrice: 55,
   },
   {
     key: "vultr", name: "Vultr Account", provider: "Vultr", color: "#007BFC", mono: "Vu",
     short: "Ready-to-use Vultr cloud accounts for VPS hosting, cloud GPU, storage and more.",
-    bullets: ["VPS, GPU & storage access", "Login warranty", "Telegram & WhatsApp support"],
+    bullets: ["Check VPS and GPU availability", "Login warranty", "Telegram & WhatsApp"],
     price: 40,
   },
   {
@@ -294,14 +294,14 @@ const cloudSeeds: CloudSeed[] = [
   },
   {
     key: "amazon-ses", name: "Amazon SES Account", provider: "Amazon SES", color: "#DD344C", mono: "SES", badge: "Premium",
-    short: "Ready-to-use Amazon SES accounts with 50K sending limits.",
+    short: "Amazon SES listing with a 50K sending limit. Check the region and production status.",
     bullets: ["50K sending limit", "Production access", "Login support"],
     price: 900, oldPrice: 1150,
   },
   {
     key: "amazon-seller", name: "Amazon Seller Account", provider: "Amazon Seller", color: "#FF9900", mono: "AMZ",
-    short: "Marketplace-approved Amazon Seller accounts, ready to list and sell.",
-    bullets: ["Marketplace approved", "Ready to list", "Login support"],
+    short: "Check Amazon’s seller transfer restrictions and registration requirements before ordering.",
+    bullets: ["Check marketplace eligibility", "Transfer restrictions apply", "Login support"],
     price: 150, oldPrice: 200,
   },
 ];
@@ -327,11 +327,11 @@ export const cloudProducts: Product[] = cloudSeeds.map((c) => {
     oldPrice: single?.regular ?? c.oldPrice,
     variants: c.variants,
     headline: c.headline ?? c.provider,
-    subline: c.variants && c.variants.length > 1 ? `${c.variants.length} options available` : "Ready-to-use account",
+    subline: c.variants && c.variants.length > 1 ? `${c.variants.length} options available` : "Single account",
     short: c.short,
     description: c.description ?? `${c.short} Ready-to-use, with login support and warranty.`,
     bullets: c.bullets,
-    meta: c.meta ?? ["Fast Delivery", "Login Warranty", "Worldwide"],
+    meta: c.meta ?? ["Email delivery", "Login Warranty", "USD pricing"],
   };
 });
 

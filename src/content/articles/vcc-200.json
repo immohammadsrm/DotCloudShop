@@ -1,0 +1,97 @@
+{
+  "key": "vcc-200",
+  "title": "Campaign billing thresholds",
+  "tagline": "$200 virtual card guide",
+  "meta": {
+    "title": "Buy a $200 Virtual Card | Campaign Budget and Fees",
+    "description": "Buy a $200 virtual card for $253 total. Review the $53 fee breakdown, estimate multiple campaign charges and confirm prepaid card acceptance before paying."
+  },
+  "short": "Pay $253 for a reloadable virtual card with $200 available to spend. The price includes a $10 creation fee and a $43 service fee.",
+  "related": [
+    "vcc-100",
+    "vcc-500",
+    "vcc-50",
+    "vcc-1000"
+  ],
+  "intro": [
+    "For a campaign budget, four $45 charges use $180 of the loaded balance. The remaining $20 can absorb a small adjustment if the platform accepts this card."
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How to budget for $200 in card spending"
+    },
+    {
+      "t": "p",
+      "text": "Some advertising platforms bill as spending accumulates. Check the next billing threshold, taxes and any unpaid amount on the account. A campaign budget alone may not match the next debit."
+    },
+    {
+      "t": "h3",
+      "text": "Compare loaded amounts"
+    },
+    {
+      "t": "p",
+      "text": "The [$100 virtual card](/100-loaded-card/#guide-title) costs $138. Compare [all card balances](/shop/#vcc) by the amount available after fees. Check the final charge in USD before choosing."
+    },
+    {
+      "t": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Can I spend the full $253 on ads?",
+          "a": [
+            {
+              "t": "p",
+              "text": "No. The balance is $200. Creation and service fees account for the other $53."
+            }
+          ]
+        },
+        {
+          "q": "Will every advertising platform accept this card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Acceptance depends on the platform, region and billing profile. Confirm prepaid support before paying."
+            }
+          ]
+        },
+        {
+          "q": "How much of my $253 payment can I spend?",
+          "a": [
+            {
+              "t": "p",
+              "text": "The card starts with $200. The $10 creation fee and $43 service fee cover the rest of the price."
+            }
+          ]
+        },
+        {
+          "q": "How do I receive the $200 card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "You receive a card number, expiry date and CVV digitally. Check your delivery email at checkout. Contact support with your order reference if the details are missing."
+            }
+          ]
+        },
+        {
+          "q": "Can I reload this $200 virtual card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Yes, the listing describes a reloadable card. Confirm the minimum, fees, timing and maximum balance with [card support](/contact-us/) before relying on a reload."
+            }
+          ]
+        },
+        {
+          "q": "What happens if a merchant refuses the card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Merchant restrictions are excluded under the [virtual card refund policy](/refund_returns/). Other eligible claims require verification and may involve deductions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "key": "vcc-500",
+  "title": "Budget across vendors",
+  "tagline": "$500 virtual card guide",
+  "meta": {
+    "title": "Buy a $500 Virtual Card | Project Purchases and Fees",
+    "description": "Buy a $500 virtual card for $598 total. Check project expenses against the loaded balance, review the $98 in fees and confirm merchant transaction limits."
+  },
+  "short": "Pay $598 for a reloadable virtual card with $500 available to spend. The price includes a $10 creation fee and a $88 service fee.",
+  "related": [
+    "vcc-1000",
+    "vcc-200",
+    "vcc-2000",
+    "vcc-100"
+  ],
+  "intro": [
+    "For a project with a $320 tool purchase and a $140 service invoice, the combined spend is $460. That leaves $40 before taxes and authorization holds."
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "How to budget for $500 in card spending"
+    },
+    {
+      "t": "p",
+      "text": "Check acceptance at both merchants before committing the full amount. If one vendor only takes bank transfers or refuses prepaid cards, a larger card balance will not solve the problem."
+    },
+    {
+      "t": "h3",
+      "text": "Compare loaded amounts"
+    },
+    {
+      "t": "p",
+      "text": "The [$1,000 virtual card](/1000-loaded-card/#guide-title) costs $1,158. Compare [all card balances](/shop/#vcc) by the amount available after fees. Check the final charge in USD before choosing."
+    },
+    {
+      "t": "faq",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Can I pay a $500 invoice in one payment?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Check the per-transaction limit first. A $500 balance does not guarantee approval for a single debit of that size."
+            }
+          ]
+        },
+        {
+          "q": "How does this compare with two $200 cards?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Two $200 cards cost $506 and carry $400 combined. They leave a $60 gap for the $460 example, even if both vendors accept separate payments."
+            }
+          ]
+        },
+        {
+          "q": "How much of my $598 payment can I spend?",
+          "a": [
+            {
+              "t": "p",
+              "text": "The card starts with $500. The $10 creation fee and $88 service fee cover the rest of the price."
+            }
+          ]
+        },
+        {
+          "q": "How do I receive the $500 card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "You receive a card number, expiry date and CVV digitally. Check your delivery email at checkout. Contact support with your order reference if the details are missing."
+            }
+          ]
+        },
+        {
+          "q": "Can I reload this $500 virtual card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Yes, the listing describes a reloadable card. Confirm the minimum, fees, timing and maximum balance with [card support](/contact-us/) before relying on a reload."
+            }
+          ]
+        },
+        {
+          "q": "What happens if a merchant refuses the card?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Merchant restrictions are excluded under the [virtual card refund policy](/refund_returns/). Other eligible claims require verification and may involve deductions."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

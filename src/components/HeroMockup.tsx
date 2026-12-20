@@ -3,15 +3,19 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2, Cpu, Database, Server, Sparkles, Wifi } from "lucide-react";
 
-/** Illustrative delivery feed shown in the hero. */
-const feed = [
-  { mono: "VCC", color: "#f97316", title: "$100 Loaded Card", sub: "Card · Number, Expiry, CVV", price: "$138" },
-  { mono: "AWS", color: "#FF9900", title: "AWS Account", sub: "Cloud · Bedrock & Kiro enabled", price: "$25" },
-  { mono: "VCC", color: "#f97316", title: "$500 Loaded Card", sub: "Card · High balance", price: "$598" },
-  { mono: "GCP", color: "#4285F4", title: "Google Cloud", sub: "Cloud · $300 free trial", price: "$65" },
-  { mono: "DO", color: "#22D3EE", title: "DigitalOcean", sub: "Cloud · 10 droplets", price: "$20" },
-  { mono: "Az", color: "#0078D4", title: "Azure Account", sub: "Cloud · Pay-as-you-go", price: "$30" },
-];
+import { formatPrice, getProductById } from "@/lib/products";
+
+/** Catalogue examples, independent of confirmed sales. */
+const feed = ["vcc-100", "cloud-aws", "vcc-500", "cloud-google-cloud", "cloud-digitalocean", "cloud-azure"]
+  .flatMap(id => {
+    const p = getProductById(id);
+    if (!p) return [];
+    return [{
+      mono: p.mono, color: p.color, title: p.name,
+      sub: p.variants?.find(v => v.inStock && v.price === p.price)?.name ?? p.subline,
+      price: (p.priceTo ? "From " : "") + formatPrice(p.price),
+    }];
+  });
 
 export default function HeroMockup() {
   const [i, setI] = useState(0);
@@ -53,7 +57,7 @@ export default function HeroMockup() {
               </div>
               <div>
                 <p className="text-[12px] font-semibold text-white">Account ready</p>
-                <p className="text-[9px] text-white/35">Verified · Login warranty</p>
+                <p className="text-[9px] text-white/35">Account · Login warranty</p>
               </div>
             </div>
             <span className="rounded-full border border-green-400/25 bg-green-400/10 px-2 py-0.5 text-[9px] font-semibold text-green-400">Active</span>
@@ -106,7 +110,7 @@ export default function HeroMockup() {
         </div>
       </div>
 
-      {/* Live delivery feed */}
+      {/* Catalogue examples */}
       <div
         data-parallax="0.2"
         className="absolute bottom-0 right-4 z-30 w-[280px] overflow-hidden rounded-2xl"
@@ -115,7 +119,7 @@ export default function HeroMockup() {
         <div className="flex items-center justify-between border-b border-white/[0.05] px-4 py-2.5">
           <div className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-orange-400" />
-            <span className="text-[9px] font-semibold uppercase tracking-widest text-white/35">Live deliveries</span>
+            <span className="text-[9px] font-semibold uppercase tracking-widest text-white/35">Example prices</span>
           </div>
           <Sparkles className="h-3 w-3 text-accent/60" />
         </div>
@@ -142,7 +146,7 @@ export default function HeroMockup() {
         </ul>
       </div>
 
-      {/* Delivered toast */}
+      {/* Delivery label */}
       <div
         className="absolute -top-3 left-6 z-30 flex items-center gap-2 rounded-xl px-3 py-2"
         style={{ background: "#19171c", border: "1px solid rgba(74,222,128,0.2)", boxShadow: "0 8px 24px rgba(0,0,0,0.5)" }}
@@ -151,7 +155,7 @@ export default function HeroMockup() {
           <CheckCircle2 className="h-3 w-3 text-green-400" />
         </div>
         <div>
-          <p className="text-[11px] font-semibold leading-none text-white">Delivered in &lt; 5 min</p>
+          <p className="text-[11px] font-semibold leading-none text-white">Digital delivery</p>
           <p className="mt-0.5 text-[9px] text-white/30">Cards & cloud accounts</p>
         </div>
       </div>
