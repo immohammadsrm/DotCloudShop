@@ -1,5 +1,5 @@
 // One switch for both page metadata and HTTP headers.
-const ALLOW_INDEXING = false;
+const ALLOW_INDEXING = true;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
