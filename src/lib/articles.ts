@@ -6,6 +6,7 @@ import alibaba from "@/content/articles/alibaba-cloud.json";
 import amazonSeller from "@/content/articles/amazon-seller.json";
 import amazonSes from "@/content/articles/amazon-ses.json";
 import aws from "@/content/articles/aws.json";
+import awsCredits from "@/content/articles/aws-credits.json";
 import azure from "@/content/articles/azure.json";
 import digitalocean from "@/content/articles/digitalocean.json";
 import googleCloud from "@/content/articles/google-cloud.json";
@@ -39,6 +40,7 @@ const articles: Record<string, Article> = {
   "amazon-seller": amazonSeller as Article,
   "amazon-ses": amazonSes as Article,
   aws: aws as Article,
+  "aws-credits": awsCredits as Article,
   azure: azure as Article,
   digitalocean: digitalocean as Article,
   "google-cloud": googleCloud as Article,

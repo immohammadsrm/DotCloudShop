@@ -1,0 +1,226 @@
+{
+  "key": "aws-credits",
+  "title": "AWS Credits and Preloaded Accounts",
+  "tagline": "What to check before choosing a plan",
+  "meta": {
+    "title": "Buy AWS Credits? Compare 6 Plans and AWS Credit Rules",
+    "description": "Compare DotCloudShop’s six AWS account plans, from $1,000 to $200,000 in listed credits. Check AWS resale rules, expiration dates and AWS Activate eligibility."
+  },
+  "intro": [
+    "DotCloudShop lists six AWS account plans with credit balances from $1,000 to $200,000. The balance on a plan card is the advertised credit amount. The price is what you pay DotCloudShop for the account.",
+    "**AWS prohibits the sale or transfer of AWS Promotional Credit.** Its [Promotional Credit Terms](https://aws.amazon.com/awscredits/) say that sold credit is void. Buying access to an account does not give you the right to use its promotional credits. Authorized sharing within an AWS Organization is a separate arrangement.",
+    "Before you budget for a workload, check which program issued the credit, which services it covers and when it expires. If you need credits for your own account, you can apply directly through AWS."
+  ],
+  "blocks": [
+    {
+      "t": "h2",
+      "text": "What are AWS credits?"
+    },
+    {
+      "t": "p",
+      "text": "AWS credits — formally called AWS Promotional Credit — are a billing offset applied to an AWS account. They reduce the amount owed on an invoice for Eligible Services, up to the credit balance available."
+    },
+    {
+      "t": "p",
+      "text": "The [AWS Promotional Credit Terms](https://aws.amazon.com/awscredits/) explain how credits apply to a bill."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Redemption.** Credit applies only after a code is redeemed through the AWS Site or disbursed directly to an account.",
+        "**Scope.** Credit offsets only AWS-designated Eligible Services. Ineligible Services include AWS Marketplace, AWS Professional Services, AWS Training, domain registration, and several others.",
+        "**Ownership.** Credit may only be applied to the account it was issued for, aside from authorized sharing within an AWS Organization.",
+        "**Value.** Credit has no intrinsic value, is not redeemable for cash, and is nonrefundable.",
+        "**Expiration.** Credit expires on a fixed date. Unused credit is forfeited.",
+        "**Resale.** AWS prohibits selling, licensing, renting or transferring promotional credit. Selling it voids the credit."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Your account balance shows what you owe. A billing arrangement determines who pays the invoice and how. Promotional credits reduce eligible charges on that invoice. If your usage exceeds the available credit, AWS bills the difference."
+    },
+    {
+      "t": "h2",
+      "text": "Why do people look for AWS credit accounts?"
+    },
+    {
+      "t": "p",
+      "text": "Three common reasons drive interest in AWS credits."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Reducing early-stage infrastructure costs.** Startups and small teams want to extend runway before committing to paid infrastructure.",
+        "**Funding AI workload experimentation.** Training or running inference on models, including through Amazon Bedrock, consumes compute fast, and credit lowers the barrier to testing.",
+        "**Avoiding a lengthy application process.** Some assume a purchased \"credit account\" is faster than applying through AWS Activate or another official program."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "For example, if you have $1,000 in valid credits and incur $1,200 in eligible charges before the credits expire, you still owe $200. Any excluded charges are extra."
+    },
+    {
+      "t": "h2",
+      "text": "What are the benefits of applying directly through AWS?"
+    },
+    {
+      "t": "p",
+      "text": "An official grant lets you verify the terms for your own account."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Account ownership.** You keep control of your billing details, login and recovery options.",
+        "**Documented eligibility.** [AWS Activate](https://aws.amazon.com/startups/credits/) explains which startups can apply. Nonprofits and researchers can check AWS programs for their organizations.",
+        "**A record of the grant.** You can compare the award details with the balance and expiration date in your AWS billing console.",
+        "**Direct support.** You can ask AWS about eligible charges using the account that received the grant.",
+        "**Continuity.** Your access does not depend on a third party keeping an account available."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AWS can void credits obtained through fraud or misuse and require repayment for credits used in violation of its terms."
+    },
+    {
+      "t": "h2",
+      "text": "Can AWS credits cover AI workloads?"
+    },
+    {
+      "t": "p",
+      "text": "Some AWS Activate grants cover AI workloads, including eligible usage of Amazon Bedrock. Check the terms of your grant before you estimate training or inference costs."
+    },
+    {
+      "t": "p",
+      "text": "Two checks matter for an AI project."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Service eligibility.** Promotional Credit excludes several services by default, including Amazon Mechanical Turk and AWS Marketplace purchases. Confirm Bedrock and related AI services are covered under your specific credit grant before relying on it for budget planning.",
+        "**Account ownership.** Check that the grant applies to your account or that AWS permits sharing through your AWS Organization. A login alone does not establish eligibility."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "AI workloads do not create an exception to AWS's no-resale policy on Promotional Credit. The same terms apply whether the workload is a static website or a Bedrock-based inference pipeline."
+    },
+    {
+      "t": "h2",
+      "text": "What does DotCloudShop offer?"
+    },
+    {
+      "t": "p",
+      "text": "The Starter plan lists $1,000 in credits and one year of validity. Growth, Popular, Scale, Business and Enterprise list $5,000, $10,000, $25,000, $100,000 and $200,000 respectively, each with two years of advertised validity."
+    },
+    {
+      "t": "p",
+      "text": "The seven-day replacement policy comes from DotCloudShop. It cannot extend an AWS expiration date or guarantee that AWS will honor a credit balance."
+    },
+    {
+      "t": "h2",
+      "text": "Can you open additional accounts to get credits?"
+    },
+    {
+      "t": "p",
+      "text": "AWS states directly that an account created solely to obtain Promotional Credit will have any applied credit voided. Creating \"additional accounts\" to chase credit offers does not reduce risk. It increases it."
+    },
+    {
+      "t": "h2",
+      "text": "What should you ask DotCloudShop before ordering?"
+    },
+    {
+      "t": "p",
+      "text": "Ask for details about the specific account you are considering."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Which program issued the credit, and who received it?",
+        "What is the remaining balance and the exact expiration date?",
+        "Which services and regions does the grant cover?",
+        "Who controls the account and pays for usage above the credit balance?",
+        "What happens if AWS removes the credits after the seven-day replacement period?"
+      ]
+    },
+    {
+      "t": "p",
+      "text": "Verify the answers against the [AWS Customer Agreement](https://aws.amazon.com/agreement/) and the terms of the original grant."
+    },
+    {
+      "t": "h2",
+      "text": "How can you spot a risky AWS credit offer?"
+    },
+    {
+      "t": "p",
+      "text": "Watch for these warning signs when comparing offers."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "**Guaranteed approval.** A seller cannot guarantee that AWS will approve an Activate application.",
+        "**Payment for promotional credit.** AWS voids promotional credit sold for money or other compensation.",
+        "**A preloaded account with no documentation.** A screenshot of a balance cannot establish your right to use the credits.",
+        "**Missing provider details.** If you apply through an Activate Provider, verify the organization ID directly with that provider.",
+        "**No reference to AWS terms.** Check any promises about transfers or validity against the [official credit terms](https://aws.amazon.com/awscredits/)."
+      ]
+    },
+    {
+      "t": "h2",
+      "text": "How do you apply for AWS Activate credits?"
+    },
+    {
+      "t": "ol",
+      "items": [
+        "Review the [AWS Activate eligibility requirements](https://aws.amazon.com/startups/credits/) for your startup.",
+        "Choose the application path that matches your funding stage and provider affiliation.",
+        "Collect your company information and any required provider organization ID.",
+        "Apply through AWS using the account you intend to use for your workloads.",
+        "After approval, confirm the credit amount, expiration date and eligible services in your billing console."
+      ]
+    },
+    {
+      "t": "p",
+      "text": "If your organization is a nonprofit or research institution, check whether a dedicated AWS program fits your project."
+    },
+    {
+      "t": "h2",
+      "text": "How much of your bill will credits cover?"
+    },
+    {
+      "t": "p",
+      "text": "Estimate your monthly charges by service. Separate eligible usage from excluded costs, then compare your expected usage with the time remaining on the grant."
+    },
+    {
+      "t": "p",
+      "text": "For example, a $5,000 grant with six months left covers at most $3,000 if you spend $500 a month on eligible services. The remaining $2,000 expires unused."
+    },
+    {
+      "t": "p",
+      "text": "For questions about a listed plan or replacement coverage, contact DotCloudShop through [Telegram](https://t.me/hashtagbhw) or [WhatsApp](https://wa.link/3lahap). Ask AWS directly about credit eligibility."
+    },
+    {
+      "t": "faq",
+      "title": "Frequently Asked Questions",
+      "items": [
+        {
+          "q": "Does DotCloudShop accept crypto payments for AWS credits?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Yes. DotCloudShop accepts cryptocurrency for the listed account plans. Check the available payment options at checkout. Payment does not override AWS restrictions on promotional credits."
+            }
+          ]
+        },
+        {
+          "q": "How do I contact DotCloudShop?",
+          "a": [
+            {
+              "t": "p",
+              "text": "Use the Telegram or WhatsApp links above. Include the plan name and your question about the balance, validity or replacement policy."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
