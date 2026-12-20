@@ -23,7 +23,9 @@ export default function HomePage() {
   const organization = {
     "@context": "https://schema.org", "@type": "Organization",
     "@id": site.url + "/#organization", name: site.name, url: site.url + "/",
-    contactPoint: { "@type": "ContactPoint", contactType: "customer support", url: site.url + "/contact-us/" },
+    description: site.description, logo: site.url + "/icon.svg",
+    sameAs: site.profiles.length ? site.profiles.map(p => p.url) : undefined,
+    contactPoint: { email: site.contact.email, telephone: site.contact.phone, "@type": "ContactPoint", contactType: "customer support", url: site.url + "/contact-us/" },
   };
   return (
     <>
@@ -431,6 +433,19 @@ export default function HomePage() {
           </div>
           <div className="mt-10 text-center">
             <Link href="/shop/" className="btn-primary"><span>Browse Products</span><ArrowRight className="h-3.5 w-3.5" /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-xl pb-16">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-white/10 bg-ink-card p-6 sm:p-9">
+          <div>
+            <h2 className="heading mb-2 text-2xl">Before you buy</h2>
+            <p className="max-w-xl text-sm leading-relaxed text-white/65">Compare cloud providers, calculate virtual card fees and check which costs are billed separately.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link className="btn-primary" href="/blog/">Explore guides</Link>
+            <Link className="btn-outline" href="/about/">About us</Link>
           </div>
         </div>
       </section>

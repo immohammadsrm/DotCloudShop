@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown, CreditCard, Headphones, Menu, ShieldCheck, ShoppingCart, Wallet, X, Zap } from "lucide-react";
+import { ArrowRight, ChevronDown, CreditCard, Headphones, Menu, ShoppingCart, Wallet, X, Zap } from "lucide-react";
 import { cloudProducts, cloudProviderCount, formatPrice, vccProducts } from "@/lib/products";
 import { site } from "@/lib/site";
 import { useCart } from "./CartProvider";
@@ -59,7 +59,7 @@ export default function Header() {
           <div className="hidden items-center gap-5 md:flex">
             <span className="flex items-center gap-1.5"><Zap className="h-3 w-3 text-accent" /> Digital Delivery</span>
             <span className="flex items-center gap-1.5"><Wallet className="h-3 w-3 text-accent" /> Crypto Payment</span>
-            <span className="flex items-center gap-1.5"><ShieldCheck className="h-3 w-3 text-accent" /> No KYC</span>
+            <Link href="/blog/" className="font-semibold text-accent-soft hover:underline">Buying guides</Link>
             <span className="flex items-center gap-1.5"><Headphones className="h-3 w-3 text-accent" /> Order Support</span>
           </div>
         </div>
@@ -197,6 +197,8 @@ export default function Header() {
               ["Cloud Services", "/shop/"],
               ["Virtual Cards", "/#pricing"],
               ["Shop", "/shop/"],
+              ["Buying guides", "/blog/"],
+              ["About us", "/about/"],
               ["Refund Policy", "/refund_returns/"],
               ["Contact Us", "/contact-us/"],
               ["Cart", "/cart/"],

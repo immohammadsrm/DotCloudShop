@@ -199,6 +199,7 @@ export default function CheckoutPage() {
                 {signed.quote.customer.contact ? <> or <b className="text-white">{signed.quote.customer.contact}</b></> : null}. For the fastest delivery,
                 message us on Telegram with your order ID.
               </div>
+              <Link href="/about/#feedback" className="relative mb-5 inline-block text-sm text-accent-soft underline">Share a review after delivery</Link>
               <div className="relative flex flex-wrap justify-center gap-2">
                 <a href={site.contact.telegram} target="_blank" rel="noopener noreferrer" className="btn-primary" onClick={() => navigator.clipboard?.writeText(orderText).catch(() => {})}>
                   <TelegramIcon className="h-4 w-4" /><span>Message on Telegram</span>

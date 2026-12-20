@@ -16,7 +16,10 @@ const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", 
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  verification: { google: "D_d8niRnOiqdaas5BbEojE8OZeKhXI_iN9urG3-BOno" },
+  verification: {
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+    google: "D_d8niRnOiqdaas5BbEojE8OZeKhXI_iN9urG3-BOno",
+  },
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: { title: site.title, description: site.description, siteName: site.name, type: "website" },

@@ -7,6 +7,8 @@ export const site = {
   title: "Virtual Cards and Cloud Accounts | DotCloudShop",
   indexing: process.env.NEXT_PUBLIC_INDEXING === "true",
   description: "Compare virtual card balances, fees and cloud account options at DotCloudShop. Check provider requirements, review prices in USD and pay with crypto.",
+  // Only public profiles confirmed by the business belong here.
+  profiles: [] as { name: string; url: string }[],
   contact: {
     phone: "+44 7916694950",
     phoneHref: "tel:+447916694950",

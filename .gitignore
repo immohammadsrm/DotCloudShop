@@ -5,3 +5,4 @@ out
 *.tsbuildinfo
 .vercel
 .data
+.indexnow-state.json

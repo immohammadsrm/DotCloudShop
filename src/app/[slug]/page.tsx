@@ -1,3 +1,5 @@
+import { guideFor } from "@/lib/guides";
+import { feedbackLink, reviews } from "@/lib/reviews";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -52,6 +54,8 @@ export default async function ProductPage({ params }: Props) {
   const hasPlans = variants.some((x) => x.plan);
   const article = getArticle(p.id);
   const related = (article?.related ?? []).flatMap(id => allProducts.filter(product => product.id === id));
+  const guide = guideFor(p.id);
+  const customerReviews = reviews.filter(r => r.productId === p.id);
   const summary = article?.short ?? p.description;
   const url = site.url + "/" + p.slug + "/";
   const name = isVcc ? p.headline + " Virtual Card" : p.name;
@@ -131,7 +135,15 @@ export default async function ProductPage({ params }: Props) {
                 {isVcc ? "Buy a " : "Buy "}
                 <span className="text-gradient">{name}</span>
               </h1>
-              <p className="mb-6 text-[15px] leading-relaxed text-white/75">{summary}</p>
+              <section aria-label="Product summary" className="mb-5">
+                <p className="text-[15px] leading-relaxed text-white/75">{summary}</p>
+                <dl className="mt-4 grid grid-cols-2 gap-4 border-y border-white/10 py-3 text-sm">
+                  <div><dt className="text-xs text-white/60">{isVcc ? "Total including fees" : "Account price"}</dt>
+                    <dd className="mt-1 font-semibold text-accent-soft">{priceLabel(p)} USD</dd></div>
+                  <div><dt className="text-xs text-white/60">{isVcc ? "Available to spend" : "In-stock options"}</dt>
+                    <dd className="mt-1 font-semibold text-white">{isVcc ? p.headline : variants.length ? variants.filter(v => v.inStock).length : 1}</dd></div>
+                </dl>
+              </section>
               <div className="mb-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-accent-bright">
                 {article && <a href="#guide-title">Buying guide</a>}
                 {article && <a href="#faq">FAQs</a>}
@@ -241,6 +253,22 @@ export default async function ProductPage({ params }: Props) {
 
       {/* Long-form buyer's guide (src/content/articles) */}
       {article && <ProductArticle article={article} />}
+      <section className="container-xl mb-16 grid items-start gap-6 md:grid-cols-2">
+        <div className="rounded-2xl border border-white/10 bg-ink-card p-6">
+          <h2 className="heading mb-3 text-xl">Further reading</h2>
+          <Link className="text-accent-soft hover:underline" href={`/blog/${guide.slug}/`}>{guide.title} →</Link>
+          <p className="mt-2 text-sm leading-relaxed text-white/65">{guide.description}</p>
+        </div>
+        <div className="rounded-2xl border border-white/10 bg-ink-card p-6">
+          <h2 className="heading mb-3 text-xl">{customerReviews.length ? "Customer reviews" : "Share your experience"}</h2>
+          {customerReviews.map(r => <figure className="mb-4" key={r.displayName + r.published}>
+            <blockquote>{r.text}</blockquote>
+            <figcaption className="mt-2 text-sm text-white/65">{r.displayName} · {r.published}</figcaption>
+          </figure>)}
+          <p className="text-sm leading-relaxed text-white/65">Bought this product? We check orders privately and ask permission before publishing feedback.</p>
+          <a href={feedbackLink(name)} className="mt-3 inline-block text-sm text-accent-soft hover:underline">Email a review →</a>
+        </div>
+      </section>
 
       <section className="pb-20">
         <div className="container-xl">

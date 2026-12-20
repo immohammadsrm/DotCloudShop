@@ -82,6 +82,9 @@ export default function Footer() {
               <li><Link href="/" className={a}>Home</Link></li>
               <li><Link href="/shop/#cloud" className={a}>Cloud Accounts</Link></li>
               <li><Link href="/#pricing" className={a}>Virtual Cards</Link></li>
+              <li><Link href="/blog/" className={a}>Buying guides</Link></li>
+              <li><Link href="/about/" className={a}>About us</Link></li>
+              <li><Link href="/about/#feedback" className={a}>Share a review</Link></li>
               <li><Link href="/refund_returns/" className={a}>Refund Policy</Link></li>
               <li><Link href="/contact-us/" className={a}>Contact us</Link></li>
             </ul>
