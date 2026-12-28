@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   const cards = [
-    { title: "Telegram", text: "Send your question and the product name to our Telegram account.", href: site.contact.telegram, cta: "Tap Here For Telegram", color: "#f97316", icon: <TelegramIcon className="h-5 w-5" /> },
+    { title: "Telegram", text: "Send your question and the product name to our Telegram account.", href: site.contact.telegram, cta: site.contact.telegramHandle, color: "#f97316", icon: <TelegramIcon className="h-5 w-5" /> },
     { title: "WhatsApp", text: "Chat with us on WhatsApp for quick help with your order.", href: site.contact.whatsapp, cta: "Tap Here For WhatsApp", color: "#25D366", icon: <WhatsAppIcon className="h-5 w-5" /> },
     { title: "Email Us", text: "Use your order reference when asking about an existing purchase.", href: `mailto:${site.contact.email}`, cta: site.contact.email, color: "#fdba74", icon: <Mail className="h-5 w-5" /> },
   ];

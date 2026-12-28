@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X } from "lucide-react";
+import { Mail, MessageCircle, X } from "lucide-react";
 import { site } from "@/lib/site";
 import { TelegramIcon, WhatsAppIcon } from "./Icons";
 
-/** Bottom-right floating chat button that opens Telegram / WhatsApp options. */
+/** Floating support menu for Telegram, WhatsApp and email. */
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [hint, setHint] = useState(false);
@@ -49,7 +49,7 @@ export default function ChatWidget() {
   return (
     <div ref={box} className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open && (
-        <div className="dropdown-in w-[290px] overflow-hidden rounded-2xl border border-white/[0.09] bg-[#131216]/95 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.85),0_0_34px_-12px_rgba(249,115,22,0.5)] backdrop-blur-xl">
+        <div className="dropdown-in max-h-[calc(100dvh-7rem)] w-[290px] max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded-2xl border border-white/[0.09] bg-[#131216]/95 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.85),0_0_34px_-12px_rgba(249,115,22,0.5)] backdrop-blur-xl">
           <div className="relative px-4 pb-3 pt-4" style={{ background: "linear-gradient(135deg, rgba(249,115,22,0.22), rgba(249,115,22,0.02))" }}>
             <div className="top-line" />
             <p className="font-display text-[15px] font-bold text-white">Chat with {site.name}</p>
@@ -73,7 +73,14 @@ export default function ChatWidget() {
               <span className="chat-option-icon"><WhatsAppIcon className="h-5 w-5" /></span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13px] font-semibold text-white">WhatsApp</span>
-                <span className="block truncate text-[11px] text-white/45">{site.contact.phone}</span>
+                <span className="block text-[11px] text-white/60">Start a WhatsApp chat</span>
+              </span>
+            </a>
+            <a href={`mailto:${site.contact.email}`} className="chat-option" style={{ "--brand": "#fdba74" } as React.CSSProperties}>
+              <span className="chat-option-icon"><Mail className="h-5 w-5" /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[13px] font-semibold text-white">Email</span>
+                <span className="block break-all text-[11px] text-white/60">{site.contact.email}</span>
               </span>
             </a>
           </div>
