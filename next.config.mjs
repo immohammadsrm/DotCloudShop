@@ -5,7 +5,7 @@ const ALLOW_INDEXING = true;
 const nextConfig = {
   // Trailing-slash URLs (/shop/, /<slug>/, /refund_returns/ ...)
   trailingSlash: true,
-  env: { NEXT_PUBLIC_INDEXING: String(ALLOW_INDEXING), MAIL_CHECK_BUILD: String(!!process.env.GMAIL_APP_PASSWORD?.trim()) },
+  env: { NEXT_PUBLIC_INDEXING: String(ALLOW_INDEXING) },
   async headers() {
     const headers = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
     const sources = ALLOW_INDEXING ? ["/cart/:path*", "/checkout/:path*", "/api/:path*"] : ["/:path*"];

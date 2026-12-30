@@ -45,7 +45,7 @@ export function queueOrderEmail(q: Quote, txHash: string, received: string) {
   }
 }
 
-export async function deliver(file: string) {
+async function deliver(file: string) {
   const password = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, "");
   if (!password) {
     console.warn("[order-email] Alert queued. Set GMAIL_APP_PASSWORD to enable delivery.");
@@ -66,16 +66,14 @@ export async function deliver(file: string) {
       auth: { user: sender, pass: password },
       connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 20_000,
     });
-    const info = await mailer.sendMail({
+    await mailer.sendMail({
       from: { name: site.name + " Orders", address: sender },
       to: inbox, subject, text,
     });
     renameSync(file, file + ".sent");
-    return info.accepted.length ? "accepted" : "not-accepted";
   } catch (err) {
     const code = (err as NodeJS.ErrnoException).code;
     if (code !== "EEXIST") console.error("[order-email] Delivery failed, will retry.", code);
-    return code || "failed";
   } finally {
     if (locked) {
       try { unlinkSync(lock); } catch { /* A stale lock expires automatically. */ }
