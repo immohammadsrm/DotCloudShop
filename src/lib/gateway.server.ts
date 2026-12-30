@@ -15,6 +15,7 @@ import {
   type VerifyResult,
 } from "./payments";
 import { site } from "./site";
+import { queueOrderEmail } from "./order-email.server";
 
 // ───────────────────────── config ─────────────────────────
 
@@ -565,6 +566,7 @@ export async function verifyPayment(q: Quote, txHash?: string): Promise<VerifyRe
     if (best.confirmed && claimOwner(best.hash) !== q.id) {
       claim(best.hash, q.id);
       recordSale(q); // first time this order is confirmed paid
+      queueOrderEmail(q, best.hash, fromUnits(best.units, decimals));
     }
     result = {
       status: best.confirmed ? "paid" : "pending",

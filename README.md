@@ -51,9 +51,23 @@ Customers pay straight to your own wallets in BTC, ETH, USDT TRC20 and USDT BEP2
   - BTC: Blockstream, with mempool.space as backup
 - **Settings in `.env.local`:**
   - `ORDER_SECRET` (required, already generated) signs quotes. Keep it private and keep it the same between restarts.
-  - `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` (recommended) send you a Telegram message for every new order and every confirmed payment. Without them, you only learn about orders when customers message you.
+  - `TELEGRAM_BOT_TOKEN` + `TELEGRAM_CHAT_ID` send a Telegram message for every new order and every confirmed payment.
   - Optional: `TRON_API_KEY` (free TronGrid key, used as a TRON backup), `BSC_RPC_URL`, `TRON_RPC_URL`.
 - **Hosting:** run it with `npm run build && npm start` on a VPS or any Node host so `.data/` can be written. On serverless hosts such as Vercel the gateway still works, but used-transaction records reset on each cold start.
+
+## Confirmed order emails
+
+In Hostinger, open the site's dashboard and choose **Environment variables**. Set
+`GMAIL_APP_PASSWORD` to a Google app password for the Gmail inbox configured in
+`src/lib/order-email.server.ts`. Save and restart the Node.js app. If another
+Gmail account sends the alerts, set `GMAIL_SENDER` to that address and use its
+app password. Keep both settings server-side.
+
+The checkout verification endpoint queues an alert when it first confirms a
+payment. A customer must reach that verification step. This site has no
+independent blockchain monitor. The Node.js process retries queued mail on
+startup and every five minutes. Keep `.data/` writable and persistent across
+deployments to retain pending alerts, payment claims and delivery records.
 
 ## Not connected yet
 
