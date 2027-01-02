@@ -13,18 +13,39 @@ const retryDelay = 5 * 60_000;
 function makeAlert(q: Quote, txHash: string, received: string) {
   const coin = getCoin(q.coin)!;
   const total = "$" + q.usdTotal.toFixed(2);
+  const customer = q.customer;
+  const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
   return {
     subject: `[${site.name} | ${domain}] Order ${q.id} confirmed — ${total}`,
     text: [
       `Payment confirmed for ${site.name} (${site.url})`,
       `Order: ${q.id}`,
-      `Confirmed at: ${new Date().toISOString()}`,
+      `Order placed: ${new Date(q.createdAt).toISOString()}`,
+      `Payment confirmed: ${new Date().toISOString()}`,
       "",
-      ...q.items.map(i => `${i.qty} × ${i.name}${i.variant ? " (" + i.variant + ")" : ""} — $${(i.unit * i.qty).toFixed(2)}`),
-      "",
+      "ITEMS",
+      ...q.items.flatMap(i => [
+        `${i.name}${i.variant ? " — " + i.variant : ""} [${i.id}]`,
+        `  ${i.qty} × $${i.unit.toFixed(2)} each = $${(i.unit * i.qty).toFixed(2)}`,
+      ]),
+      `Total quantity: ${q.items.reduce((sum, item) => sum + item.qty, 0)}`,
       `Order total: ${total} USD`,
+      "",
+      "PAYMENT",
+      `Requested: ${q.amount} ${coin.symbol}`,
       `Received: ${received} ${coin.symbol} on ${coin.network}`,
-      `Transaction: ${coin.explorerTx(txHash)}`,
+      `Receiving wallet: ${q.address}`,
+      `Transaction ID: ${txHash}`,
+      `Explorer: ${coin.explorerTx(txHash)}`,
+      "",
+      "CUSTOMER",
+      `Full name: ${oneLine(customer.name)}`,
+      `Delivery email: ${oneLine(customer.email)}`,
+      `Telegram: ${customer.telegram || "Not provided"}`,
+      `WhatsApp: ${customer.whatsapp || "Not provided"}`,
+      ...(customer.contact ? [`Previous contact field: ${oneLine(customer.contact)}`] : []),
+      "Order notes:",
+      customer.notes ? customer.notes.split(/\r\n?|\n/).map(line => "> " + line).join("\n") : "None",
     ].join("\n"),
   };
 }
@@ -71,6 +92,8 @@ async function deliver(file: string) {
       to: inbox, subject, text,
     });
     renameSync(file, file + ".sent");
+    // Keep only the receipt used for deduplication once Gmail accepts the alert.
+    writeFileSync(file + ".sent", "");
   } catch (err) {
     const code = (err as NodeJS.ErrnoException).code;
     if (code !== "EEXIST") console.error("[order-email] Delivery failed, will retry.", code);

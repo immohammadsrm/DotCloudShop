@@ -103,7 +103,6 @@ export default function ProductCard({ product: p }: { product: Product }) {
         ) : (
           <AddToCartButton
             id={p.id}
-            label={isVcc ? "Buy Now" : "Add to Cart"}
             variant={highlight ? "primary" : "outline"}
             className="w-full !py-2.5 !text-[12px]"
           />

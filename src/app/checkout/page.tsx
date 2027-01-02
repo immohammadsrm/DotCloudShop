@@ -25,7 +25,7 @@ import CheckoutSteps from "@/components/checkout/CheckoutSteps";
 import CoinIcon from "@/components/checkout/CoinIcon";
 import PaymentPanel from "@/components/checkout/PaymentPanel";
 import { formatPrice, getProductById } from "@/lib/products";
-import { AVAILABLE_COINS, getCoin, type CoinId, type QuoteItem, type SignedQuote, type VerifyResult } from "@/lib/payments";
+import { AVAILABLE_COINS, getCoin, telegramUsername, whatsappNumber, type CoinId, type QuoteItem, type SignedQuote, type VerifyResult } from "@/lib/payments";
 import { site } from "@/lib/site";
 
 const PENDING_KEY = "dotcloudshop-payment";
@@ -66,7 +66,7 @@ export default function CheckoutPage() {
   const [signed, setSigned] = useState<SignedQuote | null>(null);
   const [paid, setPaid] = useState<VerifyResult | null>(null);
   const [restored, setRestored] = useState(false);
-  const [form, setForm] = useState({ name: "", email: "", contact: "", notes: "" });
+  const [form, setForm] = useState({ name: "", email: "", telegram: "", whatsapp: "", notes: "" });
   const [coin, setCoin] = useState<CoinId>(AVAILABLE_COINS[0]?.id ?? "USDT_TRC20");
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -127,7 +127,7 @@ export default function CheckoutPage() {
   }, []);
 
   const cancelPayment = useCallback(() => {
-    if (signed) for (const i of signed.quote.items) add(i.id, i.qty, i.variant);
+    if (signed) for (const i of signed.quote.items) add(i.id, i.qty, i.variant, { silent: true });
     localStorage.removeItem(PENDING_KEY);
     setSigned(null);
     setStep("details");
@@ -195,9 +195,11 @@ export default function CheckoutPage() {
               </div>
               <div className="relative mb-6 rounded-2xl border border-accent/20 bg-accent/[0.06] p-4 text-left text-[13px] leading-relaxed text-white/70">
                 <p className="mb-1 font-semibold text-white">What happens next</p>
-                Your details will be delivered to <b className="text-white">{signed.quote.customer.email}</b>
-                {signed.quote.customer.contact ? <> or <b className="text-white">{signed.quote.customer.contact}</b></> : null}. For the fastest delivery,
-                message us on Telegram with your order ID.
+                Your details will be delivered to <b className="break-all text-white">{signed.quote.customer.email}</b>.
+                {signed.quote.customer.telegram && <p className="break-all">Telegram · {signed.quote.customer.telegram}</p>}
+                {signed.quote.customer.whatsapp && <p>WhatsApp · {signed.quote.customer.whatsapp}</p>}
+                {signed.quote.customer.contact && <p className="break-all">Contact · {signed.quote.customer.contact}</p>}
+                For the fastest delivery, message us on Telegram with your order ID.
               </div>
               <Link href="/about/#feedback" className="relative mb-5 inline-block text-sm text-accent-soft underline">Share a review after delivery</Link>
               <div className="relative flex flex-wrap justify-center gap-2">
@@ -267,7 +269,7 @@ export default function CheckoutPage() {
               <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-ink-card p-6 md:p-8">
                 <div className="top-line" />
                 <h1 className="heading mb-1 text-2xl">Where should we deliver?</h1>
-                <p className="mb-6 text-[13px] text-white/45">We only need a way to send your order. No ID, no KYC, no account needed.</p>
+                <p className="mb-6 text-[13px] text-white/65">Enter your email for delivery and both contact details for order support.</p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className="block text-[12px] font-medium text-white/55">
                     Full name
@@ -277,9 +279,24 @@ export default function CheckoutPage() {
                     Email for delivery
                     <input required type="email" maxLength={120} autoComplete="email" className="input mt-1.5" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@email.com" />
                   </label>
-                  <label className="block text-[12px] font-medium text-white/55 sm:col-span-2">
-                    Telegram or WhatsApp <span className="text-white/30">(optional, for fastest delivery)</span>
-                    <input maxLength={80} className="input mt-1.5" value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} placeholder="@username or +1 555 …" />
+                  <label className="block text-[12px] font-medium text-white/75">
+                    Telegram username <span className="text-accent-soft">(required)</span>
+                    <input required name="telegram" maxLength={80} autoCapitalize="none" spellCheck={false} className="input mt-1.5" value={form.telegram}
+                      onChange={e => {
+                        const telegram = e.target.value;
+                        e.target.setCustomValidity(!telegram || telegramUsername(telegram) ? "" : "Enter your Telegram username, such as @username.");
+                        setForm({ ...form, telegram });
+                      }} placeholder="@username" />
+                  </label>
+                  <label className="block text-[12px] font-medium text-white/75">
+                    WhatsApp number <span className="text-accent-soft">(required)</span>
+                    <input required name="whatsapp" type="tel" maxLength={40} autoComplete="tel" className="input mt-1.5" value={form.whatsapp}
+                      onChange={e => {
+                        const whatsapp = e.target.value;
+                        e.target.setCustomValidity(!whatsapp || whatsappNumber(whatsapp) ? "" : "Enter your WhatsApp number with the country code.");
+                        setForm({ ...form, whatsapp });
+                      }} placeholder="+1 202 555 0123" />
+                    <span className="mt-1.5 block text-white/55">Include your country code.</span>
                   </label>
                   <label className="block text-[12px] font-medium text-white/55 sm:col-span-2">
                     Order notes <span className="text-white/30">(optional)</span>

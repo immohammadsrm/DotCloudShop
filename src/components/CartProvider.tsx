@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { getProductById, unitPrice, type Product } from "@/lib/products";
+import CartPopup from "./CartPopup";
 
 interface CartLine {
   id: string;
@@ -19,12 +20,12 @@ export interface CartItem {
   unit: number;
 }
 
-interface CartContextValue {
+export interface CartContextValue {
   items: CartItem[];
   count: number;
   subtotal: number;
   ready: boolean;
-  add: (id: string, qty?: number, variant?: string) => void;
+  add: (id: string, qty?: number, variant?: string, options?: { silent: boolean }) => void;
   setQty: (key: string, qty: number) => void;
   remove: (key: string) => void;
   clear: () => void;
@@ -45,6 +46,8 @@ function isValid(l: CartLine): boolean {
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([]);
   const [ready, setReady] = useState(false);
+  const [addedKey, setAddedKey] = useState<string | null>(null);
+  const dismissPopup = useCallback(() => setAddedKey(null), []);
 
   useEffect(() => {
     try {
@@ -60,17 +63,21 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     if (ready) localStorage.setItem(STORAGE_KEY, JSON.stringify(lines));
   }, [lines, ready]);
 
-  const add = useCallback((id: string, qty = 1, variant?: string) => {
+  const add = useCallback<CartContextValue["add"]>((id, qty = 1, variant, options) => {
+    const product = getProductById(id);
+    if (product?.variants?.length === 1) variant ??= product.variants[0].name;
+    if (!isValid({ id, qty, variant })) return;
     const key = lineKey({ id, variant });
+    if (!options?.silent) setAddedKey(key);
     setLines((prev) =>
       prev.some((l) => lineKey(l) === key)
-        ? prev.map((l) => (lineKey(l) === key ? { ...l, qty: l.qty + qty } : l))
-        : [...prev, { id, variant, qty }]
+        ? prev.map((l) => (lineKey(l) === key ? { ...l, qty: Math.min(100, l.qty + qty) } : l))
+        : [...prev, { id, variant, qty: Math.min(100, qty) }]
     );
   }, []);
   const setQty = useCallback((key: string, qty: number) => {
     setLines((prev) =>
-      qty <= 0 ? prev.filter((l) => lineKey(l) !== key) : prev.map((l) => (lineKey(l) === key ? { ...l, qty } : l))
+      qty <= 0 ? prev.filter((l) => lineKey(l) !== key) : prev.map((l) => (lineKey(l) === key ? { ...l, qty: Math.min(100, qty) } : l))
     );
   }, []);
   const remove = useCallback((key: string) => setLines((prev) => prev.filter((l) => lineKey(l) !== key)), []);
@@ -95,7 +102,12 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     };
   }, [lines, ready, add, setQty, remove, clear]);
 
-  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+  return (
+    <CartContext.Provider value={value}>
+      {children}
+      {addedKey && <CartPopup cart={value} addedKey={addedKey} onDismiss={dismissPopup} />}
+    </CartContext.Provider>
+  );
 }
 
 export function useCart() {

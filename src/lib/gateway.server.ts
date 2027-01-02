@@ -8,6 +8,8 @@ import {
   QUOTE_MINUTES,
   WALLETS,
   getCoin,
+  telegramUsername,
+  whatsappNumber,
   type CoinId,
   type Quote,
   type QuoteItem,
@@ -148,7 +150,7 @@ export async function getRates(): Promise<{ btc: number; eth: number }> {
 export interface QuoteInput {
   items: Array<{ id: string; variant?: string; qty: number }>;
   coin: string;
-  customer: { name?: string; email?: string; contact?: string; notes?: string };
+  customer: { name?: string; email?: string; telegram?: string; whatsapp?: string; notes?: string };
 }
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -184,6 +186,10 @@ export async function createQuote(input: QuoteInput): Promise<SignedQuote> {
   const email = clean(input.customer?.email, 120);
   if (!name) throw new Error("Please enter your name.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Please enter a valid email address.");
+  const telegram = telegramUsername(input.customer?.telegram);
+  const whatsapp = whatsappNumber(input.customer?.whatsapp);
+  if (!telegram) throw new Error("Enter your Telegram username, such as @username.");
+  if (!whatsapp) throw new Error("Enter your WhatsApp number with the country code.");
 
   // Unique amount per order so payments can be matched automatically.
   let amount: string;
@@ -218,7 +224,8 @@ export async function createQuote(input: QuoteInput): Promise<SignedQuote> {
     customer: {
       name,
       email,
-      contact: clean(input.customer?.contact, 80) || undefined,
+      telegram,
+      whatsapp,
       notes: clean(input.customer?.notes, 500) || undefined,
     },
   };
@@ -566,7 +573,7 @@ export async function verifyPayment(q: Quote, txHash?: string): Promise<VerifyRe
     if (best.confirmed && claimOwner(best.hash) !== q.id) {
       claim(best.hash, q.id);
       recordSale(q); // first time this order is confirmed paid
-      queueOrderEmail(q, best.hash, fromUnits(best.units, decimals));
+      queueOrderEmail(q, best.hash, fromUnits(best.units, decimals, decimals));
     }
     result = {
       status: best.confirmed ? "paid" : "pending",
@@ -609,6 +616,8 @@ function orderMessage(q: Quote, title: string): string {
     `<b>Total:</b> $${q.usdTotal.toLocaleString("en-US")} → <b>${q.amount} ${coin?.symbol}</b> (${coin?.network})`,
     `<b>Name:</b> ${esc(q.customer.name)}`,
     `<b>Email:</b> ${esc(q.customer.email)}`,
+    q.customer.telegram ? `<b>Telegram:</b> ${esc(q.customer.telegram)}` : "",
+    q.customer.whatsapp ? `<b>WhatsApp:</b> ${esc(q.customer.whatsapp)}` : "",
     q.customer.contact ? `<b>Telegram/WhatsApp:</b> ${esc(q.customer.contact)}` : "",
     q.customer.notes ? `<b>Notes:</b> ${esc(q.customer.notes)}` : "",
   ]

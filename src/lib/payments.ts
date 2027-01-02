@@ -105,6 +105,18 @@ export const QUOTE_MINUTES = 30;
 
 // ---- Shared order/quote types (client + server) ----
 
+export function telegramUsername(value: unknown): string | undefined {
+  if (typeof value !== "string") return;
+  const name = value.trim().replace(/^(?:https?:\/\/)?t\.me\/|^@/i, "").replace(/\/$/, "");
+  if (/^[a-zA-Z][a-zA-Z0-9_]{3,31}$/.test(name)) return "@" + name;
+}
+
+export function whatsappNumber(value: unknown): string | undefined {
+  if (typeof value !== "string" || value.length > 40) return;
+  const digits = value.trim().replace(/[\s().-]/g, "").replace(/^(?:\+|00)/, "");
+  if (/^[1-9]\d{6,14}$/.test(digits)) return "+" + digits;
+}
+
 export interface QuoteItem {
   id: string;
   name: string;
@@ -125,7 +137,8 @@ export interface Quote {
   /** USD price of 1 coin used for the quote */
   rate: number;
   items: QuoteItem[];
-  customer: { name: string; email: string; contact?: string; notes?: string };
+  // Older, already signed checkouts have only the combined contact field.
+  customer: { name: string; email: string; telegram?: string; whatsapp?: string; contact?: string; notes?: string };
 }
 
 export interface SignedQuote {

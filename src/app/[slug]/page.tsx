@@ -14,7 +14,7 @@ import ProductCard from "@/components/ProductCard";
 import PlanCards from "@/components/PlanCards";
 import ProductShowcase from "@/components/ProductShowcase";
 import Reveal from "@/components/Reveal";
-import VariantBuyButton from "@/components/VariantBuyButton";
+import AddToCartButton from "@/components/AddToCartButton";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -178,13 +178,13 @@ export default async function ProductPage({ params }: Props) {
             <Reveal>
               <h2 className="heading mb-5 text-2xl md:text-3xl">All options <span className="text-gradient">&amp; prices</span></h2>
               <div className="overflow-x-auto rounded-2xl border border-white/[0.06] bg-ink-card">
-                <table className="w-full text-left text-[13px]">
+                <table className="w-full text-left text-[13px] max-sm:[&_td]:px-2 max-sm:[&_th]:px-2">
                   <thead>
                     <tr className="border-b border-white/[0.06] text-[10px] uppercase tracking-[0.14em] text-white/30">
                       <th className="px-5 py-3 font-semibold">Option</th>
                       <th className="hidden px-5 py-3 font-semibold sm:table-cell">Regular</th>
                       <th className="px-5 py-3 text-right font-semibold">Price</th>
-                      <th className="px-5 py-3 text-right font-semibold"><span className="sr-only">Buy</span></th>
+                      <th className="px-5 py-3 text-right font-semibold"><span className="sr-only">Add to cart</span></th>
                     </tr>
                   </thead>
                   <tbody>
@@ -200,7 +200,7 @@ export default async function ProductPage({ params }: Props) {
                           {formatPrice(x.price)}
                         </td>
                         <td className="w-px whitespace-nowrap px-5 py-2.5 text-right">
-                          <VariantBuyButton productId={p.id} variant={x.name} inStock={x.inStock} label={`${p.name} — ${x.name}`} />
+                          <AddToCartButton id={p.id} option={x.name} inStock={x.inStock} productLabel={`${p.name} — ${x.name}`} variant={x.inStock ? "primary" : "outline"} className="!px-2.5 !py-2 !text-[11px] sm:!px-3.5" />
                         </td>
                       </tr>
                     ))}

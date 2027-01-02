@@ -126,7 +126,7 @@ export default function CartPage() {
                             <Minus className="h-3.5 w-3.5" />
                           </button>
                           <span className="w-8 text-center text-[14px] tabular-nums">{qty}</span>
-                          <button type="button" aria-label="Increase quantity" onClick={() => setQty(key, qty + 1)} className="flex h-10 w-10 items-center justify-center text-white/60 hover:text-white">
+                          <button type="button" aria-label="Increase quantity" disabled={qty >= 100} onClick={() => setQty(key, qty + 1)} className="flex h-10 w-10 items-center justify-center text-white/60 hover:text-white disabled:opacity-40">
                             <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
@@ -183,7 +183,7 @@ export default function CartPage() {
                       {hasOptions(p) ? (
                         <Link href={`/${p.slug}/`} className="btn-outline mt-auto w-full !py-2 !text-[12px]">Choose option</Link>
                       ) : (
-                        <AddToCartButton id={p.id} variant="outline" label="Add" className="mt-auto w-full !py-2 !text-[12px]" />
+                        <AddToCartButton id={p.id} variant="outline" className="mt-auto w-full !py-2 !text-[12px]" />
                       )}
                     </div>
                   ))}

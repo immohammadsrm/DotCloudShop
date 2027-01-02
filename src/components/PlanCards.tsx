@@ -1,21 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { formatPrice, type Product } from "@/lib/products";
-import { useCart } from "./CartProvider";
+import AddToCartButton from "./AddToCartButton";
 
 /** Pricing-plan cards for products whose variants carry plan details. */
 export default function PlanCards({ product: p }: { product: Product }) {
-  const { add } = useCart();
-  const [added, setAdded] = useState<string | null>(null);
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {(p.variants ?? []).map((x) => {
         const plan = x.plan;
         if (!plan) return null;
-        const done = added === x.name;
         return (
           <div
             key={x.name}
@@ -60,20 +56,14 @@ export default function PlanCards({ product: p }: { product: Product }) {
               ))}
             </ul>
 
-            <button
-              type="button"
-              disabled={!x.inStock}
-              aria-label={`Add to cart: ${p.name}, ${x.name}`}
-              onClick={() => {
-                add(p.id, 1, x.name);
-                setAdded(x.name);
-                setTimeout(() => setAdded((cur) => (cur === x.name ? null : cur)), 1800);
-              }}
-              className={`${plan.featured ? "btn-primary" : "btn-outline"} h-11 w-full`}
-            >
-              <span>{!x.inStock ? "Sold out" : done ? "Added to cart" : "Add to Cart"}</span>
-              {done ? <Check className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
-            </button>
+            <AddToCartButton
+              id={p.id}
+              option={x.name}
+              inStock={x.inStock}
+              productLabel={`${p.name}, ${x.name}`}
+              variant={plan.featured ? "primary" : "outline"}
+              className="h-11 w-full"
+            />
           </div>
         );
       })}

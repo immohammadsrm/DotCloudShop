@@ -17,6 +17,21 @@
 }
 
 html { scroll-behavior: smooth; }
+html:has(.cart-popup[open]) { overflow: hidden; }
+/* A native modal sits above the site's custom cursor. */
+html.has-custom-cursor .cart-popup,
+html.has-custom-cursor .cart-popup * { cursor: auto !important; }
+html.has-custom-cursor .cart-popup :is(button, a),
+html.has-custom-cursor .cart-popup :is(button, a) * { cursor: pointer !important; }
+html:has(.cart-popup[open]) :is(.cursor-ring, .cursor-dot, .cursor-glow) { visibility: hidden; }
+.cart-popup[open] { max-height: calc(100dvh - 1.5rem); }
+@media (max-height: 450px) {
+  .cart-popup[open] { overflow-y: auto; overscroll-behavior: contain; }
+  .cart-popup[open] > div { max-height: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cart-popup[open] { animation: dropdown-in 180ms ease-out; }
+}
 
 body {
   background: var(--bg);

@@ -1,38 +1,41 @@
 "use client";
 
-import { Check, ShoppingCart } from "lucide-react";
-import { useState } from "react";
+import { ShoppingCart } from "lucide-react";
 import { useCart } from "./CartProvider";
 
 export default function AddToCartButton({
   id,
-  label = "Add to Cart",
+  option,
+  productLabel,
+  inStock = true,
   variant = "primary",
   className = "",
 }: {
   id: string;
-  label?: string;
+  option?: string;
+  productLabel?: string;
+  inStock?: boolean;
   variant?: "primary" | "outline";
   className?: string;
 }) {
   const { add } = useCart();
-  const [added, setAdded] = useState(false);
 
   return (
     <button
       type="button"
+      disabled={!inStock}
+      aria-haspopup="dialog"
+      aria-label={productLabel && inStock ? `Add to cart: ${productLabel}` : undefined}
       onClick={(e) => {
         // product cards are links — add without navigating
         e.preventDefault();
         e.stopPropagation();
-        add(id);
-        setAdded(true);
-        setTimeout(() => setAdded(false), 1600);
+        add(id, 1, option);
       }}
       className={`${variant === "primary" ? "btn-primary" : "btn-outline"} ${className}`}
     >
-      {added ? <Check className="h-3.5 w-3.5" /> : <ShoppingCart className="h-3.5 w-3.5" />}
-      <span>{added ? "Added to cart" : label}</span>
+      {inStock && <ShoppingCart className="h-3.5 w-3.5" />}
+      <span>{inStock ? "Add to Cart" : "Sold out"}</span>
     </button>
   );
 }
